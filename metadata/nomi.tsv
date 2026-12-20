@@ -1,0 +1,42 @@
+bank zban|Sopraelevata|Banked straight
+barr zbar|Barriera|Barrier
+btur zbtu|Curva sopraelevata|Banked turn
+fenc zfen cfen zcfe|Recinzione|Fence
+chi1 chi2 zch1 zch2|Chicane|Chicane
+fini zfin|Traguardo|Finish line
+gwro zgwr|Tratto di pista|Track section
+hpip zhpi|Mezzo tubo|Half pipe
+inte zint|Incrocio|Crossing
+lban zlba rban zrba|Raccordo inclinato|Bank transition
+loop loo1 zloo|Giro della morte|Loop
+offi zoff|Edificio per uffici|Office building
+offl offr zofl zofr|Bivio|Junction
+pipe pip2 zpip spip zspi|Tubo|Pipe
+road zroa|Rettilineo|Straight
+sofl sofr zsol zsor|Diramazione|Fork
+stur zstu turn ztur|Curva|Turn
+temp|Segmento|Segment
+tunn tun2 ztun|Galleria|Tunnel
+vcor zvco|Avvitamento verticale|Vertical corkscrew
+wroa zwro|Tratto stradale|Road section
+barn zbrn|Fienile|Barn
+boat zboa|Barca|Boat
+brid zbri|Ponte sospeso|Suspension bridge
+cact|Cactus|Cactus
+cld1 cld2 cld3|Nuvola|Cloud
+elrd zelr elsp zesp selr zser sest zses|Viadotto|Elevated track
+exp0 exp1 exp2 exp3|Frammento|Fragment
+flag|Bandiere|Flags
+gass zgas|Distributore|Fuel station
+goui gouo goup hig1 hig2 hig3 high|Rilievo|Terrain
+lake lakc|Lago|Lake
+lco0 lco1 zlco|Avvitamento sinistro|Left corkscrew
+rco0 rco1 zrco|Avvitamento destro|Right corkscrew
+palm zpal|Palma|Palm tree
+ramp zram rdup zrdu sram zsra|Rampa|Ramp
+rest zres|Ristorante|Restaurant
+sigl sigr|Segnale|Sign
+tenn zten|Campo da tennis|Tennis court
+tree|Albero|Tree
+truk|Camion|Truck
+wind zwin|Mulino a vento|Windmill
