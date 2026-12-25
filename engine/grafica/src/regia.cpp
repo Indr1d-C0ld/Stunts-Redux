@@ -144,7 +144,7 @@ void Regia::avanza(double dt, const Comandi& c) {
     emette_ = 0;
     fuma(gara_->auto_); perdite(gara_->auto_);
     if (duello_ && (segue_lui || norma(duello_->lui.auto_.pos - v.pos) < 150)) { fuma(duello_->lui.auto_); perdite(duello_->lui.auto_); }
-    while (fumo_.size() > (duello_ ? 420u : 260u)) fumo_.pop_front();
+    while (fumo_.size() > (duello_ ? 420u : 260u) * (nuvole == 2 ? 2 : 1)) fumo_.pop_front();
   }
   for (auto& q : fumo_) { q.eta += dt; q.p += q.v * dt; q.v *= std::exp(-dt * 1.6); q.v.y += 0.5 * dt; }
   while (!fumo_.empty() && fumo_.front().eta > fumo_.front().vita) fumo_.pop_front();
@@ -171,8 +171,9 @@ void Regia::fuma(const Veicolo& v) {
       } else if (r.rho > 1.25 && vel + striscia > 6) denso = limita((r.rho - 1.25) * 0.35 + striscia / 30, 0, 0.6);
       if (denso < 0.05) continue;
       ++seme_;
+      if (nuvole == 0 && seme_ % 3) continue;
       const auto a = [&](std::uint32_t k) { return a_caso(static_cast<int>(seme_ & 0xffff), static_cast<int>(k), 77) - 0.5; };
-      fumo_.push_back({r.punto + Vec3{a(1) * 0.4, 0.12, a(2) * 0.4}, v.vel * 0.18 + r.normale * (0.7 + a(3)) + Vec3{a(4), 0, a(5)}, 0, 0.7 + 0.6 * (a(6) + 0.5), sciolto ? 0.42 : 0.30, denso, ra, li, seme_});
+      fumo_.push_back({r.punto + Vec3{a(1) * 0.4, 0.12, a(2) * 0.4}, v.vel * 0.18 + r.normale * (0.7 + a(3)) + Vec3{a(4), 0, a(5)}, 0, (0.7 + 0.6 * (a(6) + 0.5)) * (nuvole == 2 ? 1.7 : 1), sciolto ? 0.42 : 0.30, denso, ra, li, seme_});
     }
 }
 
@@ -184,17 +185,17 @@ Camera Regia::camera() const {
     case Vista::abitacolo:
       if (gira_la_testa()) {                       // la plancia resta fuori dal quadro; dietro si guarda dal lunotto
         const bool dietro = std::fabs(sguardo) > 2.4;
-        c.pos = dietro ? v.pos + v.q.ruota({0, 0.75, -v.scheda().dim.passo * 0.5 - 1.6}) : v.pos + v.q.ruota(base + la_sua().occhi() + testa_);
-        c.q = v.q * Quat::asse({0, 1, 0}, Fianco::angolo(sguardo)) * Quat::asse({1, 0, 0}, Fianco::china(sguardo)); c.campo = 80; c.orizzonte = 0.46;
+        c.pos = dietro ? v.pos + v.q.ruota({0, 0.75, -v.scheda().dim.passo * 0.5 - 1.6}) : v.pos + v.q.ruota(base + la_sua().occhi() + testa_ * occhi.testa);
+        c.q = v.q * Quat::asse({0, 1, 0}, Fianco::angolo(sguardo)) * Quat::asse({1, 0, 0}, Fianco::china(sguardo)); c.campo = 80 + occhi.campo; c.orizzonte = 0.46;
         break;
       }
-      c.pos = v.pos + v.q.ruota(base + la_sua().occhi() + testa_ - Vec3{0, limita(balla_, -0.03, 0.03), 0});
-      c.q = v.q * Quat::asse({1, 0, 0}, 0.035 - testa_.z * 0.25 + limita(balla_, -0.03, 0.03) * 0.10) * Quat::asse({0, 0, 1}, -testa_.x * 0.35);
-      c.campo = 80; c.h = 520; c.orizzonte = 218.0 / 520;
+      c.pos = v.pos + v.q.ruota(base + la_sua().occhi() + (testa_ - Vec3{0, limita(balla_, -0.03, 0.03), 0}) * occhi.testa);
+      c.q = v.q * Quat::asse({1, 0, 0}, 0.035 + (limita(balla_, -0.03, 0.03) * 0.10 - testa_.z * 0.25) * occhi.testa) * Quat::asse({0, 0, 1}, -testa_.x * 0.35 * occhi.testa);
+      c.campo = 80 + occhi.campo; c.h = 520; c.orizzonte = 218.0 / 520;
       break;
     case Vista::cofano:
       c.pos = v.pos + v.q.ruota(base + Vec3{0, 0.62 + 0.30 * (v.scheda().dim.altezza - 1), v.scheda().dim.passo / 2 + 0.55});
-      c.q = v.q * Quat::asse({0, 1, 0}, sguardo); c.campo = 82; c.orizzonte = 0.46;
+      c.q = v.q * Quat::asse({0, 1, 0}, sguardo); c.campo = 82 + occhi.campo; c.orizzonte = 0.46;
       break;
     case Vista::tribuna: {
       const Vec3 d = v.pos + v.vel * 0.06 - postazioni_[postazione_];
@@ -228,14 +229,14 @@ Camera Regia::camera() const {
       break;
     }
     default: {
-      const double vel = norma(v.vel), lontano = 4.9 + v.scheda().dim.lunghezza * 0.22 + vel * 0.012;
+      const double vel = norma(v.vel), lontano = (4.9 + v.scheda().dim.lunghezza * 0.22 + vel * 0.012) * occhi.distanza;
       const Vec3 su = qcam_.ruota({0, 1, 0}), av = (Quat::asse(qcam_.ruota({0, 1, 0}), sguardo) * qcam_).ruota({0, 0, 1}), bersaglio = pcam_ + su * 0.75;
-      Vec3 p = pcam_ - av * lontano + su * (1.25 + v.scheda().dim.altezza * 0.62);
+      Vec3 p = pcam_ - av * lontano + su * ((1.25 + v.scheda().dim.altezza * 0.62) * occhi.quota);
       const Vec3 d = p - bersaglio;
       const double n = norma(d);
       Colpo k;
       if (pista_->maglia.raggio(bersaglio, d / n, n + 0.4, k)) p = bersaglio + d / n * std::max(1.6, k.t - 0.4);
-      c.pos = p; c.q = Quat::guarda(bersaglio + av * 5 - p, su); c.campo = 66 + std::min(12.0, vel * 0.13); c.orizzonte = 0.47;
+      c.pos = p; c.q = Quat::guarda(bersaglio + av * 5 - p, su); c.campo = 66 + occhi.campo + std::min(12.0, vel * 0.13); c.orizzonte = 0.47;
     }
   }
   if (basso > 0 && inquadratura() != Vista::abitacolo) c.orizzonte -= 0.5 * basso / ALTO;      // il centro del quadro è quello della parte che si vede
@@ -307,11 +308,11 @@ void Regia::disegna(Tela& t) {
     if (scena_->tavolozza().buio > 0.6f) Abitacolo::oscura(t, prima, 0.34f);
   }
   if (pulita) return;
-  if (informazioni) { informa(t); che_tempo_fa(t); }
-  if (duello_) { if (informazioni) vicinanza(t); rivale(t); }
+  if (informazioni) { informa(t); if (mostra.cielo) che_tempo_fa(t); }
+  if (duello_) { if (informazioni && mostra.frecce) vicinanza(t); rivale(t); }
   if (duello_ && !replay && gara_->fase == Fase::arrivo) verdetto(t); else centro(t);
   segnali(t);
-  if (informazioni) stato_danni(t);
+  if (informazioni && mostra.guasti) stato_danni(t);
   if (rapporto == 1) scheda_danni(t); else if (rapporto == 2) scheda_telaio(t);
 }
 
@@ -397,22 +398,27 @@ void Regia::informa(Tela& t) const {
   const bool in_auto = inquadratura() == Vista::abitacolo;
   const std::uint8_t bianco = tinta(GRIGIO, 15), nero = tinta(GRIGIO, 0);
   // cronometro
-  vetro(t, 12, 14, 176, 52);
-  f_->titolo.disegna(t, 24, 22, tempo_testo(g.fase == Fase::arrivo ? g.tempo_finale : g.tempo), bianco, Allinea::sinistra, nero);
+  if (mostra.cronometro) {
+    vetro(t, 12, 14, 176, 52);
+    f_->titolo.disegna(t, 24, 22, tempo_testo(g.fase == Fase::arrivo ? g.tempo_finale : g.tempo), bianco, Allinea::sinistra, nero);
   if (g.penalita > 0) f_->piccolo.disegna(t, 24, 53, "penalità +" + std::to_string(static_cast<int>(g.penalita)) + " s", tinta(ROSSO, 11));
   else if (migliore > 0) f_->piccolo.disegna(t, 24, 53, "migliore " + tempo_testo(migliore), tinta(ARANCIO, 12));
   else f_->piccolo.disegna(t, 24, 53, pista_->nome, tinta(GRIGIO, 10));
+  }
+  if (ritmo != 100) f_->piccolo.disegna(t, 180, 53, std::to_string(ritmo) + "%", tinta(ritmo < 100 ? VETRO : ARANCIO, 13), Allinea::destra);      // sempre: chi guarda deve saperlo
+  if (mostra.mappa) {
   mappa(t, LARGO - 132, 14, 120);
   const int av = static_cast<int>(116 * satura(g.avanzamento()));
   t.rettangolo(LARGO - 130, 138, 116, 3, tinta(GRIGIO, 1)); t.rettangolo(LARGO - 130, 138, av, 3, tinta(VERDE, 11));
-  if (fant_ && mostra_fantasma && !duello_) pannello_fantasma(t);
-  if (campionato && !posto.empty()) {
+  }
+  if (fant_ && mostra_fantasma && !duello_ && mostra.distacco) pannello_fantasma(t);
+  if (mostra.cronometro && campionato && !posto.empty()) {
     vetro(t, 192, 14, 128, 52);
     f_->titolo.disegna(t, 256, 22, posto, tinta(posto_bene ? VERDE : ARANCIO, 13), Allinea::centro, nero);
     f_->piccolo.disegna(t, 256, 53, posto_da, bianco, Allinea::centro);
   }
   if (note && !replay && g.fase != Fase::arrivo && g.fase != Fase::incidente) nota(t);
-  if (!in_auto) {                                  // contagiri ad arco, marcia e velocità
+  if (!in_auto && mostra.tachimetro) {             // contagiri ad arco, marcia e velocità
     const int cx = LARGO - 92, cy = ALTO - 86 - basso;
     vetro(t, cx - 82, cy - 74, 164, 150);
     const double lim = v.scheda().mot.limitatore, fondo = std::ceil(lim / 1000 + 0.4) * 1000, rosso = v.scheda().giri_potenza() * 1.03;
@@ -429,7 +435,8 @@ void Regia::informa(Tela& t) const {
     f_->piccolo.disegna(t, cx, cy + 44, "km/h", tinta(GRIGIO, 9), Allinea::centro);
   }
   // accelerazioni: dove spinge l'auto
-  if ((duello_ || (fant_ && mostra_fantasma)) && in_auto) return;        // lì c'è il riquadro del distacco
+  if (!mostra.spinte) return;
+  if ((duello_ || (fant_ && mostra_fantasma)) && in_auto && mostra.distacco) return;        // lì c'è il riquadro del distacco
   const int gx = 52, gy = in_auto ? 104 : ALTO - 52 - basso;
   vetro(t, gx - 36, gy - 36, 72, 72);
   t.anello(gx, gy, 29, 30, tinta(GRIGIO, 6)); t.anello(gx, gy, 14.5, 15.5, tinta(GRIGIO, 4)); t.linea(gx - 29, gy, gx + 29, gy, tinta(GRIGIO, 4)); t.linea(gx, gy - 29, gx, gy + 29, tinta(GRIGIO, 4));
@@ -497,7 +504,7 @@ void Regia::rivale(Tela& t) const {
   const Duello& d = *duello_;
   const std::uint8_t bianco = tinta(GRIGIO, 15), nero = tinta(GRIGIO, 0);
   const std::string& id = d.stile().id;
-  if (informazioni) {                              // chi è, e quanto manca: verde se si è davanti
+  if (informazioni && mostra.distacco) {           // chi è, e quanto manca: verde se si è davanti
     vetro(t, 12, 70, 176, 46);
     t.rettangolo(13, 72, 7, 42, tinta(GRIGIO, 8)); t.rettangolo(14, 73, 5, 40, tinta(livrea_.rampa, static_cast<int>(livrea_.chiaro)));
     f_->medio.disegna(t, 24, 76, d.stile().nome, bianco, Allinea::sinistra, nero);
@@ -513,7 +520,7 @@ void Regia::rivale(Tela& t) const {
     } else f_->piccolo.disegna(t, 24, 97, "\"" + d.stile().soprannome + "\"", tinta(GRIGIO, 10));
   }
   const double da = d.ora - d.detto_a;
-  if (da > 3.8 || gara_->fase == Fase::arrivo) return;
+  if (!mostra.radio || da > 3.8 || gara_->fase == Fase::arrivo) return;
   // la radio: il volto e una riga, entra e esce di lato
   const Immagine* m = album_ ? album_->piccolo(id, d.detto == Momento::incidente ? "cupo" : d.detto == Momento::sorpassa ? "lieto" : "neutro") : nullptr;
   const std::string& frase = d.battuta();

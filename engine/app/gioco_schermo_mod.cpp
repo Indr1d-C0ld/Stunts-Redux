@@ -12,9 +12,10 @@ using namespace cornici;
 using comandi::Fonte;
 
 namespace {
-enum Bottone { B_ACCENDI = 1, B_INSTALLA, B_CREA, B_ESPORTA, B_TOGLI, B_CARTELLA, B_SU, B_GIU, B_ESCI, B_VOCE = 100, B_RIGA = 1000 };
+enum Bottone { B_ACCENDI = 1, B_INSTALLA, B_CREA, B_ESPORTA, B_TOGLI, B_CARTELLA, B_SU, B_GIU, B_ALTRO, B_ESCI, B_VOCE = 100, B_RIGA = 1000 };
 constexpr const char* TIPI[][2] = {{"auto", "Un'auto"}, {"pilota", "Un avversario"}, {"pista", "Una mia pista"}, {"scenario", "I colori di uno scenario"}, {"vita", "Chi vive in uno scenario"}, {"testi", "Le parole del gioco"}, {"niente", "Vuota, faccio io"}};
 constexpr const char* SCENARI[] = {"deserto", "tropicale", "alpino", "citta", "campagna"};
+constexpr const char* FILTRI[] = {"tutte", "in uso", "spente", "da sistemare", "solo le mie"};
 constexpr int FW = 320, FH = 180, RIGHE = 11, RX = 366, RY = 62, RW = 570, RH = 392;
 
 // Riduce una figura a 320x180 e a novantasei colori: taglia la nuvola dei colori a metà, dove è più larga, finché bastano.
@@ -89,6 +90,9 @@ void SchermoMod::guarda() {
   if (di_ == figura_di_) return;
   figura_di_ = di_; figura_.clear(); tav_ = base_;
   if (di_.empty() || !std::filesystem::is_regular_file(file, e)) return;
+  mostra_figura(file);
+}
+void SchermoMod::mostra_figura(const std::string& file) {
   try {
     const Immagine m = Immagine::bmp(file);
     std::array<std::uint32_t, COLORI_RITRATTO> rgb{};
@@ -132,12 +136,13 @@ void SchermoMod::scrivi(const std::string& domanda, const std::string& ora, size
 void SchermoMod::fai(int id) {
   const auto& v = c_.mod();
   if (id >= B_RIGA) { i_ = std::min(v.size() - 1, static_cast<size_t>(id - B_RIGA)); scorri_ = 0; return; }
+  if (id == B_ALTRO) { altro(); return; }
   if (id == B_INSTALLA) { if (s_.scegli_mod) s_.scegli_mod(); else di("trascinare il file sulla finestra del gioco"); return; }
   if (id == B_CREA) { if (c_.scrivibile()) apri_crea(); else di("qui non si può salvare"); return; }
   if (id == B_CARTELLA) { const std::string d = i_ < v.size() && !v[i_].compresa ? v[i_].cartella : c_.cartella(); std::error_code e; std::filesystem::create_directories(c_.cartella(), e); if (s_.apri_cartella && !d.empty()) s_.apri_cartella(d); di(d); return; }
   if (i_ >= v.size()) return;
   switch (id) {
-    case B_ACCENDI: di(c_.accendi(i_, !v[i_].accesa), 6); break;
+    case B_ACCENDI: figura_di_ = "?"; di(c_.accendi(i_, !v[i_].accesa), 6); break;
     case B_SU: if (i_) { c_.sposta(i_, -1); --i_; } break;
     case B_GIU: if (i_ + 1 < v.size()) { c_.sposta(i_, 1); ++i_; } break;
     case B_ESPORTA: prova([&] { const std::string f = c_.esporta(i_); s_.segna("condivise"); if (s_.apri_cartella) s_.apri_cartella(std::filesystem::path(f).parent_path().string()); di("pronta da dare a chi si vuole: " + f, 9); }); break;
@@ -160,11 +165,12 @@ std::vector<SchermoMod::Zona> SchermoMod::bottoni(const Scritte& sc) const {
   metti(B_ACCENDI, sc.conferma, c && v[i_].accesa ? "spegni" : "accendi", c);
   metti(B_INSTALLA, pad ? fam(Fonte::ovest) : "I", "installa");
   metti(B_CREA, pad ? fam(Fonte::nord) : "N", "crea");
-  metti(B_ESPORTA, pad ? fam(Fonte::rs) : "E", "da dare agli altri", c && v[i_].errori.empty());
+  metti(B_ESPORTA, pad ? fam(Fonte::rs) : "E", "esporta", c && v[i_].errori.empty());
   metti(B_SU, pad ? fam(Fonte::lb) : "PagSu", "prima", c && i_ > 0);
   metti(B_GIU, pad ? fam(Fonte::rb) : "PagGiù", "dopo", c && i_ + 1 < v.size());
   metti(B_CARTELLA, pad ? fam(Fonte::ls) : "O", "cartella");
   metti(B_TOGLI, pad ? fam(Fonte::back) : "Canc", "togli", c && !v[i_].compresa);
+  metti(B_ALTRO, pad ? fam(Fonte::start) : "Tab", "altro");
   return z;
 }
 
@@ -184,6 +190,9 @@ bool SchermoMod::passo(const Tasti& t, double dt) {
   switch (foglio_) {
     case Foglio::lista: {
       const auto& v = c_.mod();
+      const auto vis = visibili();
+      const auto vai = [&](int di_quanto) { if (vis.empty()) return; const auto q = std::find(vis.begin(), vis.end(), i_); const int n = static_cast<int>(vis.size()), k = q == vis.end() ? 0 : (static_cast<int>(q - vis.begin()) + di_quanto + n) % n; i_ = vis[static_cast<size_t>(k)]; scorri_ = 0; };
+      if (!vis.empty() && std::find(vis.begin(), vis.end(), i_) == vis.end()) vai(0);
       if (controllo_ > 1.2) {                      // chi sta scrivendo una mod salva il file e torna qui: è già riletto
         controllo_ = 0;
         if (c_.cambiati_i_file()) { const std::string id = i_ < v.size() ? v[i_].carta.id : ""; c_.rileggi(); scegli(id); i_ = std::min(i_, v.empty() ? 0 : v.size() - 1); figura_di_ = "?"; di("i file sono cambiati: riletti"); }
@@ -191,14 +200,14 @@ bool SchermoMod::passo(const Tasti& t, double dt) {
       if (t.battuto("F5")) { const std::string id = i_ < v.size() ? v[i_].carta.id : ""; c_.rileggi(); scegli(id); i_ = std::min(i_, v.empty() ? 0 : v.size() - 1); figura_di_ = "?"; di("riletto tutto"); }
       if (t.battuto("PageUp") || t.colpo(Fonte::lb) || (t.maiusc && t.su)) fai(B_SU);
       else if (t.battuto("PageDown") || t.colpo(Fonte::rb) || (t.maiusc && t.giu)) fai(B_GIU);
-      else if (!v.empty() && t.su) { i_ = (i_ + v.size() - 1) % v.size(); scorri_ = 0; }
-      else if (!v.empty() && t.giu) { i_ = (i_ + 1) % v.size(); scorri_ = 0; }
+      else if (t.su) vai(-1);
+      else if (t.giu) vai(1);
       if (t.sinistra) scorri_ = std::max(0, scorri_ - 4);
       if (t.destra) scorri_ += 4;
-      if (t.mouse.rotella) { if (sopra(RX, RY, RW, RH)) scorri_ = std::max(0, scorri_ - t.mouse.rotella * 2); else if (!v.empty()) i_ = static_cast<size_t>(std::clamp<std::ptrdiff_t>(static_cast<std::ptrdiff_t>(i_) - t.mouse.rotella, 0, static_cast<std::ptrdiff_t>(v.size()) - 1)); }
+      if (t.mouse.rotella) { if (sopra(RX, RY, RW, RH)) scorri_ = std::max(0, scorri_ - t.mouse.rotella * 2); else vai(t.mouse.rotella > 0 ? -1 : 1); }
       if (t.mouse.premuto) {
-        const int n = static_cast<int>(v.size()), da = std::clamp(static_cast<int>(i_) - RIGHE / 2, 0, std::max(0, n - RIGHE));
-        for (int i = 0; i < RIGHE && da + i < n; ++i) if (sopra(30, 68 + i * 35, 320, 33)) { const auto k = static_cast<size_t>(da + i); const bool leva = t.mouse.x < 68; i_ = k; scorri_ = 0; if (leva) fai(B_ACCENDI); break; }
+        const int n = static_cast<int>(vis.size()), qui = static_cast<int>(std::find(vis.begin(), vis.end(), i_) - vis.begin()), da = std::clamp(qui - RIGHE / 2, 0, std::max(0, n - RIGHE));
+        for (int i = 0; i < RIGHE && da + i < n; ++i) if (sopra(30, 68 + i * 35, 320, 33)) { const auto k = vis[static_cast<size_t>(da + i)]; const bool leva = t.mouse.x < 68; i_ = k; scorri_ = 0; if (leva) fai(B_ACCENDI); break; }
         for (const auto& z : bottoni(Scritte{})) if (sopra(z.x, z.y, z.w, z.h) && !z.spenta) { fai(z.id); break; }
       }
       if (t.conferma) fai(B_ACCENDI);
@@ -207,7 +216,9 @@ bool SchermoMod::passo(const Tasti& t, double dt) {
       else if (t.battuto("E") || t.colpo(Fonte::rs)) fai(B_ESPORTA);
       else if (t.battuto("O") || t.colpo(Fonte::ls)) fai(B_CARTELLA);
       else if (t.battuto("Delete") || t.colpo(Fonte::back)) fai(B_TOGLI);
-      else if (t.indietro) return false;
+      else if (t.battuto("Tab") || t.colpo(Fonte::start)) fai(B_ALTRO);
+      else if (t.battuto("F")) cerca();
+      else if (t.indietro) { if (cerca_.empty() && !filtro_) return false; cerca_.clear(); filtro_ = 0; di("di nuovo tutte"); }
       guarda();
       break;
     }
@@ -265,6 +276,26 @@ bool SchermoMod::passo(const Tasti& t, double dt) {
       if (t.indietro) { foglio_ = Foglio::lista; voce_ = 0; break; }
       if (righe(static_cast<int>(risposte_.size()), 206, 280, 548, 30)) { const auto f = risposte_[static_cast<size_t>(voce_)].second; foglio_ = Foglio::lista; voce_ = 0; f(); guarda(); }
       break;
+    case Foglio::elenco: {
+      if (pila_.empty()) { foglio_ = Foglio::lista; break; }
+      const auto v = pila_.back().voci();
+      const auto indietro = [&] { voce_ = pila_.back().dov_era; pila_.pop_back(); if (!pila_.empty()) return; if (studio_torna_) { studio_torna_ = false; foglio_ = Foglio::studia; } else { foglio_ = Foglio::lista; voce_ = 0; guarda(); } };
+      if (t.indietro) { indietro(); break; }
+      if (v.empty()) break;
+      const int n = static_cast<int>(v.size());
+      voce_ = std::clamp(voce_, 0, n - 1);
+      if (t.mouse.rotella) voce_ = std::clamp(voce_ - t.mouse.rotella, 0, n - 1);
+      const int da = std::clamp(voce_ - 5, 0, std::max(0, n - 11));
+      bool ok = t.conferma;
+      if (t.su) voce_ = (voce_ + n - 1) % n;
+      if (t.giu) voce_ = (voce_ + 1) % n;
+      if (punta) for (int i = 0; i < 11 && da + i < n; ++i) if (sopra(206, 122 + i * 24, 548, 24)) { voce_ = da + i; ok |= t.mouse.premuto; }
+      const auto& q = v[static_cast<size_t>(voce_)];
+      if (q.gira && (t.sinistra || t.destra || ok)) q.gira(t.sinistra ? -1 : 1);
+      else if (q.fai && ok) q.fai();
+      break;
+    }
+    case Foglio::studia: passo_studia(t); break;
   }
   return true;
 }
@@ -275,23 +306,24 @@ void SchermoMod::disegna(Tela& t, const Scritte& sc) {
   t.sfuma(0, 0, LARGO, ALTO, GRIGIO, 2.6, 0.8);
   f_.titolo.disegna(t, 32, 20, "MOD", ORO, Allinea::sinistra, NERO);
   const size_t n = c_.mod().size(), a = c_.attive();
-  f_.medio.disegna(t, LARGO - 32, 28, n ? std::to_string(a) + (a == 1 ? " in uso su " : " in uso su ") + std::to_string(n) : "nessuna mod", CHIARO, Allinea::destra);
-  disegna_lista(t, sc);
-  if (foglio_ != Foglio::lista) disegna_foglio(t, sc);
+  f_.medio.disegna(t, LARGO - 32, 28, !cerca_.empty() ? "cerco: " + cerca_ : filtro_ ? std::string(FILTRI[filtro_]) : n ? std::to_string(a) + (a == 1 ? " in uso su " : " in uso su ") + std::to_string(n) : "nessuna mod", CHIARO, Allinea::destra);
+  if (foglio_ == Foglio::studia) disegna_studia(t, sc); else disegna_lista(t, sc);
+  if (foglio_ != Foglio::lista && foglio_ != Foglio::studia) disegna_foglio(t, sc);
   if (avviso_t_ > 0) {
     const int w = std::min(LARGO - 48, std::max(260, f_.medio.misura(avviso_) + 32));
     const bool due = f_.medio.misura(avviso_) + 32 > LARGO - 48;
     t.rettangolo((LARGO - w) / 2 - 1, 493 - (due ? 16 : 0), w + 2, due ? 42 : 26, NERO); t.sfuma((LARGO - w) / 2, 494 - (due ? 16 : 0), w, due ? 40 : 24, ARANCIO, 6, 4);
     if (due) a_capo(t, f_.medio, (LARGO - w) / 2 + 14, 484, avviso_, w - 28, BIANCO, 16); else f_.medio.disegna(t, LARGO / 2, 501, avviso_, BIANCO, Allinea::centro);
-  } else f_.piccolo.disegna(t, LARGO / 2, 502, foglio_ == Foglio::lista ? "la più in basso vince sulle altre     le auto e i piloti cambiati hanno i loro primati, a parte     " + sc.indietro + ": indietro" : sc.frecce + ": scegli e cambia     " + sc.conferma + ": conferma     " + sc.indietro + ": lascia perdere", CHIARO, Allinea::centro);
+  } else f_.piccolo.disegna(t, LARGO / 2, 502, foglio_ == Foglio::studia ? sc.frecce + ": scegli     " + sc.conferma + (aperto_ < 0 ? ": apri" : ": copia in una mod") + "     " + (sc.pad ? "" : "PagSu PagGiù: scorri     ") + sc.indietro + ": indietro" : foglio_ == Foglio::lista ? "la più in basso vince sulle altre     le auto e i piloti cambiati hanno i loro primati, a parte     " + sc.indietro + ": indietro" : sc.frecce + ": scegli e cambia     " + sc.conferma + ": conferma     " + sc.indietro + ": lascia perdere", CHIARO, Allinea::centro);
 }
 
 void SchermoMod::disegna_lista(Tela& t, const Scritte& sc) {
   lastra(t, 24, RY, 330, RH);
   const auto& v = c_.mod();
-  const int n = static_cast<int>(v.size()), da = std::clamp(static_cast<int>(i_) - RIGHE / 2, 0, std::max(0, n - RIGHE));
+  const auto vis = visibili();
+  const int n = static_cast<int>(vis.size()), da = std::clamp(static_cast<int>(std::find(vis.begin(), vis.end(), i_) - vis.begin()) - RIGHE / 2, 0, std::max(0, n - RIGHE));
   for (int i = 0; i < RIGHE && da + i < n; ++i) {
-    const auto k = static_cast<size_t>(da + i);
+    const auto k = vis[static_cast<size_t>(da + i)];
     const Mod& m = v[k];
     const int y = 68 + i * 35;
     if (k == i_) t.rettangolo(30, y, 320, 33, tinta(ARANCIO, 5));
@@ -302,9 +334,10 @@ void SchermoMod::disegna_lista(Tela& t, const Scritte& sc) {
   }
   if (da > 0) t.poligono({{182, 66}, {190, 66}, {186, 63}}, ORO);
   if (da + RIGHE < n) t.poligono({{182, 450}, {190, 450}, {186, 453}}, ORO);
-  if (!n) a_capo(t, f_.medio, 44, 84, "Qui compaiono le mod: auto, piloti, piste, colori e parole fatti da altri o da te. Per installarne una basta trascinare il suo file sulla finestra.", 290, CHIARO, 18);
+  if (!n && !v.empty()) a_capo(t, f_.medio, 44, 84, "Nessuna mod così. " + sc.indietro + ": di nuovo tutte.", 290, CHIARO, 18);
+  else if (!n) a_capo(t, f_.medio, 44, 84, "Qui compaiono le mod: auto, piloti, piste, colori e parole fatti da altri o da te. Per installarne una basta trascinare il suo file sulla finestra.", 290, CHIARO, 18);
   lastra(t, RX, RY, RW, RH);
-  if (i_ < v.size()) disegna_carta(t, v[i_], RX, RY, RW, RH, true);
+  if (i_ < v.size() && n) disegna_carta(t, v[i_], RX, RY, RW, RH, true);
   for (const auto& z : bottoni(sc)) { t.rettangolo(z.x, z.y, z.w, z.h, NERO); t.sfuma(z.x + 1, z.y + 1, z.w - 2, z.h - 2, GRIGIO, z.spenta ? 2.2 : 4.6, z.spenta ? 1.6 : 2.8); f_.medio.disegna(t, z.x + z.w / 2, z.y + 8, z.testo, z.spenta ? tinta(GRIGIO, 5) : CHIARO, Allinea::centro); }
 }
 
@@ -316,8 +349,7 @@ void SchermoMod::disegna_carta(Tela& t, const Mod& m, int x, int y, int w, int h
   const bool c_e = figura && !figura_.empty();
   if (c_e) {
     const int fx = x + w - FW - 14, fy = y + 56;
-    t.rettangolo(fx - 2, fy - 2, FW + 4, FH + 4, NERO); t.cornice(fx - 1, fy - 1, FW + 2, FH + 2, tinta(GRIGIO, 6));
-    for (int j = 0; j < FH; ++j) std::copy_n(figura_.begin() + static_cast<std::ptrdiff_t>(j) * FW, FW, t.riga(fy + j) + fx);
+    disegna_figura(t, fx, fy);
     largo = w - FW - 44;
   }
   // ciò che c'è da dire, riga per riga; se non ci sta tutto si scorre
@@ -347,9 +379,10 @@ void SchermoMod::disegna_carta(Tela& t, const Mod& m, int x, int y, int w, int h
     static const std::pair<const char*, const char*> CHE[] = {{"auto", "auto"}, {"forma", "carrozzeria"}, {"cruscotto", "cruscotto"}, {"pilota", "pilota"}, {"ritratto", "ritratto"}, {"pista", "pista"}, {"stampo", "stampo"}, {"gamepad", "gamepad"}, {"scenario", "scenario"}, {"vita", "abitanti"}, {"testi", "parole"}, {"veste", "vesti"}, {"carattere", "carattere"}};
     std::string che = c.tipo;
     for (const auto& [a, b] : CHE) if (c.tipo == a) che = b;
-    avvolgi(che + "  " + c.titolo + (c.copre.empty() ? "" : c.copre == "il gioco" ? ", al posto di quello del gioco" : ", al posto di quello di " + c.copre), c.copre.empty() ? CHIARO : tinta(ARANCIO, 11), true, largo, primo ? 8 : 2);
+    avvolgi(che + "  " + c.titolo + (c.copre.empty() ? "" : c.copre == "il gioco" ? ", al posto di quello del gioco" : ", al posto di quello di " + c.copre) + (c.coperta.empty() ? "" : "; ma adesso vale quello di " + c.coperta), !c.coperta.empty() ? SPENTO : c.copre.empty() ? CHIARO : tinta(ARANCIO, 11), true, largo, primo ? 8 : 2);
     primo = false;
   }
+  for (size_t o = 0; o < m.carta.opzioni.size(); ++o) { const auto& q = m.carta.opzioni[o]; avvolgi("opzione  " + q.nome + ": " + q.scelte[o < m.scelte.size() ? static_cast<size_t>(m.scelte[o]) : 0], tinta(VERDE, 12), true, largo, 6); }
   for (const auto& [id, ve] : m.carta.richiede) avvolgi("richiede " + id + " " + ve, c_.trova(id) >= 0 ? CHIARO : tinta(ROSSO, 12), true, largo, 6);
   for (const auto& id : m.carta.esclude) avvolgi("non va insieme a " + id, CHIARO, true, largo, 6);
   for (const auto& a : m.avvisi) avvolgi("avviso: " + a, tinta(ARANCIO, 10), true, largo, 6);
@@ -417,6 +450,26 @@ void SchermoMod::disegna_foglio(Tela& t, const Scritte& sc) {
       f_.grande.disegna(t, 230, 227, testo_ + (std::fmod(tempo_, 0.9) < 0.5 ? "_" : ""), BIANCO);
       f_.piccolo.disegna(t, 216, 266, sc.pad ? "su e giù cambiano la lettera, destra ne aggiunge una, sinistra la toglie" : "si scrive con la tastiera", SPENTO);
       break;
+    case Foglio::elenco: {
+      if (pila_.empty()) break;
+      const auto v = pila_.back().voci();
+      const int n = static_cast<int>(v.size()), q = std::clamp(voce_, 0, std::max(0, n - 1)), da = std::clamp(q - 5, 0, std::max(0, n - 11));
+      f_.grande.disegna(t, 216, 90, taglia(f_.grande, pila_.back().titolo, 520), ORO, Allinea::sinistra, NERO);
+      for (int i = 0; i < 11 && da + i < n; ++i) {
+        const auto& w = v[static_cast<size_t>(da + i)];
+        const bool qui = da + i == q, morta = !w.fai && !w.gira;
+        const int y = 122 + i * 24;
+        riga(y, 24, qui);
+        f_.medio.disegna(t, 222, y + 6, taglia(f_.medio, w.testo, 300), qui ? BIANCO : morta ? SPENTO : CHIARO);
+        const std::string s = taglia(f_.medio, w.valore, 200);
+        f_.medio.disegna(t, 736, y + 6, s, qui ? BIANCO : SPENTO, Allinea::destra);
+        if (qui && w.gira) { const double x = 730 - f_.medio.misura(s); t.poligono({{x - 7, y + 11.0}, {x, y + 6.0}, {x, y + 17.0}}, ORO); t.poligono({{749, y + 11.0}, {742, y + 6.0}, {742, y + 17.0}}, ORO); }
+      }
+      if (da > 0) t.poligono({{476, 121}, {484, 121}, {480, 117}}, ORO);
+      if (da + 11 < n) t.poligono({{476, 388}, {484, 388}, {480, 392}}, ORO);
+      if (n) a_capo(t, f_.medio, 222, 402, v[static_cast<size_t>(q)].spiega, 520, CHIARO, 17);
+      break;
+    }
     case Foglio::domanda:
       a_capo(t, f_.medio, 222, 190, domanda_, 520, BIANCO, 18);
       for (size_t i = 0; i < risposte_.size(); ++i) { const int y = 280 + static_cast<int>(i) * 30; riga(y, 30, static_cast<int>(i) == voce_); f_.medio.disegna(t, 222, y + 9, risposte_[i].first, static_cast<int>(i) == voce_ ? BIANCO : CHIARO); }

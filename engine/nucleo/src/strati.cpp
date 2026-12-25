@@ -114,9 +114,33 @@ CartaMod leggi_carta(const std::string& file) {
       c.richiede[std::string(k.str())] = *v;
     }
   }
+  if (const auto* n = t.get("opzioni")) {
+    const auto* q = n->as_table();
+    if (!q) throw guaio(n, "[opzioni]: ogni opzione è una sezione [opzioni.sigla]");
+    for (const auto& [k, x] : *q) {
+      OpzioneMod o;
+      o.chiave = k.str();
+      const std::string qui = "[opzioni." + o.chiave + "]";
+      const auto* s = x.as_table();
+      if (!s || !sigla_mod(o.chiave)) throw guaio(&x, qui + ": serve una sezione, con una sigla di minuscole, cifre e trattini");
+      if (c.opzioni.size() >= 12) throw guaio(&x, "[opzioni]: al massimo 12");
+      o.nome = (*s)["nome"].value_or(std::string()); o.spiega = (*s)["spiega"].value_or(std::string());
+      if (o.nome.empty() || o.nome.size() > 48 || o.spiega.size() > 300) throw guaio(&x, qui + ": nome da 1 a 48 lettere, spiega fino a 300");
+      for (const auto& [che, dove] : {std::pair{"scelte", &o.scelte}, std::pair{"cartelle", &o.cartelle}}) {
+        const auto* a = (*s)[che].as_array();
+        if (!a) throw guaio(&x, qui + ": manca " + che + ", un elenco di testi");
+        for (const auto& v : *a) { const auto w = v.value<std::string>(); if (!w || !v.is_string()) throw guaio(&v, qui + " " + che + ": servono testi fra virgolette"); dove->push_back(*w); }
+      }
+      if (o.scelte.size() < 2 || o.scelte.size() > 12 || o.cartelle.size() != o.scelte.size()) throw guaio(&x, qui + ": da 2 a 12 scelte, e una cartella per ognuna (\"\" se non aggiunge niente)");
+      for (const auto& v : o.scelte) if (v.empty() || v.size() > 32) throw guaio(&x, qui + ": ogni scelta ha un nome da 1 a 32 lettere");
+      for (const auto& v : o.cartelle) if (!v.empty() && !sigla_mod(v)) throw guaio(&x, qui + ": \"" + v + "\" non è il nome di una cartella di varianti/");
+      for (const auto& [k2, y] : *s) if (k2.str() != "nome" && k2.str() != "spiega" && k2.str() != "scelte" && k2.str() != "cartelle") c.avvisi.push_back(file + ":" + std::to_string(y.source().begin.line) + ": non conosco \"" + std::string(k2.str()) + "\"");
+      c.opzioni.push_back(std::move(o));
+    }
+  }
   static constexpr const char* NOTE[] = {"id", "nome", "autore", "versione", "licenza", "descrizione", "gioco", "formato", "esclude"};
   for (const auto& [k, x] : *m) if (std::none_of(std::begin(NOTE), std::end(NOTE), [&](const char* q) { return k.str() == q; })) c.avvisi.push_back(file + ":" + std::to_string(x.source().begin.line) + ": non conosco \"" + std::string(k.str()) + "\"");
-  for (const auto& [k, x] : t) if (k.str() != "mod" && k.str() != "richiede") c.avvisi.push_back(file + ":" + std::to_string(x.source().begin.line) + ": non conosco [" + std::string(k.str()) + "]");
+  for (const auto& [k, x] : t) if (k.str() != "mod" && k.str() != "richiede" && k.str() != "opzioni") c.avvisi.push_back(file + ":" + std::to_string(x.source().begin.line) + ": non conosco [" + std::string(k.str()) + "]");
   return c;
 }
 
@@ -127,6 +151,11 @@ std::string scrivi_carta(const CartaMod& c) {
     << "\ndescrizione = " << q(c.descrizione) << "\nformato = " << c.formato << "\ngioco = " << q(c.gioco.empty() ? STUNTS_VERSIONE : c.gioco) << "\n";
   if (!c.esclude.empty()) { o << "esclude = ["; for (size_t i = 0; i < c.esclude.size(); ++i) o << (i ? ", " : "") << q(c.esclude[i]); o << "]\n"; }
   if (!c.richiede.empty()) { o << "\n[richiede]\n"; for (const auto& [k, v] : c.richiede) o << k << " = " << q(v) << "\n"; }
+  for (const auto& p : c.opzioni) {
+    o << "\n[opzioni." << p.chiave << "]\nnome = " << q(p.nome) << "\n";
+    if (!p.spiega.empty()) o << "spiega = " << q(p.spiega) << "\n";
+    for (const auto& [che, v] : {std::pair{"scelte", &p.scelte}, std::pair{"cartelle", &p.cartelle}}) { o << che << " = ["; for (size_t i = 0; i < v->size(); ++i) o << (i ? ", " : "") << q((*v)[i]); o << "]\n"; }
+  }
   return o.str();
 }
 

@@ -19,13 +19,14 @@ void Suono::motore(const nucleo::Scheda& s, const nucleo::Scheda* altra) {
   auto n = std::make_unique<Sintesi>(s);
   auto m = altra ? std::make_unique<Sintesi>(*altra) : nullptr;
   std::lock_guard l(m_);
-  sintesi_ = std::move(n); seconda_ = std::move(m); stato_ = {}; altra_ = {}; suona_ = false; sinistra_ = destra_ = 0;
+  sintesi_ = std::move(n); seconda_ = std::move(m); stato_ = {}; altra_ = {}; if (sintesi_) sintesi_->misto = v_.misto; if (seconda_) seconda_->misto = v_.misto; suona_ = false; sinistra_ = destra_ = 0;
 }
 void Suono::aggiorna(const Suoni& s, const Altrui& altra) {
   std::lock_guard l(m_);
   const float urto = std::max(stato_.urto, s.urto), tuono = std::max(stato_.tuono, s.tuono);          // un urto dura un attimo: non va perso fra due riempimenti
   stato_ = s; stato_.urto = urto; stato_.tuono = tuono; altra_ = altra; suona_ = true;
 }
+void Suono::volumi(const Volumi& v) { std::lock_guard l(m_); v_ = v; if (sintesi_) sintesi_->misto = v.misto; if (seconda_) seconda_->misto = v.misto; }
 void Suono::suona(std::vector<float> s) { std::lock_guard l(m_); una_ = std::move(s); una_da_ = 0; }
 void Suono::zitto() { std::lock_guard l(m_); suona_ = false; }
 
@@ -42,14 +43,15 @@ void Suono::riempi(void* io, SDL_AudioStream* f, int serve, int) {
       const bool sente = s.seconda_ && vivo && (s.altra_.volume > 0.004f || s.sinistra_ + s.destra_ > 0.004f);
       if (sente) s.seconda_->riempi(c.data(), n, s.altra_.s); else std::fill_n(c.data(), n, 0.0f);
       const float meta = s.suona_ && !s.muto_ ? 1.0f : 0.0f;
-      const float vs = s.altra_.volume * std::sqrt(0.5f * (1 - 0.8f * s.altra_.lato)) * 1.414f, vd = s.altra_.volume * std::sqrt(0.5f * (1 + 0.8f * s.altra_.lato)) * 1.414f;
+      const float lato = s.v_.stereo ? s.altra_.lato : 0.0f, forte = s.altra_.volume * s.v_.rivale, tutto = s.v_.generale;
+      const float vs = forte * std::sqrt(0.5f * (1 - 0.8f * lato)) * 1.414f, vd = forte * std::sqrt(0.5f * (1 + 0.8f * lato)) * 1.414f;
       for (int i = 0; i < n; ++i) {
         const auto k = static_cast<size_t>(i);
         s.volume_ += (meta - s.volume_) * 0.0006f; s.sinistra_ += (vs - s.sinistra_) * 0.0015f; s.destra_ += (vd - s.destra_) * 0.0015f;
         const float mia = b[k] * (sente ? 0.86f : 1.0f);
-        const float una = s.una_da_ < s.una_.size() ? s.una_[s.una_da_++] * (s.muto_ ? 0.0f : 0.7f) : 0.0f;
-        due[k * 2] = std::clamp((mia + c[k] * s.sinistra_) * s.volume_ + una, -1.0f, 1.0f);
-        due[k * 2 + 1] = std::clamp((mia + c[k] * s.destra_) * s.volume_ + una, -1.0f, 1.0f);
+        const float una = s.una_da_ < s.una_.size() ? s.una_[s.una_da_++] * (s.muto_ ? 0.0f : 0.7f * s.v_.squilli) : 0.0f;
+        due[k * 2] = std::clamp(((mia + c[k] * s.sinistra_) * s.volume_ + una) * tutto, -1.0f, 1.0f);
+        due[k * 2 + 1] = std::clamp(((mia + c[k] * s.destra_) * s.volume_ + una) * tutto, -1.0f, 1.0f);
       }
     }
     SDL_PutAudioStreamData(f, due.data(), n * 8);

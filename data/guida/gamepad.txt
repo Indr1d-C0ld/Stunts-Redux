@@ -1,0 +1,3 @@
+I profili dei gamepad: quale pulsante fa che cosa, quanto sono larghe le zone morte, come risponde lo sterzo.
+
+Il modo più comodo di farne uno è Impostazioni, Comandi, Gamepad: si regola tutto provando, e il profilo finisce in un file come questi, pronto da mettere in una mod.

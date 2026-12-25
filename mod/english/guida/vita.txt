@@ -1,0 +1,13 @@
+Who lives around the track, one file per setting: crowd, marshals, animals, vehicles and sky. One line per thing.
+  folla 0.95
+  animale mucca 3 3 6
+  stormo rondine 5 3 7 giorno
+  mezzo trattore 2 lavora
+  cielo mongolfiera 4
+  suono uccelli 0.8
+
+= The lines
+animale KEY HERDS FROM TO: how many herds, from how many to how many head. At the end you can write giorno (day) or notte (night).
+veste: a way the crowd dresses, with hat, top, bottom, shoes and what they carry.
+
+The game decides where they stand, never closer than three metres to the road, and they all jump aside: nobody can be run over.

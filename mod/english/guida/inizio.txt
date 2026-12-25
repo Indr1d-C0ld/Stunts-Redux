@@ -1,0 +1,30 @@
+Everything in this game that is a car, a rival, a track, a colour or a sentence lives in text files and images. They are all here on the left, sorted by kind: read them, copy them into a mod and change them.
+
+= How it works
+1. Pick a kind, then a file. Enter copies it into a mod.
+2. The mod switches itself on. O opens its folder: change the file with any text editor.
+3. Come back to the Mods screen and the game has already read it again. If there is a mistake the mod stops and tells you file, line and reason.
+4. When it works, E writes a .stuntsmod file to give to others.
+
+= Replace or add
+A file with the same name as one of the game's takes its place; with a new name it is added. Copying from here replaces a file that already exists. For an extra car or rival use N, Create: it changes the code by itself and brings along body, dashboard and portraits.
+
+= The identity card
+Every mod is a folder with a mod.toml inside:
+  [mod]
+  id = "my-mod"
+  nome = "My mod"
+  autore = "the player"
+  versione = "1.0"
+[richiede] lists the other mods it needs, esclude the ones it cannot live with.
+
+= Leaving a choice to the player
+  [opzioni.cielo]
+  nome = "Sky"
+  scelte = ["starry", "overcast"]
+  cartelle = ["", "overcast"]
+With the second choice the game puts on top of the mod whatever it finds in varianti/overcast, laid out like a mod: varianti/overcast/scenari/deserto.txt. Change it from More, Options of this mod.
+
+= The rules
+A mod holds only data: the game never runs anything. If two mods touch the same file, the lower one in the list wins. If a car's physics changes, its records are kept apart.
+The full guide, with every word of every format, is docs/MOD.md in the game folder (in Italian).

@@ -1,0 +1,3 @@
+Pieces of track already assembled, to lay in the track editor in one go: a jump with its ramp and landing, a set of corners.
+
+Make them in the editor: select an area and Ctrl B saves it as a stamp. The file then goes in stampi/ in a mod. The list is sorted by name: that is why they start with a number.

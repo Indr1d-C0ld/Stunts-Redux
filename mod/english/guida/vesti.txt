@@ -1,0 +1,11 @@
+What a car can wear in the garage: the maker's paints, liveries, wheels, accessories and ready-made looks. The code is that of the body.
+
+= A paint, a look
+  tinta blu Midnight | #16306c | metallizzata
+  pronta notte | Night in town | Blue, sober. | tinta=#16306c numero=7
+Finishes: metallizzata (metallic), perlata (pearl), cangiante (colour-shifting), satinata (satin), opaca (matt), cromata (chrome).
+
+= A livery
+It starts with livrea code | name and ends with fine. In between go the paint lines of the bodies, plus the colours SECONDA and TERZA that the player picks.
+
+A mod's file takes the whole place of the game's: start from a copy. The entries of a look are the ones the garage writes with Copy as text.

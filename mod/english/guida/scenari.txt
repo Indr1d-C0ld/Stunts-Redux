@@ -1,0 +1,11 @@
+The colours, light and sky of the five settings: deserto (desert), tropicale (tropics), alpino (alps), citta (city), campagna (countryside).
+  cielo #01030a #0a1838 #3e5c84
+  sole 0.42 0.72 -0.40
+  visibilita 1500
+  stelle 1.0
+
+= The words
+cielo (sky), prato (grass), suolo (ground), chioma (foliage), roccia (rock), acqua (water): 2 to 16 colours, dark to light.
+sole: where the light comes from, east, height, north. ambiente and diretta: how much of it. visibilita in metres, nubi (clouds) 0 to 2, stelle (stars) 0 to 1, astro sole or astro luna.
+
+What you leave out stays as it is: one mod can change the sky and another the grass. To offer several versions of the same mod use options, explained in Where to start.

@@ -20,6 +20,10 @@ struct Suoni {                                     // ciò che serve a un istant
   static Suoni da(const nucleo::Veicolo& v, bool dentro);
 };
 
+struct Misto {                                     // quanto forte ogni famiglia di suoni; 1: com'è nata
+  float motore = 1, gomme = 1, vento = 1, urti = 1, pioggia = 1, folla = 1;
+};
+
 struct Altrui {                                    // l'altra auto, come arriva alle orecchie di chi guida
   Suoni s;
   float volume = 0, lato = 0;                      // lato: -1 tutta a sinistra, 1 tutta a destra
@@ -31,6 +35,7 @@ class Sintesi {
   static constexpr int FREQUENZA = 48000;
   explicit Sintesi(const nucleo::Scheda& s);
   void riempi(float* out, int campioni, const Suoni& meta);      // mono, -1..1
+  Misto misto;
 
  private:
   struct Risuona { float a1 = 0, a2 = 0, g = 0, y1 = 0, y2 = 0; void accorda(float hz, float q, float forza); float passo(float x) { const float y = g * x - a1 * y1 - a2 * y2; y2 = y1; y1 = y; return y; } };

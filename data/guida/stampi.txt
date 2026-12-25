@@ -1,0 +1,3 @@
+Pezzi di pista già montati, da posare nel cantiere in un colpo: un salto con la sua rampa e il suo atterraggio, una serie di curve.
+
+Si fanno nel cantiere: si seleziona una zona e Ctrl B la salva come stampo. Il file va poi in stampi/ di una mod. L'ordine nell'elenco è quello dei nomi: per questo cominciano con un numero.

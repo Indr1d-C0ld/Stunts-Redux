@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(stunts VERSION 1.0.0 LANGUAGES C CXX)
+project(stunts VERSION 1.1.0 LANGUAGES C CXX)
 
 #   nucleo       simulazione deterministica a passo fisso, senza grafica né SDL
 #   grafica      tela 960x540 a 256 colori indicizzati, modelli, mondo, cruscotto (senza SDL)

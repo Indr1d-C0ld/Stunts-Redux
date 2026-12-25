@@ -1,0 +1,6 @@
+Le piste si fanno nel cantiere, non a mano: Costruisci una pista, poi Esporta la pista scrive un .pista, che è un testo con titolo, autore, note, tempo dell'autore e percorso.
+
+= In una mod
+Si mettono in piste/, come .pista o come .TRK, il formato del gioco del 1990. Con N, Crea, Una mia pista il gioco lo fa da solo.
+
+Le piste di una mod si aggiungono a quelle che ci sono; i loro tempi si tengono per percorso, non per nome. Le piste originali del 1990 appartengono ai loro proprietari: in una mod da dare ad altri non vanno messe.

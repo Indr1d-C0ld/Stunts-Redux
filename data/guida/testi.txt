@@ -1,0 +1,10 @@
+Ogni frase che il gioco mostra si può tradurre o cambiare: una riga per frase.
+  Garage e piste = Garage and tracks
+  sorpassi {1} a {2} = overtakes {1} to {2}
+{1} e {2} stanno al posto di ciò che cambia, e si possono spostare. Le scritte tutte maiuscole si traducono da sole.
+
+= Una lingua nuova
+Una mod che contiene solo parole compare da sola in Impostazioni, Gioco, Lingua. Per sapere che cosa manca si gioca con la traduzione accesa e si legge il file:
+  stunts --raccogli-testi mancano.txt
+
+Anche queste pagine si traducono: basta un file con lo stesso nome nella cartella guida della mod. La traduzione inglese è un esempio completo.

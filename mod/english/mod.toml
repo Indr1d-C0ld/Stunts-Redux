@@ -2,7 +2,7 @@
 id = "english"
 nome = "English"
 autore = "Melchior"
-versione = "1.0"
+versione = "1.1"
 licenza = "GPL-3.0-or-later"
 descrizione = "The whole game in English: menus, car sheets, instruments, co-driver notes, rivals' lines and the track editor. It is also the example to follow for a translation into any other language: copy testi/english.txt and change the right-hand side."
 formato = 1

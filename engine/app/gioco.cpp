@@ -82,7 +82,8 @@ Gioco::Gioco(std::string dati, std::string piste, std::string primati, comandi::
   if (!banco_) { banco_mio_ = std::make_unique<comandi::Banco>(dati_ + "/gamepad", casa_.empty() ? "" : casa_ + "/gamepad"); banco_ = banco_mio_.get(); }
   schermo_comandi_ = std::make_unique<SchermoComandi>(*banco_, f_);
   if (!primati.empty()) opzioni_ = (std::filesystem::path(primati).parent_path() / "opzioni.txt").string();
-  { std::ifstream f(opzioni_); std::string k; int v = 0; while (f >> k >> v) { if (k == "vita" && v >= 0 && v < 3) vita_ = v; if (k == "danni" && v >= 0 && v < 4) severita_ = static_cast<Severita>(v); if (k == "fantasma" && v >= 0 && v < 3) contro_ = static_cast<Contro>(v); if (k == "tempo" && v == 99) sorpresa_ = true; if (k == "tempo" && v >= 0 && v < Meteo::QUANTI) cielo_.che = static_cast<Meteo::Che>(v); if (k == "ora" && v >= 0 && v < Meteo::ORE) cielo_.ora = static_cast<Meteo::Ora>(v); } }
+  { std::ifstream f(opzioni_); std::string l, k; int v = 0; while (std::getline(f, l)) { if (scelte_.leggi(l)) continue; std::istringstream r(l); if (!(r >> k >> v)) continue; if (k == "vita" && v >= 0 && v < 3) vita_ = v; if (k == "danni" && v >= 0 && v < 4) severita_ = static_cast<Severita>(v); if (k == "fantasma" && v >= 0 && v < 3) contro_ = static_cast<Contro>(v); if (k == "tempo" && v == 99) sorpresa_ = true; if (k == "tempo" && v >= 0 && v < Meteo::QUANTI) cielo_.che = static_cast<Meteo::Che>(v); if (k == "ora" && v >= 0 && v < Meteo::ORE) cielo_.ora = static_cast<Meteo::Ora>(v); } }
+  { using impostazioni::V; vista_ = static_cast<Vista>(scelte_.di(V::vista)); aiuti_ = {scelte_.si(V::cambio), scelte_.si(V::abs), scelte_.si(V::trazione), scelte_.si(V::sterzo)}; }
   for (const auto& s : leggi_garage(strati_)) di_serie_["auto/" + s.id] = s.impronta();
   for (const auto& p : leggi_piloti(strati_)) di_serie_["piloti/" + p.id] = p.impronta();
   archivio_ = std::make_unique<Archivio>(cartella_piste_, casa_, dati_ + "/stampi", dati_ + "/piste");
@@ -97,7 +98,7 @@ Gioco::Gioco(std::string dati, std::string piste, std::string primati, comandi::
     for (const auto& [k, v] : primati_.tutti()) {
       const size_t i = k.find(' ');
       std::string p = k.substr(0, std::min(i, k.find('%'))), a = i == std::string::npos ? "" : k.substr(i + 1);
-      if (v <= 0 || a.empty() || a.find('~') != std::string::npos) continue;
+      if (v <= 0 || a.empty() || a.find('~') != std::string::npos || k.find("%lento") != std::string::npos) continue;
       if (a.back() == '*') a.pop_back();
       ++c["primati"]; ++c["arrivi"]; ++c["corse"]; ++c["primati/pista:" + p]; ++c["arrivi/pista:" + p]; ++c["corse/pista:" + p]; ++c["arrivi/auto:" + a]; ++c["corse/auto:" + a];
     }
@@ -242,14 +243,14 @@ void Gioco::cambia_danni(int verso) {
 void Gioco::scrivi_opzioni() const {
   if (opzioni_.empty()) return;
   const std::string prov = opzioni_ + ".nuovo";
-  { std::ofstream f(prov); f << "vita " << vita_ << "\ndanni " << static_cast<int>(severita_) << "\nfantasma " << static_cast<int>(contro_ == Contro::scelto ? Contro::mio : contro_) << "\ntempo " << (sorpresa_ ? 99 : static_cast<int>(cielo_.che)) << "\nora " << static_cast<int>(cielo_.ora) << '\n'; if (!f) return; }
+  { std::ofstream f(prov); f << "vita " << vita_ << "\ndanni " << static_cast<int>(severita_) << "\nfantasma " << static_cast<int>(contro_ == Contro::scelto ? Contro::mio : contro_) << "\ntempo " << (sorpresa_ ? 99 : static_cast<int>(cielo_.che)) << "\nora " << static_cast<int>(cielo_.ora) << '\n' << scelte_.scrivi(); if (!f) return; }
   std::error_code e;
   std::filesystem::rename(prov, opzioni_, e);
 }
 
 namespace { std::uint32_t firma_di(const std::vector<std::uint8_t>& trk) { return crc32(std::string(trk.begin(), trk.end())); } }
-namespace { enum Titolo { T_GARAGE, T_SUBITO, T_CAMPIONATO, T_CANTIERE, T_REPLAY, T_CLASSIFICHE, T_REGISTRO, T_DEMO, T_COMANDI, T_MOD, T_ESCI, T_QUANTE }; }
-namespace { enum Pausa { P_CONTINUA, P_DACCAPO, P_RIVEDI, P_FANTASMA, P_RAPPORTO, P_DANNI, P_VITA, P_ASSETTO, P_CIELO, P_COMANDI, P_RITIRO, P_ESCI }; }
+namespace { enum Titolo { T_GARAGE, T_SUBITO, T_CAMPIONATO, T_CANTIERE, T_REPLAY, T_CLASSIFICHE, T_REGISTRO, T_DEMO, T_IMPOSTAZIONI, T_MOD, T_ESCI, T_QUANTE }; }
+namespace { enum Pausa { P_CONTINUA, P_DACCAPO, P_RIVEDI, P_FANTASMA, P_RAPPORTO, P_DANNI, P_VITA, P_ASSETTO, P_CIELO, P_RITMO, P_IMPOSTAZIONI, P_RITIRO, P_ESCI }; }
 namespace { constexpr const char* VITA_DETTA[3] = {"Pubblico e animali: nessuno", "Pubblico e animali: pochi", "Pubblico e animali: tutti"}; }
 void Gioco::cambia_vita(int verso) { vita_ = (vita_ + verso + 3) % 3; if (corsa_) corsa_->regia->vita().quanto = vita_; scrivi_opzioni(); }
 std::vector<std::pair<std::string, int>> Gioco::voci_pausa() const {
@@ -257,7 +258,7 @@ std::vector<std::pair<std::string, int>> Gioco::voci_pausa() const {
     std::vector<std::pair<std::string, int>> v = {{"Continua", P_CONTINUA}};
     const auto i = campionati_.stagioni().find(corsa_->camp);
     if (i != campionati_.stagioni().end() && corsa_->gara->fase != Fase::arrivo && i->second.si_parte()) v.emplace_back(i->second.ripartenze < 0 ? std::string("Ricomincia") : "Ricomincia, ne hai " + std::to_string(i->second.ripartenze), P_DACCAPO);
-    v.insert(v.end(), {{"Rivedi", P_RIVEDI}, {"Rapporto dei danni", P_RAPPORTO}, {VITA_DETTA[vita_], P_VITA}, {"Comandi del gamepad", P_COMANDI}});
+    v.insert(v.end(), {{"Rivedi", P_RIVEDI}, {"Rapporto dei danni", P_RAPPORTO}, {VITA_DETTA[vita_], P_VITA}, {"Impostazioni", P_IMPOSTAZIONI}});
     if (corsa_->gara->fase != Fase::arrivo) { v.emplace_back(sicuro_ritiro_ ? "Sicuro? Sono zero punti" : "Ritirati", P_RITIRO); v.emplace_back("Lascia per adesso", P_ESCI); }
     return v;
   }
@@ -267,7 +268,8 @@ std::vector<std::pair<std::string, int>> Gioco::voci_pausa() const {
   v.emplace_back(std::string("Danni: ") + nome(severita_), P_DANNI);
   v.emplace_back(VITA_DETTA[vita_], P_VITA);
   if (!demo_ && !prova_ && corsa_ && !corsa_->da_file) { v.emplace_back("Assetto", P_ASSETTO); v.emplace_back("Ora e tempo", P_CIELO); }
-  v.emplace_back("Comandi del gamepad", P_COMANDI);
+  v.emplace_back("Velocità di gioco: " + std::to_string(scelte_.di(impostazioni::V::velocita)) + "%", P_RITMO);
+  v.emplace_back("Impostazioni", P_IMPOSTAZIONI);
   v.emplace_back(prova_ ? "Torna al cantiere" : corsa_ && !corsa_->torna.empty() ? "Torna al campionato" : "Esci", P_ESCI);
   return v;
 }
@@ -379,7 +381,7 @@ std::shared_ptr<const Replay> Gioco::componi() const {
 
 // Dopo il traguardo il nastro va avanti ancora qualche secondo: si conserva quando si ferma, o quando si va via.
 void Gioco::conserva() {
-  if (!corsa_ || !corsa_->ripresa || corsa_->conservata || !vale() || corsa_->da_file || corsa_->chiave.empty() || corsa_->ripresa->aperta() || corsa_->gara->fase != Fase::arrivo) return;
+  if (!corsa_ || !corsa_->ripresa || corsa_->conservata || !vale() || corsa_->da_file || corsa_->chiave.empty() || corsa_->ripresa->aperta() || corsa_->gara->fase != Fase::arrivo || rallentata()) return;      // un tempo al rallentatore non prende il posto di uno vero
   corsa_->conservata = true;
   const auto r = componi();
   if (!nastri_.conserva(r) || corsa_->duello) return;
@@ -421,6 +423,7 @@ void Gioco::chiudi_replay(bool guida) {
     corsa_->regia->bilancio.clear(); corsa_->regia->rivedibile = true;
     corsa_->pilota->ripresa();
     aiuti_ = corsa_->gara->auto_.aiuti; severita_ = corsa_->gara->auto_.danni.severita;
+    { using impostazioni::V; scelte_.metti(V::cambio, aiuti_.cambio_automatico); scelte_.metti(V::abs, aiuti_.antibloccaggio); scelte_.metti(V::trazione, aiuti_.antislittamento); scelte_.metti(V::sterzo, aiuti_.sterzo_assistito); }
     schermo_replay_->chiudi(); schermo_replay_.reset();
     corsa_->regia->vista = vista_; corsa_->regia->salta();
     attesa_ = 2.5; accumulo_ = 0; cambiata_ = true;
@@ -532,7 +535,7 @@ const Anteprima& Gioco::anteprima(size_t i) {
 }
 
 void Gioco::passo(const Tasti& t, double dt) {
-  tempo_ += dt;
+  tempo_ += dt; quadro_ms_ += (dt * 1000 - quadro_ms_) * 0.05;
   luce_ = std::min(1.0, luce_ + dt * 3.2);
   avviso_t_ = std::max(0.0, avviso_t_ - dt);
   urto_ = 0;
@@ -540,6 +543,12 @@ void Gioco::passo(const Tasti& t, double dt) {
   for (const auto& id : registro_.nuovi()) annunci_.metti(id);
   annunci_.passo(dt);
   sc_ = comandi::scritte(banco_->in_uso ? banco_->profilo() : nullptr);
+  if (!sc_.pad) {                                  // i tasti che chi gioca si è scelto, com'è scritto sulla sua tastiera
+    using impostazioni::T;
+    const auto di = [&](T q, std::string& dove) { const auto& k = scelte_.tasti.di(q); const std::string& n = k[0].empty() ? k[1] : k[0]; if (n.empty()) { dove = "-"; return; } dove = impostazioni::detto(n); if (dove == n && servizi_.nome_tasto) if (const std::string s = servizi_.nome_tasto(n); !s.empty()) dove = s; };
+    di(T::rimetti, sc_.rimetti); di(T::pausa, sc_.pausa); di(T::vista, sc_.vista); di(T::note, sc_.note); di(T::specchio, sc_.specchio); di(T::dati, sc_.dati); di(T::dietro, sc_.dietro); di(T::rivedi, sc_.rivedi);
+    if (dove_ == Dove::gara || dove_ == Dove::pausa) di(T::danni, sc_.danni);      // nei menu la lettera resta la solita
+  }
   if (!t.file.empty() && !scrive() && (dove_ == Dove::titolo || dove_ == Dove::garage || dove_ == Dove::piste || dove_ == Dove::avversario || dove_ == Dove::cantiere) && accogli(t.file)) return;
   if (!guasto_.empty() && dove_ != Dove::carico && (t.su || t.giu || t.conferma || t.indietro)) guasto_.clear();
   switch (dove_) {
@@ -555,7 +564,7 @@ void Gioco::passo(const Tasti& t, double dt) {
         else if (voce_ == T_REPLAY) elenco();
         else if (voce_ == T_REGISTRO) apri_registro();
         else if (voce_ == T_DEMO) { demo_a_sorpresa_ = true; size_t p = static_cast<size_t>(tempo_ * 977) % piste_.size(); for (size_t i = 0; i < piste_.size() && piste_[p].mia; ++i) p = (p + 1) % piste_.size(); parti(piste_[p].nome, garage_[static_cast<size_t>(tempo_ * 613) % garage_.size()].id, true, piloti_.empty() ? "" : piloti_[static_cast<size_t>(tempo_ * 411) % piloti_.size()].id, garage_[static_cast<size_t>(tempo_ * 283) % garage_.size()].id); }
-        else if (voce_ == T_COMANDI) apri_comandi(Dove::titolo);
+        else if (voce_ == T_IMPOSTAZIONI) apri_impostazioni();
         else if (voce_ == T_MOD) apri_mod();
         else dove_ = Dove::fine;
       } else if (t.indietro) dove_ = Dove::fine;
@@ -623,6 +632,7 @@ void Gioco::passo(const Tasti& t, double dt) {
         registrato_ = segnata_ = false; accumulo_ = attesa_ = 0; cambiata_ = true;
         corsa_->regia->vita().quanto = vita_;
         if (corsa_->da_file) { rivedi(0); break; }
+        applica();
         corsa_->gara->auto_.aiuti = demo_ ? Aiuti{} : aiuti_;
         corsa_->gara->severita(severita_);
         if (corsa_->duello) corsa_->duello->lui.severita(severita_);
@@ -651,6 +661,7 @@ void Gioco::passo(const Tasti& t, double dt) {
         if (che == P_DANNI && t.sinistra) cambia_danni(-1);
         if (che == P_DANNI && t.destra) cambia_danni(1);
         if (che == P_VITA && (t.sinistra || t.destra)) cambia_vita(t.destra ? 1 : -1);
+        if (che == P_RITMO && (t.sinistra || t.destra)) imposta(impostazioni::V::velocita, scelte_.di(impostazioni::V::velocita) + (t.destra ? 10 : -10));
         if (t.indietro || t.pausa) dove_ = Dove::gara;
         else if (t.danni) corsa_->regia->rapporto = 1;
         else if (t.conferma) switch (che) {
@@ -663,13 +674,23 @@ void Gioco::passo(const Tasti& t, double dt) {
           case P_VITA: cambia_vita(1); break;
           case P_ASSETTO: { const int era = voce_; apri_assetto(); voce_ = era; break; }
           case P_CIELO: { const int era = voce_; apri_cielo(); voce_ = era; break; }
-          case P_COMANDI: apri_comandi(Dove::pausa); break;
+          case P_RITMO: imposta(impostazioni::V::velocita, 100); break;
+          case P_IMPOSTAZIONI: { const int era = voce_; apri_impostazioni(); voce_ = era; break; }
           case P_RITIRO: if (!sicuro_ritiro_) sicuro_ritiro_ = true; else { sicuro_ritiro_ = false; ritirati(); } break;
           default: lascia();
         }
       }
       break;
     case Dove::comandi: if (!schermo_comandi_->passo(t, dt)) { dove_ = ritorno_; if (dove_ == Dove::titolo) luce_ = 0; } break;
+    case Dove::impostazioni: {
+      using E = SchermoImpostazioni::Esito;
+      const E e = schermo_impostazioni_->passo(t, dt);
+      if (catalogo_->giro() != giro_mod_) ricarica();        // la lingua è una mod
+      if (e == E::gamepad) apri_comandi(Dove::impostazioni);
+      else if (e == E::mod) apri_mod();
+      else if (e == E::esci) { if (torna_scelte_ == Dove::pausa) dove_ = Dove::pausa; else { vai(Dove::titolo); voce_ = T_IMPOSTAZIONI; } }
+      break;
+    }
     case Dove::cantiere: {
       const auto e = editor_->passo(t, dt);
       if (e == SchermoEditor::Esito::esci) { rileggi_piste(); if (const int i = archivio_->trova(editor_->nome()); i >= 0 && !editor_->nome().empty()) pista_ = static_cast<size_t>(i); vai(Dove::titolo); voce_ = T_CANTIERE; }
@@ -725,7 +746,7 @@ void Gioco::daccapo() {
   if (corsa_->duello) corsa_->duello->ricomincia(corsa_->carta.seme); else corsa_->gara->ricomincia();
   corsa_->ripresa->da_capo();
   corsa_->carta.ripresa = false; corsa_->carta.dimostrazione = demo_; corsa_->intera.reset();
-  corsa_->vale = !corsa_->da_file; corsa_->conservata = false; attesa_ = 0;
+  corsa_->vale = !corsa_->da_file; corsa_->conservata = false; attesa_ = 0; corsa_->ritmo = 100; if (!prova_) corsa_->regia->migliore = primati_.di(corsa_->chiave, corsa_->chiave_auto);
   corsa_->pilota->ripresa(); corsa_->regia->azzera(); corsa_->regia->bilancio.clear();
   registrato_ = segnata_ = false;
 }
@@ -752,30 +773,34 @@ void Gioco::corri(const Tasti& t, double dt) {
   if (t.danni) r.rapporto = (r.rapporto + 1) % 3;
   else if (r.rapporto && t.indietro) { r.rapporto = 0; return; }
   if (prova_ && t.battuto("Tab")) { lascia(); return; }
-  if (t.battuto("T") || (g.fase == Fase::arrivo && t.colpo(comandi::Fonte::nord))) {      // l'incidente da otto secondi prima, la corsa finita dall'inizio
+  if ((t.mappati ? t.rivedi : t.battuto("T")) || (g.fase == Fase::arrivo && t.colpo(comandi::Fonte::nord))) {      // l'incidente da otto secondi prima, la corsa finita dall'inizio
     const std::uint32_t q = corsa_->ripresa->passi();
     rivedi(g.fase == Fase::arrivo ? 0 : q > 3840 ? q - 3840 : 0);
     return;
   }
-  if (t.battuto("F") && r.fantasma()) { vedi_fantasma_ = !vedi_fantasma_; r.mostra_fantasma = vedi_fantasma_; avviso(vedi_fantasma_ ? "fantasma: sì" : "fantasma: no"); }
+  if ((t.mappati ? t.fantasma : t.battuto("F")) && r.fantasma()) { vedi_fantasma_ = !vedi_fantasma_; r.mostra_fantasma = vedi_fantasma_; avviso(vedi_fantasma_ ? "fantasma: sì" : "fantasma: no"); }
   if (t.pausa || (t.indietro && g.fase != Fase::arrivo)) { dove_ = Dove::pausa; voce_ = 0; return; }
   if (!corsa_->camp.empty() && g.fase == Fase::arrivo && (t.indietro || t.conferma)) {      // agli altri: se qualcuno corre ancora lo si aspetta di là
     apri_campionato(corsa_->camp); schermo_campionato_->attesa(corsa_->camp);
     return;
   }
   if (t.indietro) { lascia(); return; }
-  if (t.vista >= 0) { r.vista = t.vista < 9 ? static_cast<Vista>(t.vista % VISTE_GARA) : static_cast<Vista>((static_cast<int>(r.vista) + 1) % VISTE_GARA); vista_ = r.vista; r.azzera(); avviso(std::string("vista: ") + nome(r.vista)); }
-  if (t.informazioni) r.informazioni = !r.informazioni;
-  if (t.note) { r.note = !r.note; avviso(r.note ? "navigatore acceso" : "navigatore spento"); }
-  if (t.specchio) r.specchietto = !r.specchietto;
+  if (t.vista >= 0) { r.vista = t.vista < 9 ? static_cast<Vista>(t.vista % VISTE_GARA) : static_cast<Vista>((static_cast<int>(r.vista) + 1) % VISTE_GARA); vista_ = r.vista; r.azzera(); avviso(std::string("vista: ") + nome(r.vista)); if (!demo_) imposta(impostazioni::V::vista, static_cast<int>(r.vista)); }
+  if (t.informazioni) imposta(impostazioni::V::strumenti, !r.informazioni);
+  if (t.note) { imposta(impostazioni::V::note, !r.note); avviso(r.note ? "navigatore acceso" : "navigatore spento"); }
+  if (t.specchio) imposta(impostazioni::V::specchio, !r.specchietto);
+  if (t.ritmo) {
+    imposta(impostazioni::V::velocita, scelte_.di(impostazioni::V::velocita) + 10 * t.ritmo);
+    avviso(!corsa_->camp.empty() && scelte_.di(impostazioni::V::velocita) < 100 ? "in campionato non si rallenta" : "velocità di gioco: " + std::to_string(scelte_.di(impostazioni::V::velocita)) + "%");
+  }
   auto& a = g.auto_.aiuti;
-  const auto interruttore = [&](bool premuto, bool& v, const char* n) { if (!premuto) return; v = !v; avviso(std::string(n) + (v ? ": sì" : ": no")); aiuti_ = a; };
+  const auto interruttore = [&](bool premuto, bool& v, const char* n) { if (!premuto) return; v = !v; avviso(std::string(n) + (v ? ": sì" : ": no")); if (demo_) return; aiuti_ = a; using impostazioni::V; scelte_.metti(V::cambio, a.cambio_automatico); scelte_.metti(V::abs, a.antibloccaggio); scelte_.metti(V::trazione, a.antislittamento); scelte_.metti(V::sterzo, a.sterzo_assistito); scrivi_opzioni(); };
   interruttore(t.cambio_auto, a.cambio_automatico, "cambio automatico");
   interruttore(t.abs, a.antibloccaggio, "antibloccaggio dei freni");
   interruttore(t.trazione, a.antislittamento, "controllo della trazione");
   interruttore(t.sterzo, a.sterzo_assistito, "sterzo assistito");
   if (g.fase == Fase::incidente) fermo_ += dt; else fermo_ = 0;
-  if ((t.rimetti && g.fase == Fase::corsa) || (t.conferma && g.fase == Fase::incidente) || (demo_ && fermo_ > 1.6)) { corsa_->ripresa->rimetti(); corsa_->cronista.rimessa(); corsa_->pilota->ripresa(); r.azzera(); accumulo_ = 0; if (g.saltato) avviso("ripartenza oltre l'ostacolo"); else if (g.riparazione > 0.05) avviso("officina: +" + virgola(g.riparazione, 1) + " s"); }
+  if ((t.rimetti && g.fase == Fase::corsa) || (t.conferma && g.fase == Fase::incidente) || (demo_ && fermo_ > 1.6) || (scelte_.si(impostazioni::V::rimetti) && fermo_ > 2 * scelte_.di(impostazioni::V::rimetti))) { corsa_->ripresa->rimetti(); corsa_->cronista.rimessa(); corsa_->pilota->ripresa(); r.azzera(); accumulo_ = 0; if (g.saltato) avviso("ripartenza oltre l'ostacolo"); else if (g.riparazione > 0.05) avviso("officina: +" + virgola(g.riparazione, 1) + " s"); }
   else if (t.conferma && g.fase == Fase::arrivo) daccapo();
   if (attesa_ > 0) {                               // si riprende da un replay: un momento per mettere le mani sul volante
     attesa_ -= dt; accumulo_ = 0;
@@ -785,7 +810,10 @@ void Gioco::corri(const Tasti& t, double dt) {
     r.avanza(0, t.guida);
     return;
   }
-  accumulo_ = std::min(accumulo_ + dt, 0.1);
+  const double r_ = ritmo();                       // da qui in poi il tempo è quello della corsa: la fisica fa gli stessi passi, solo più o meno in fretta
+  conta_ritmo();
+  dt *= r_;
+  accumulo_ = std::min(accumulo_ + dt, 0.1 * std::max(1.0, r_));
   Comandi c = t.guida;
   const Campo campo{corsa_->sola.get(), due};
   if (g.fase == Fase::corsa) { corsa_->in_corsa += dt; if (banco_->in_uso) corsa_->col_pad += dt; }
@@ -804,12 +832,13 @@ void Gioco::corri(const Tasti& t, double dt) {
   }
   if (g.fase == Fase::arrivo && !registrato_ && vale() && !corsa_->chiave.empty()) { registrato_ = true;
     const std::string& k = corsa_->chiave_auto;
-    const double era = primati_.di(corsa_->chiave, k);
+    const std::string dove = chiave_tempo();
+    const double era = primati_.di(dove, k);
     corsa_->primato = era <= 0 || g.tempo_finale < era;
     corsa_->limatura = corsa_->primato && era > 0 ? era - g.tempo_finale : 0;
-    if (primati_.segna(corsa_->chiave, k, g.tempo_finale) && !corsa_->assetto.di_serie()) assetti_.primato(garage_[scelta_], corsa_->chiave, in_arrivo_, corsa_->assetto, tempo_testo(g.tempo_finale));      // il tempo e com'era l'auto restano insieme
-    r.migliore = primati_.di(corsa_->chiave, k);
-    if (k.find_first_of("~*") == std::string::npos && corsa_->chiave.find('%') == std::string::npos) if (const auto i = rivali_.per_pista.find(corsa_->chiave); i != rivali_.per_pista.end()) {      // rispetto ai tempi degli avversari
+    if (primati_.segna(dove, k, g.tempo_finale) && !corsa_->assetto.di_serie() && !rallentata()) assetti_.primato(garage_[scelta_], corsa_->chiave, in_arrivo_, corsa_->assetto, tempo_testo(g.tempo_finale));      // il tempo e com'era l'auto restano insieme
+    r.migliore = primati_.di(dove, k);
+    if (k.find_first_of("~*") == std::string::npos && dove.find('%') == std::string::npos) if (const auto i = rivali_.per_pista.find(corsa_->chiave); i != rivali_.per_pista.end()) {      // rispetto ai tempi degli avversari
       bool stessa = true, tutte = true;
       for (const auto& q : i->second) if (q.tempo > 0 && q.tempo <= g.tempo_finale) { tutte = false; if (q.auto_ == k) stessa = false; }
       if (stessa) registro_.segna("batte_tutti/pista:" + corsa_->chiave);
@@ -837,7 +866,7 @@ void Gioco::segna_sfida() {
   const Duello* due = corsa_->duello.get();
   if (!due || segnata_ || corsa_->gara->fase != Fase::arrivo || due->esito() == Esito::in_corso) return;
   segnata_ = true;
-  if (vale() && due->esito() != Esito::pari) sfide_.segna(chiave_pilota(due->stile()), due->esito() == Esito::vinta);
+  if (vale() && !rallentata() && due->esito() != Esito::pari) sfide_.segna(chiave_pilota(due->stile()), due->esito() == Esito::vinta);
   const auto k = sfide_.di(chiave_pilota(due->stile()));
   if (vale()) corsa_->regia->bilancio = "contro " + due->stile().nome + ": " + std::to_string(k.vinte) + (k.vinte == 1 ? " vinta, " : " vinte, ") + std::to_string(k.perse) + (k.perse == 1 ? " persa" : " perse");
 }
@@ -864,9 +893,10 @@ Referto Gioco::referto() const {
   { std::tm l{}; l.tm_year = static_cast<int>(due(0) * 100 + due(2)) - 1900; l.tm_mon = static_cast<int>(due(5)) - 1; l.tm_mday = static_cast<int>(due(8)); l.tm_hour = 12; std::mktime(&l); r.n["settimana"] = l.tm_wday; }
   if (c.col_pad > c.in_corsa * 0.5) r.n["pad"] = 1;
   if (!c.trk.empty() && !c.chiave.empty()) r.n["pista_mia"] = 1;
-  if (!c.chiave.empty() && valore(registro_.contatori(), "arrivi/pista:" + c.carta.pista) <= 0) r.n["prima_volta"] = 1;
+  if (!c.chiave.empty() && nucleo::valore(registro_.contatori(), "arrivi/pista:" + c.carta.pista) <= 0) r.n["prima_volta"] = 1;
   if (c.primato) r.n["primato"] = 1;
-  for (const char* k : {"applausi", "ovazioni", "spaventi", "abbattuti"}) r.n[k] = valore(c.attorno, k);
+  if (c.ritmo < 100) r.n["lento"] = c.ritmo; else if (scelte_.di(impostazioni::V::velocita) > 100) r.n["svelto"] = scelte_.di(impostazioni::V::velocita);
+  for (const char* k : {"applausi", "ovazioni", "spaventi", "abbattuti"}) r.n[k] = nucleo::valore(c.attorno, k);
   r.n["specie"] = static_cast<double>(std::count_if(c.attorno.begin(), c.attorno.end(), [](const auto& k) { return k.first.rfind("avvistati/", 0) == 0; }));
   if (c.limatura > 0) r.n["limatura"] = c.limatura;
   if (c.batte_fantasma) r.n["fantasma"] = 1;
@@ -915,6 +945,7 @@ void Gioco::disegna(Tela& t) {
     case Dove::gara: corsa_->regia->disegna(t); break;
     case Dove::pausa: corsa_->regia->disegna(t); if (!corsa_->regia->rapporto) disegna_pausa(t); break;
     case Dove::comandi: schermo_comandi_->disegna(t); break;
+    case Dove::impostazioni: schermo_impostazioni_->disegna(t, sc_); break;
     case Dove::cantiere: editor_->disegna(t); break;
     case Dove::mod: schermo_mod_->disegna(t, sc_); break;
     case Dove::elenco: schermo_elenco_->disegna(t, sc_); break;
@@ -924,8 +955,9 @@ void Gioco::disegna(Tela& t) {
     case Dove::classifiche: schermo_classifiche_->disegna(t, sc_); break;
     case Dove::fine: t.pulisci(0); break;
   }
-  if (dove_ != Dove::carico && dove_ != Dove::fine) annunci_.disegna(t, registro_.obiettivi(), *icone_, f_, dove_ == Dove::gara);
+  if (const int q = scelte_.di(impostazioni::V::annunci); dove_ != Dove::carico && dove_ != Dove::fine && (q == 2 || (q == 1 && dove_ != Dove::gara))) annunci_.disegna(t, registro_.obiettivi(), *icone_, f_, dove_ == Dove::gara);
   if (!guasto_.empty() && dove_ != Dove::carico && dove_ != Dove::mod) disegna_guasto(t);
+  if (scelte_.si(impostazioni::V::contaquadri) && dove_ != Dove::fine) { t.rettangolo(LARGO - 92, ALTO - 13, 92, 13, NERO); f_.piccolo.disegna(t, LARGO - 4, ALTO - 10, std::to_string(static_cast<int>(std::lround(1000 / std::max(1.0, quadro_ms_)))) + " q/s  " + virgola(quadro_ms_, 1) + " ms", tinta(VERDE, 12), Allinea::destra); }
 }
 
 void Gioco::disegna_guasto(Tela& t) {
@@ -947,7 +979,7 @@ void Gioco::disegna_titolo(Tela& t) {
   v.scena->disegna(t, c, tempo_, is, {a.ombra_ferma(dove, Quat{})});
   insegna(t, f_.titolo, LARGO / 2, 34, "STUNTS", 5, ARANCIO);
   f_.grande.disegna(t, LARGO / 2, 178, "simulatore di guida acrobatica", BIANCO, Allinea::centro, NERO);
-  const char* voci[] = {"Garage e piste", "Subito in pista", "Campionato", "Costruisci una pista", "Replay", "Classifiche", "Registro e obiettivi", "Dimostrazione", "Comandi del gamepad", "Mod", "Esci"};
+  const char* voci[] = {"Garage e piste", "Subito in pista", "Campionato", "Costruisci una pista", "Replay", "Classifiche", "Registro e obiettivi", "Dimostrazione", "Impostazioni", "Mod", "Esci"};
   lastra(t, 44, 212, 290, 308);
   for (int i = 0; i < T_QUANTE; ++i) {
     if (i == voce_) t.rettangolo(52, 220 + i * 27, 274, 24, tinta(ARANCIO, 5));
@@ -1276,6 +1308,6 @@ void Gioco::disegna_pausa(Tela& t) {
   const auto si = [](bool v) { return v ? "sì" : "no"; };
   f_.piccolo.disegna(t, LARGO / 2, 372, std::string("F6 cambio automatico: ") + si(a.cambio_automatico) + "     F7 antibloccaggio: " + si(a.antibloccaggio), CHIARO, Allinea::centro);
   f_.piccolo.disegna(t, LARGO / 2, 386, std::string("F8 trazione: ") + si(a.antislittamento) + "     F9 sterzo assistito: " + si(a.sterzo_assistito), CHIARO, Allinea::centro);
-  f_.piccolo.disegna(t, LARGO / 2, 406, sc_.pad ? sc_.vista + " vista   " + sc_.rimetti + " rimetti   " + sc_.danni + " danni   " + sc_.dietro + " dietro" : std::string("F1–F5 viste   R rimetti   T rivedi   G danni   N note   H dati"), SPENTO, Allinea::centro);
-  f_.piccolo.disegna(t, LARGO / 2, 420, "V dietro   M muto   F10 nitidezza   F11 schermo   F12 fotografia", SPENTO, Allinea::centro);
+  f_.piccolo.disegna(t, LARGO / 2, 406, sc_.pad ? sc_.vista + " vista   " + sc_.rimetti + " rimetti   " + sc_.danni + " danni   " + sc_.dietro + " dietro" : "F1–F5 viste   " + sc_.rimetti + " rimetti   " + sc_.rivedi + " rivedi   " + sc_.danni + " danni   " + sc_.note + " note   " + sc_.dati + " dati", SPENTO, Allinea::centro);
+  f_.piccolo.disegna(t, LARGO / 2, 420, "i tasti si scelgono in Impostazioni, pagina Comandi", SPENTO, Allinea::centro);
 }

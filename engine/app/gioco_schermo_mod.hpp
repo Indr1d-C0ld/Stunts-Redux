@@ -18,7 +18,7 @@
 
 class SchermoMod {
  public:
-  enum class Foglio : std::uint8_t { lista, esame, crea, scrivi, domanda };
+  enum class Foglio : std::uint8_t { lista, esame, crea, scrivi, domanda, elenco, studia };
   SchermoMod(Catalogo& c, const grafica::Caratteri& f, const std::vector<nucleo::Scheda>& garage, const std::vector<nucleo::Stile>& piloti, const Archivio& a, comandi::Banco& b, const Servizi& s);
   bool passo(const Tasti& t, double dt);           // falso: si esce
   void disegna(grafica::Tela& t, const grafica::Scritte& sc);
@@ -30,6 +30,9 @@ class SchermoMod {
   size_t scelta() const { return i_; }
   void scegli(const std::string& id) { if (const int i = c_.trova(id); i >= 0) i_ = static_cast<size_t>(i); }
   const std::string& avviso() const { return avviso_; }
+  std::vector<size_t> visibili() const;            // quelle che il filtro e la ricerca lasciano vedere
+  const std::vector<std::string>& pagina() const { return pagina_; }      // le righe del file o della guida che si sta leggendo
+  void studia(int genere = 0);                     // sfoglia i file del gioco, con la loro guida
   const Catalogo::Esame* esame() const { return esame_ ? &*esame_ : nullptr; }
 
  private:
@@ -47,6 +50,24 @@ class SchermoMod {
   void disegna_lista(grafica::Tela& t, const grafica::Scritte& sc);
   void disegna_carta(grafica::Tela& t, const Mod& m, int x, int y, int w, int h, bool figura);
   void disegna_foglio(grafica::Tela& t, const grafica::Scritte& sc);
+
+  // un elenco di voci con la spiegazione sotto: il menu Altro, le opzioni, i gruppi, il cestino. Si aprono uno dentro l'altro.
+  struct Voce { std::string testo, valore, spiega; std::function<void()> fai; std::function<void(int)> gira; };
+  struct Elenco { std::string titolo; std::function<std::vector<Voce>()> voci; int dov_era = 0; };
+  void apri(const std::string& titolo, std::function<std::vector<Voce>()> voci);
+  void altro();
+  void opzioni();
+  void gruppi();
+  void cestino();
+  void cerca();
+  void copia(const std::string& file);             // un file del gioco dentro una mod: nuova o propria
+  void riparti(const std::string& id);             // dopo che l'ordine o il numero delle mod è cambiato
+  void leggi_pagina();
+  void mostra_figura(const std::string& bmp);
+  void passo_studia(const Tasti& t);
+  void disegna_studia(grafica::Tela& t, const grafica::Scritte& sc);
+  void disegna_figura(grafica::Tela& t, int x, int y) const;
+  struct Aperto { std::string nome, file, percorso, di; };      // percorso vuoto: lo scrive il gioco (gli scenari di serie)
 
   Catalogo& c_;
   const grafica::Caratteri& f_;
@@ -75,4 +96,13 @@ class SchermoMod {
   std::function<void(const std::string&)> poi_;
   Foglio torna_ = Foglio::lista;
   std::vector<std::pair<std::string, std::function<void()>>> risposte_;
+  std::vector<Elenco> pila_;
+  int filtro_ = 0;                                 // tutte, in uso, spente, da sistemare, mie
+  std::string cerca_;
+  bool studio_torna_ = false;                      // uscendo dall'elenco si torna a studiare
+  // studiare
+  int genere_ = 0, aperto_ = -1, riga_ = 0;        // aperto_ sotto zero: si sta scegliendo il genere
+  std::vector<Aperto> file_;
+  std::string pagina_di_;
+  std::vector<std::string> pagina_;
 };

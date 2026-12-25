@@ -28,12 +28,16 @@ class Strati {
   std::vector<Strato> s_;
 };
 
+// Una scelta che la mod lascia a chi gioca. Ogni voce può aggiungere sopra la mod una cartella di varianti/.
+struct OpzioneMod { std::string chiave, nome, spiega; std::vector<std::string> scelte, cartelle; };
+
 // La carta d'identità di una mod: il file mod.toml in cima alla sua cartella.
 struct CartaMod {
   std::string id, nome, autore, versione, licenza, descrizione, gioco;      // gioco: la versione minima, vuota se non importa
   int formato = 1;
   std::map<std::string, std::string> richiede;               // altre mod, con la versione minima
   std::vector<std::string> esclude;
+  std::vector<OpzioneMod> opzioni;                           // al massimo 12, in ordine di chiave
   std::vector<std::string> avvisi;                           // parole che non si conoscono
 };
 inline constexpr int FORMATO_MOD = 1;

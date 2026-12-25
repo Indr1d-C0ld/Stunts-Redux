@@ -1,0 +1,17 @@
+La scheda di un'auto: un file per auto, chiamato con la sua sigla, da 1 a 4 maiuscole o cifre. Ogni riga ha accanto la spiegazione.
+
+= Le sezioni
+[identita], [attese]: nomi, storia, prestazioni che si leggono nel garage.
+[massa], [dimensioni], [aerodinamica]: chili, metri, coefficienti.
+[motore], [turbo], [trasmissione]: la coppia ai vari giri, il limitatore, i rapporti, i differenziali.
+[gomme], [sospensioni], [freni], [sterzo], [geometria]: come sta in strada.
+[struttura], [pannelli], [meccanica], [ruote], [liquidi]: di che cosa è fatta e quanto regge.
+[assetto]: che cosa si può regolare nel garage. [suono]: la voce del motore.
+
+= Da provare per primo
+  [massa]
+  totale = 900
+Più leggera frena prima e curva di più; se è troppo leggera dietro, parte in testacoda.
+
+= I controlli
+Ogni numero ha un campo ammesso, e il gioco dice qual è. Poi l'auto fa un collaudo breve: deve stare in piedi, partire, frenare e curvare. Con --controlla-mod si misurano accelerazione e velocità massima vere.

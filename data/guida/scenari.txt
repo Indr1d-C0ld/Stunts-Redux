@@ -1,0 +1,11 @@
+I colori, la luce e il cielo dei cinque scenari: deserto, tropicale, alpino, citta, campagna.
+  cielo #01030a #0a1838 #3e5c84
+  sole 0.42 0.72 -0.40
+  visibilita 1500
+  stelle 1.0
+
+= Le parole
+cielo, prato, suolo, chioma, roccia, acqua: da 2 a 16 colori, dal buio alla luce.
+sole: da dove viene la luce, est, altezza, nord. ambiente e diretta: quanta ce n'è. visibilita in metri, nubi da 0 a 2, stelle da 0 a 1, astro sole o astro luna.
+
+Ciò che non si scrive resta com'è: due mod possono cambiare una il cielo e una il prato. Per provare più versioni della stessa mod ci sono le opzioni, spiegate in Da dove si comincia.

@@ -1,0 +1,17 @@
+A car's data sheet: one file per car, named after its code, 1 to 4 capitals or digits. Every line has its explanation next to it (in Italian).
+
+= The sections
+[identita], [attese]: names, history, the figures shown in the garage.
+[massa], [dimensioni], [aerodinamica]: kilos, metres, coefficients.
+[motore], [turbo], [trasmissione]: torque at each engine speed, rev limiter, gear ratios, differentials.
+[gomme], [sospensioni], [freni], [sterzo], [geometria]: tyres, suspension, brakes, steering: how it sits on the road.
+[struttura], [pannelli], [meccanica], [ruote], [liquidi]: what it is made of and how much it can take.
+[assetto]: what can be adjusted in the garage. [suono]: the voice of the engine.
+
+= Try this first
+  [massa]
+  totale = 900
+Lighter means shorter braking and faster corners; too light at the back and it spins.
+
+= The checks
+Every number has an allowed range, and the game tells you which. Then the car takes a short test: it must stand, pull away, brake and turn. --controlla-mod measures its real acceleration and top speed.

@@ -18,6 +18,7 @@
 #include "gioco_assetti.hpp"
 #include "gioco_vesti.hpp"
 #include "gioco_campionato.hpp"
+#include "gioco_impostazioni.hpp"
 #include "gioco_mod.hpp"
 #include "gioco_nastri.hpp"
 #include "gioco_registro.hpp"
@@ -62,7 +63,7 @@ struct Sfide {                                     // quante volte si è vinto e
 
 class Gioco {
  public:
-  enum class Dove { titolo, garage, assetto, veste, piste, avversario, cielo, carico, gara, pausa, comandi, cantiere, mod, elenco, replay, registro, campionato, classifiche, fine };
+  enum class Dove { titolo, garage, assetto, veste, piste, avversario, cielo, carico, gara, pausa, comandi, cantiere, mod, elenco, replay, registro, campionato, classifiche, impostazioni, fine };
   enum class Contro : std::uint8_t { nessuno, mio, pista, scelto };             // il fantasma: la mia corsa migliore con quest'auto, la migliore qui con qualunque auto, un replay
   // banco: i gamepad; senza, il gioco usa un suo banco vuoto (prove e fotografie)
   // mod: le cartelle comprese col gioco, e se partire senza usarne nessuna
@@ -74,6 +75,16 @@ class Gioco {
   // salta i menu; pilota: la sigla dell'avversario, vuota per correre da soli; auto_sua: vuota per la stessa auto
   void parti(const std::string& pista, const std::string& auto_, bool demo, const std::string& pilota = "", const std::string& auto_sua = "");
   void cambia_vita(int verso);                     // quanta gente e quanti animali attorno alla pista: nessuno, pochi, tutti
+  // le impostazioni (gioco_scelte.cpp): si leggono e si cambiano tutte di qui, da qualunque parte arrivi il comando
+  const impostazioni::Valori& scelte() const { return scelte_; }
+  int valore(impostazioni::V v) const;
+  void imposta(impostazioni::V v, int n);
+  int giro_scelte() const { return giro_scelte_; } // cresce a ogni cambiamento: finestra, suono e tastiera si aggiornano allora
+  impostazioni::V appena_cambiata() const { return cambiata_v_; }
+  void apri_impostazioni(int pagina = -1);
+  SchermoImpostazioni* schermo_impostazioni() { return schermo_impostazioni_.get(); }
+  double ritmo() const;                            // quanto corre il tempo adesso, 1 al naturale
+  bool rallentata() const { return corsa_ && corsa_->ritmo < 100; }      // questa corsa è andata, almeno per un po', sotto il cento per cento
   void costruisci(const std::string& pista = "");  // apre l'editor, su una pista dell'archivio o dov'era rimasto
   SchermoEditor* editor() { return editor_.get(); }
   void apri_mod(const std::string& file = "");     // la schermata delle mod, magari per installarne una
@@ -170,6 +181,7 @@ class Gioco {
     bool scritta = false, primato = false, batte_fantasma = false;      // scritta: è già nel registro
     std::string camp, torna;                       // la chiave del campionato, se è una sua tappa; dove si torna, se è una prova libera
     int segno = 0;                                 // fin dove si è guardato chi è avanti, in tratti da 50 m
+    int ritmo = 100;                               // il più lento a cui si è guidato: sotto 100 i tempi vanno a parte
     double limatura = 0, col_pad = 0, in_corsa = 0;           // s: di quanto si è battuto il primato di prima; quanto si è guidato col gamepad
   };
   struct Avvio { std::vector<std::uint8_t> trk; std::string nome, chiave, auto_, pilota, sua; bool demo = false, prova = false, da_li = false; nucleo::Vec3 dove; bool originale = false; nucleo::Meteo meteo; bool sorpresa = false; std::string camp, torna; bool di_serie = false; };
@@ -219,6 +231,11 @@ class Gioco {
   std::string detto_fantasma();              // per il menu
   void chiudi_replay(bool guida);                  // guida: si riprende da lì
   void scrivi_opzioni() const;
+  void applica();                                  // le impostazioni a ciò che è già aperto
+  std::string ferma(impostazioni::V v) const;      // perché adesso non si può cambiare
+  std::vector<std::string> scelte_di(impostazioni::V v) const;
+  std::string chiave_tempo() const { return corsa_->chiave + (corsa_->ritmo < 100 && !corsa_->chiave.empty() ? "%lento" : ""); }      // con che nome va il tempo di questa corsa
+  void conta_ritmo();                              // si guida a questa velocità: resta segnato
   void lascia();                                   // fuori dalla corsa, ai menu
   void cambia_danni(int verso);
   void avviso(const std::string& s) { avviso_ = s; avviso_t_ = 1.8; }
@@ -308,6 +325,12 @@ class Gioco {
   nucleo::Aiuti aiuti_;
   nucleo::Severita severita_ = nucleo::Severita::reali;
   int vita_ = 2;                                   // pubblico e animali: 0 nessuno, 1 pochi, 2 tutti
+  impostazioni::Valori scelte_;
+  int giro_scelte_ = 1;
+  impostazioni::V cambiata_v_ = impostazioni::V::quante;
+  std::unique_ptr<SchermoImpostazioni> schermo_impostazioni_;
+  Dove torna_scelte_ = Dove::titolo;
+  double quadro_ms_ = 16;                          // media di quanto dura un quadro, per chi vuole vederlo
   std::string opzioni_;                            // file; vuoto se non si salva niente
   grafica::Vista vista_ = grafica::Vista::abitacolo;
 };

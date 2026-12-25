@@ -1,0 +1,9 @@
+A rival: how they drive, what they risk and what they say on the radio.
+
+= The sections
+[originale]: the speeds they aim for on each piece of track, in miles per hour as in the 1990 game.
+[guida]: how much they risk, how steady they are, how fast they react, how much they lean on others.
+[voci]: the lines, for every moment of the race.
+[veste]: optional, livery and number of their car.
+
+Physics and penalties are the same as the player's: a stronger rival drives better, the car is not rigged. If you change how they drive, the challenges against them start again separately.

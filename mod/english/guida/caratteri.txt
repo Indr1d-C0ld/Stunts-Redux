@@ -1,0 +1,3 @@
+The typefaces the game writes with, drawn pixel by pixel. They are binary files, the only ones besides tracks and images: the format is described byte by byte in docs/MOD.md. A mod can redraw them using the same names.
+
+At least capitals and digits are needed: without them the game refuses the file. Heights matter: a face taller than the original runs out of its lines.

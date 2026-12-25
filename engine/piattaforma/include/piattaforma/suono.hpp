@@ -19,6 +19,8 @@ class Suono {
   void suona(std::vector<float> s);                // una volta sola, sopra tutto il resto: si sente anche nei menu
   void muto(bool m) { muto_ = m; }
   bool muto() const { return muto_; }
+  struct Volumi { float generale = 1, rivale = 1, squilli = 1; bool stereo = true; Misto misto; };
+  void volumi(const Volumi& v);
   bool attivo() const { return flusso_ != nullptr; }
 
  private:
@@ -28,6 +30,7 @@ class Suono {
   std::unique_ptr<Sintesi> sintesi_, seconda_;
   Suoni stato_;
   Altrui altra_;
+  Volumi v_;
   std::vector<float> una_;
   size_t una_da_ = 0;
   bool suona_ = false, muto_ = false;

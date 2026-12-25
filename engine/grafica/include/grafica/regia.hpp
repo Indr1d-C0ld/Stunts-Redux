@@ -32,6 +32,10 @@ class Regia {
 
   Vista vista = Vista::abitacolo;
   bool informazioni = true, note = true, specchietto = true;
+  struct Mostra { bool cronometro = true, mappa = true, tachimetro = true, spinte = true, guasti = true, cielo = true, distacco = true, radio = true, frecce = true; } mostra;      // uno per uno, quando le informazioni sono accese
+  struct Occhi { double campo = 0, testa = 1, distanza = 1, quota = 1; } occhi;      // gradi in più o in meno; quanto si muove la testa; la telecamera che insegue
+  int nuvole = 1;                                  // fumo, polvere e spruzzi: 0 pochi, 1 come sempre, 2 tanti
+  int ritmo = 100;                                 // velocità di gioco, per cento: se non è 100 si scrive accanto al tempo
   std::string avviso;                              // riga in basso: aiuti, cambio, pausa
   double migliore = 0;                             // s, 0 se non c'è
   bool dimostrazione = false;

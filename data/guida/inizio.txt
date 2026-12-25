@@ -1,0 +1,30 @@
+Tutto ciò che in questo gioco è un'auto, un avversario, una pista, un colore o una frase sta in file di testo e immagini. Qui a sinistra ci sono tutti, divisi per genere: si leggono, si copiano in una mod e si cambiano.
+
+= Come si fa
+1. Si sceglie un genere, poi un file. Invio lo copia in una mod.
+2. La mod si accende da sola. O ne apre la cartella: il file si cambia con un editor di testo qualunque.
+3. Tornando alla schermata Mod il gioco ha già riletto. Se c'è un errore la mod si ferma e dice file, riga e motivo.
+4. Quando funziona, E scrive un file .stuntsmod da dare agli altri.
+
+= Rifare o aggiungere
+Un file con lo stesso nome di quello del gioco ne prende il posto; con un nome nuovo si aggiunge. Copiare da qui rifà un file che c'è già. Per un'auto o un avversario in più conviene N, Crea: cambia sigla da solo e porta con sé carrozzeria, posto di guida e ritratti.
+
+= La carta d'identità
+Ogni mod è una cartella con dentro mod.toml:
+  [mod]
+  id = "la-mia"
+  nome = "La mia mod"
+  autore = "chi gioca"
+  versione = "1.0"
+Con [richiede] si dice quali altre mod servono, con esclude quali non vanno insieme.
+
+= Lasciare una scelta a chi la usa
+  [opzioni.cielo]
+  nome = "Cielo"
+  scelte = ["stellato", "coperto"]
+  cartelle = ["", "coperto"]
+Con la seconda scelta il gioco mette sopra la mod ciò che trova in varianti/coperto, disposto come una mod: varianti/coperto/scenari/deserto.txt. Si cambia da Altro, Opzioni di questa mod.
+
+= Le regole
+Una mod contiene solo dati: il gioco non esegue mai niente. Se due mod toccano lo stesso file vince quella più in basso nell'elenco. Se la fisica di un'auto cambia, i suoi primati vanno a parte.
+La guida completa, con ogni parola di ogni formato, è docs/MOD.md nella cartella del gioco.

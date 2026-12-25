@@ -1,0 +1,13 @@
+The driver's seat, on a 960 × 540 screen. Things are drawn in the order they are written: what comes later covers.
+
+= The gauges
+quadrante TYPE x y radius min max step red from to FACE MARKS NEEDLE label. The type says what it measures: giri (rpm), kmh, turbo, acqua (water), olio_t, olio_p (oil), benzina (fuel), volt.
+spia WHAT x y RAMP lights up by itself: olio, acqua, batteria, freno, abs, slitta, riserva, cambiata, fari.
+
+= The parts
+solido and incavo make panels with thickness and shadow; curve N says how soft the lines are from there on, 0 to 1. bocchetta, autoradio, manopola, targhetta are ready-made parts; gemello repeats on the other side.
+
+= Colours and materials
+A colour is a ramp and a tone from 0 to 15: GRIGIO 4, LEGNO 9. Materials: plastica, pelle (leather), camoscio (suede), crespo, radica (burr wood), carbonio, alluminio, vernice (paint), tessuto (cloth).
+
+With the wheel straight the hands cover roughly x 320 to 400 and x 560 to 640.

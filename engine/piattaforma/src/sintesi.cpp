@@ -320,10 +320,10 @@ void Sintesi::riempi(float* out, int n, const Suoni& meta) {
     terra_ += (caso() - terra_) * 0.16f;
     vento_ += (caso() - vento_) * (0.02f + 0.05f * s_.vento); vento2_ += (vento_ - vento2_) * 0.2f;
     colpo_lp_ += (caso() - colpo_lp_) * 0.12f;
-    float y = motore + turbo + gomme + sottofondo_ * s_.rotolio * 0.75f + terra_ * s_.sterrato * 0.9f + vento2_ * s_.vento * 1.5f + colpo_lp_ * colpo_ * 2.6f;
-    y += guasti(meta);
-    if (fuori) y += cielo(meta);
-    if (gente) y += attorno(meta);
+    float y = (motore + turbo) * misto.motore + (gomme + sottofondo_ * s_.rotolio * 0.75f + terra_ * s_.sterrato * 0.9f) * misto.gomme + vento2_ * s_.vento * 1.5f * misto.vento + colpo_lp_ * colpo_ * 2.6f * misto.urti;
+    y += guasti(meta) * misto.urti;
+    if (fuori) y += cielo(meta) * misto.pioggia;
+    if (gente) y += attorno(meta) * misto.folla;
     colpo_ *= 0.99975f;
     if (meta.dentro) { basso2_ += (y - basso2_) * 0.30f; y = basso2_ * 1.08f; }          // la lamiera toglie gli acuti
     dc_ = y - dcx_ + 0.996f * dc_; dcx_ = y;

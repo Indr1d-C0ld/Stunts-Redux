@@ -1,0 +1,11 @@
+Ciò che nel garage si può mettere addosso a un'auto: le tinte della casa, le livree, i cerchi, gli accessori e le vesti già pronte. La sigla è quella della carrozzeria.
+
+= Una tinta, una veste
+  tinta blu Notte | #16306c | metallizzata
+  pronta notte | Notte in città | Blu, sobria. | tinta=#16306c numero=7
+Finiture: metallizzata, perlata, cangiante, satinata, opaca, cromata.
+
+= Una livrea
+Comincia con livrea sigla | nome e finisce con fine. In mezzo, le righe di pittura delle carrozzerie, con i colori SECONDA e TERZA che chi gioca sceglie.
+
+Il file di una mod prende per intero il posto di quello del gioco: conviene partire da una copia. Le voci di una veste sono quelle che il garage scrive con Copia come testo.

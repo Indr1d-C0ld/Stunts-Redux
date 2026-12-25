@@ -1,0 +1,13 @@
+Chi vive attorno alla pista, uno scenario per file: pubblico, commissari, animali, mezzi e cielo. Una riga per cosa.
+  folla 0.95
+  animale mucca 3 3 6
+  stormo rondine 5 3 7 giorno
+  mezzo trattore 2 lavora
+  cielo mongolfiera 4
+  suono uccelli 0.8
+
+= Le righe
+animale CHIAVE BRANCHI DA A: quanti branchi, da quanti a quanti capi. In fondo si può scrivere giorno o notte.
+veste: un modo di vestirsi del pubblico, con cappello, sopra, sotto, scarpe e ciò che si porta in mano.
+
+Dove stanno lo decide il gioco, mai a meno di tre metri dall'asfalto, e si scansano tutti: nessuno si può investire.

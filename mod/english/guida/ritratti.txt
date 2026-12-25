@@ -1,0 +1,7 @@
+The rivals' faces: for each code, four BMP images in 256 colours.
+  SV_grande.bmp   224 × 280, when choosing the rival
+  SV_neutro.bmp   72 × 88, on the radio
+  SV_lieto.bmp    72 × 88, when things go well
+  SV_cupo.bmp     72 × 88, when they go badly
+
+The first colours on screen belong to the game: every portrait is reduced by itself to the ones left.

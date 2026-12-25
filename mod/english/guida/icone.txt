@@ -1,0 +1,11 @@
+The objects used to draw the icons of achievements and championships. An icon is a scene, objects separated by semicolons from back to front:
+  bersaglio ; zanzara 0 -2 *0.75
+The centre is 0 0; after the asterisk the size, after the at sign the degrees.
+
+= A new object
+  oggetto luna = giallo
+  e 0 0 12 12
+  taglia e 6 -3 11 11
+Every line is a shape and its material: e ellipse, r rectangle, p polygon, l line, a arc. taglia cuts, velo tints.
+
+Light, relief and outline are added by the game.

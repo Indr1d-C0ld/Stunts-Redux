@@ -291,11 +291,11 @@ TEST_CASE("la schermata delle mod: tastiera, mouse, un pacco trascinato, una mod
   m.scegli("notte");
   fai([](Tasti& k) { k.conferma = true; });
   CHECK(g.catalogo().attive() == 1); CHECK(std::string(grafica::nome_scenario(0)) == "notte nel deserto");      // vale subito
-  batti("E"); CHECK(fs::exists(c.p / "esportate/notte-1.0.stuntsmod")); CHECK(fs::path(cartella_aperta) == c.p / "esportate");
+  batti("E"); CHECK(fs::exists(c.p / "esportate/notte-1.1.stuntsmod")); CHECK(fs::path(cartella_aperta) == c.p / "esportate");
   batti("Delete"); CHECK(m.foglio() == SchermoMod::Foglio::lista);       // compresa col gioco: non si toglie
   // il pacco si trascina sulla finestra
-  fai([&](Tasti& k) { k.file.push_back((c.p / "esportate/notte-1.0.stuntsmod").string()); });
-  REQUIRE(m.foglio() == SchermoMod::Foglio::esame); CHECK(m.esame()->prima == "1.0");
+  fai([&](Tasti& k) { k.file.push_back((c.p / "esportate/notte-1.1.stuntsmod").string()); });
+  REQUIRE(m.foglio() == SchermoMod::Foglio::esame); CHECK(m.esame()->prima == "1.1");
   fai([](Tasti& k) { k.conferma = true; });
   CHECK(fs::exists(c.p / "mod/notte/mod.toml")); CHECK_FALSE(g.catalogo().mod()[m.scelta()].compresa);
   fai([&](Tasti& k) { k.file.push_back(COUN); }); CHECK(m.foglio() == SchermoMod::Foglio::lista); CHECK_FALSE(m.avviso().empty());

@@ -1,0 +1,13 @@
+Il posto di guida, su uno schermo di 960 × 540. Si disegna nell'ordine in cui si scrive: ciò che viene dopo copre.
+
+= Gli strumenti
+quadrante TIPO x y raggio min max passo rosso da a FONDO TACCHE LANCETTA etichetta. Il tipo dice che cosa misura: giri, kmh, turbo, acqua, olio_t, olio_p, benzina, volt.
+spia CHE x y RAMPA si accende da sola: olio, acqua, batteria, freno, abs, slitta, riserva, cambiata, fari.
+
+= I pezzi
+solido e incavo fanno pannelli con spessore e ombra; curve N dice quanto sono morbide le linee da lì in poi, da 0 a 1. bocchetta, autoradio, manopola, targhetta sono pezzi già pronti; gemello ripete dall'altra parte.
+
+= Colori e materiali
+Un colore è una rampa e un tono da 0 a 15: GRIGIO 4, LEGNO 9. Materiali: plastica, pelle, camoscio, crespo, radica, carbonio, alluminio, vernice, tessuto.
+
+A volante dritto le mani coprono circa le zone fra x 320 e 400 e fra x 560 e 640.

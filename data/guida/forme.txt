@@ -1,0 +1,15 @@
+La carrozzeria: una parola per riga, poi i numeri, in metri. La prima misura è la distanza dal muso.
+
+= Il volume
+alto, cintura, fianco, fondo: altezze da terra viste di lato. largo, largo_cintura, largo_tetto: mezze larghezze. Si scrivono come distanza:valore.
+  alto 0:0.55 1.2:0.72 2.0:1.07
+Due valori alla stessa distanza fanno uno spigolo.
+
+= Le curve
+tondo, spalla, muso_tondo, coda_tondo, parafanghi: ammorbidiscono la fiancata, il muso e i passaruota.
+
+= La pittura e i pezzi
+lato, sopra, muso, coda: un colore e i punti di una toppa. prisma, sfera, disco, scarico: i volumi aggiunti, dagli specchietti ai terminali.
+[alettone=1] davanti a una riga la disegna solo con quella scelta dell'assetto.
+
+La forma non cambia la fisica: i primati restano gli stessi.

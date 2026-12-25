@@ -1,0 +1,7 @@
+I volti degli avversari: per ogni sigla quattro immagini BMP a 256 colori.
+  SV_grande.bmp   224 × 280, nella scelta dell'avversario
+  SV_neutro.bmp   72 × 88, alla radio
+  SV_lieto.bmp    72 × 88, quando gli va bene
+  SV_cupo.bmp     72 × 88, quando gli va male
+
+I primi colori sullo schermo servono al gioco: ogni ritratto viene ridotto da solo a quelli che restano.

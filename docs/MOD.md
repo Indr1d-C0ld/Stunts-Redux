@@ -20,6 +20,14 @@ Le quattro mod in `mod/` sono esempi completi, da copiare:
 
 Le mod di chi gioca stanno in `~/.local/share/melchior/stunts/mod/`, una cartella per mod. Quelle tolte finiscono in `mod/cestino/`.
 
+## Studiare il gioco
+
+Nella schermata Mod, `Tab` apre *Altro*, e lì c'è **Studia il gioco**: a sinistra i sedici generi di file, a destra la pagina che li spiega. Con `Invio` si entra in un genere e si leggono i file uno per uno, commenti compresi; con `Invio` su un file lo si copia in una mod nuova o in una propria, dove prende il posto dell'originale.
+
+Le pagine stanno in `data/guida`, e una mod può tradurle o riscriverle: basta un file con lo stesso nome in `guida/`.
+
+Sempre in *Altro*: le **opzioni** della mod scelta, i **gruppi** (insiemi di mod col loro ordine, scritti in `mod/gruppi.txt`), **mostra** e **cerca** (anche con `F`), il **cestino**.
+
 ## Installare e ordinare
 
 - **Installare**: trascinare il file `.stuntsmod`, uno `.zip` o la cartella sulla finestra del gioco; oppure `I` nella schermata Mod. Prima di installare si vede che cosa contiene e se è sana. Se c'è già, la nuova versione prende il posto della vecchia, che passa nel cestino.
@@ -49,7 +57,21 @@ esclude = ["altra-mod"]         # facoltativo: mod con cui non può stare accesa
 zanzara = "1.0"
 ```
 
-Accanto può stare `anteprima.bmp`, l'immagine della schermata: BMP a 256 colori, meglio 320 × 180. In cima alla cartella sono ammessi anche file `.md` e `.txt` per chi legge.
+### Lasciare una scelta: `[opzioni]`
+
+Una mod può avere fino a 12 opzioni, ognuna con 2–12 voci. Chi la usa le cambia da *Altro*, *Opzioni di questa mod*, e valgono subito.
+
+```toml
+[opzioni.luna]                                  # la sigla: minuscole, cifre e trattini
+nome = "Luna"
+spiega = "Quanto si vede di notte."             # facoltativa, fino a 300 lettere
+scelte = ["alta", "piena", "coperta"]
+cartelle = ["", "piena", "coperta"]             # una per ogni voce; "" se non aggiunge niente
+```
+
+Con la voce «piena» il gioco mette sopra la mod ciò che trova in `varianti/piena/`, che ha la stessa disposizione di una mod: `varianti/piena/scenari/deserto.txt`. La prima voce è quella di partenza. Ogni variante si controlla come il resto, anche se non è scelta. Se cambia la fisica di un'auto, ogni variante ha i suoi primati. L'esempio è `mod/notte`.
+
+Accanto a `mod.toml` può stare `anteprima.bmp`, l'immagine della schermata: BMP a 256 colori, meglio 320 × 180. In cima alla cartella sono ammessi anche file `.md` e `.txt` per chi legge.
 
 ## Le cartelle
 
@@ -70,6 +92,8 @@ Accanto può stare `anteprima.bmp`, l'immagine della schermata: BMP a 256 colori
 | `obiettivi/NOME.txt` | obiettivi in più |
 | `campionati/NOME.txt` | campionati in più |
 | `icone/NOME.txt`, `icone/*.bmp` | gli oggetti con cui si disegnano le loro icone |
+| `guida/NOME.txt` | le pagine di *Studia il gioco*, tradotte o riscritte |
+| `varianti/NOME/…` | ciò che aggiunge una voce delle opzioni |
 | `caratteri/NOME.fnt` | i caratteri del gioco, con gli stessi nomi di `data/caratteri` |
 
 Con la sigla di un'auto o di un pilota del gioco se ne prende il posto; con una sigla nuova se ne aggiunge uno. Il modo più semplice di cominciare è copiare il file corrispondente da `data/` o da una delle mod di esempio.
@@ -320,6 +344,8 @@ Garage e piste = Garage and tracks
 sorpassi {1} a {2} = overtakes {1} to {2}
 ```
 
+Una mod che contiene solo `testi/` e `guida/` compare da sola fra le lingue, in *Impostazioni*, *Gioco*, *Lingua*.
+
 Le scritte tutte in maiuscolo si traducono da sole a partire da quelle minuscole. Per sapere che cosa manca ancora, si gioca con la propria traduzione accesa e poi si legge il file:
 
 ```bash
@@ -434,6 +460,19 @@ oggetto zanzara = arancio
 Al posto di una sagoma: `velo SAGOMA` tinge ciò che c'è sotto, `taglia SAGOMA` toglie, `punto x y w h` un quadratino di pixel, `scritta x y grandezza TESTO` lettere 3×5, `alone x y rx ry forza` una luce, `immagine x y grandezza FILE` un BMP a 256 colori col primo trasparente, `stacca` comincia un pezzo che fa contorno a parte.
 
 Materiali: `oro argento acciaio ferro rame platino legno legno_scuro carta bianco nero inchiostro rosso rosso_scuro arancio giallo verde verde_scuro lime oliva petrolio ciano blu navy viola magenta rosa corallo pelle pelle2 marrone cuoio grigio ardesia ghiaccio vetro osso sabbia terra formaggio schermo buio asfalto cemento`, un `#rrggbb`, oppure `$`, il colore che dice la scena; quello dopo l'uguale vale se la scena non ne dice uno. In coda: `bN` quanto è spesso il rilievo, `tN` più chiaro o più scuro, `kN` la forza di un velo o di una luce, `netto` senza contorno, `piatto` senza luce.
+
+### I caratteri: `caratteri/NOME.fnt`
+
+Sono file binari. I nomi ammessi sono quelli di `data/caratteri`, e servono almeno le cifre e le lettere da A a Z. I numeri di più byte cominciano dal meno significativo.
+
+| Byte | |
+|---|---|
+| 0–3 | `FNT2` |
+| 4, 5, 6, 7, 8 | altezza, interlinea, larghezza dello spazio, distanza fra le lettere, larghezza fissa (0 se ognuna ha la sua) |
+| 9–10 | quante lettere |
+| poi, per ogni lettera | codice Unicode (4 byte), larghezza, altezza, riga da cui comincia (con segno), poi le righe: un bit per pixel, dal più alto, ogni riga arrotondata al byte |
+
+### Controllo
 
 Un file sbagliato, un oggetto che non c'è, una forma o uno smalto sconosciuti si dicono nella schermata delle mod e con `--controlla-mod`.
 

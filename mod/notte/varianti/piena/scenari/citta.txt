@@ -1,0 +1,5 @@
+# Luna piena: più luce dall'alto e la vista arriva più lontano. Il resto viene dalla mod.
+ambiente 0.36
+diretta 0.72
+visibilita 1900
+nubi 0.15

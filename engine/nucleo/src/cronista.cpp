@@ -298,6 +298,11 @@ Contatori contatori(const Referto& r) {
     return c;
   }
   const double km = r.num("metri") / 1000;
+  if (r.num("lento") > 0) {                        // al rallentatore: si conta a parte, la carriera è fatta a velocità vera
+    piu("corse_lente", 1); piu("arrivi_lenti", arrivo); piu("km_lenti", km);
+    if (!giorno.empty()) c["giorni/" + giorno] = 1;
+    return c;
+  }
   piu("corse", 1); piu("arrivi", arrivo); piu("abbandoni", !arrivo); piu("km", km); piu("ore", r.num("guida") / 3600);
   piu("km/auto:" + auto_, km); piu("corse/auto:" + auto_, 1); piu("ore/auto:" + auto_, r.num("guida") / 3600);
   if (!pista.empty()) piu("corse/pista:" + pista, 1);      // senza nome: la pista di un replay altrui, che fra le proprie non c'è

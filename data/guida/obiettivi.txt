@@ -1,0 +1,16 @@
+Traguardi in più, che spariscono quando la mod si spegne; quelli raggiunti restano scritti.
+
+= Una serie conta nella carriera
+  serie ronzio
+  conta km_mod/auto:ZANZ
+  gradi 5 50 200 700
+  dice Percorri {n} km con la Zanzara.
+
+= Un'impresa guarda una corsa
+  impresa puntura
+  metallo argento
+  se auto = ZANZ e vinta = 1
+  nome Puntura
+  icona bersaglio ; zanzara 0 -2 *0.75
+
+Le condizioni si uniscono con e; si confronta con = != < > <= >=. Le misure sono decine, da vmax a giri_morte: l'elenco è in docs/MOD.md. Le corse al rallentatore non contano.

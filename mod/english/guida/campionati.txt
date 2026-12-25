@@ -1,0 +1,12 @@
+A season: which cars, against whom, on which tracks, in what weather.
+  titolo Hill Cup
+  auto COUN VETT
+  rivali uguali
+  ripartenze 5
+  punti 10 7 5 4 3 2 1
+  tappa CTRACK04 pioggia notte
+  tappa DEFAULT sorpresa auto=LM02
+
+Weather: nuvoloso (cloudy), nebbia (fog), pioviggine (drizzle), pioggia (rain), temporale (storm), asciuga (drying), scroscio (shower), neve (snow), sabbia (sand). Time: alba (dawn), giorno (day), tramonto (sunset), notte (night). Up to 60 rounds.
+
+The easy way is to build one under Championship and copy the file, which is written in the same language.

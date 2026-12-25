@@ -1,0 +1,15 @@
+The body: one word per line, then the numbers, in metres. The first figure is the distance from the nose.
+
+= The volume
+alto, cintura, fianco, fondo: heights from the ground seen from the side. largo, largo_cintura, largo_tetto: half widths. They are written distance:value.
+  alto 0:0.55 1.2:0.72 2.0:1.07
+Two values at the same distance make a sharp edge.
+
+= The curves
+tondo, spalla, muso_tondo, coda_tondo, parafanghi: they soften flanks, nose and wheel arches.
+
+= Paint and parts
+lato, sopra, muso, coda: a colour and the points of a patch. prisma, sfera, disco, scarico: the added volumes, from mirrors to exhausts.
+[alettone=1] in front of a line draws it only with that setup choice.
+
+The shape does not change the physics: records stay the same.

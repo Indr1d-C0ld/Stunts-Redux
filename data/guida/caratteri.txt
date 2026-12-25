@@ -1,0 +1,3 @@
+I caratteri con cui il gioco scrive, disegnati pixel per pixel. Sono file binari, gli unici insieme alle piste e alle immagini: com'è fatto il formato, byte per byte, lo dice docs/MOD.md. Una mod può rifarli usando gli stessi nomi.
+
+Servono almeno le lettere maiuscole e le cifre: senza, il gioco rifiuta il file. Le altezze contano: un carattere più alto dell'originale esce dalle sue righe.

@@ -1,0 +1,11 @@
+Gli oggetti con cui si disegnano le icone degli obiettivi e dei campionati. Un'icona è una scena, oggetti separati da punto e virgola dal fondo al primo piano:
+  bersaglio ; zanzara 0 -2 *0.75
+Il centro è 0 0; dopo l'asterisco la grandezza, dopo la chiocciola i gradi.
+
+= Un oggetto nuovo
+  oggetto luna = giallo
+  e 0 0 12 12
+  taglia e 6 -3 11 11
+Ogni riga è una sagoma e il suo materiale: e ellisse, r rettangolo, p poligono, l linea, a arco. taglia toglie, velo tinge.
+
+Luce, rilievo e contorno li mette il gioco.

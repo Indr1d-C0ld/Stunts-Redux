@@ -1,11 +1,12 @@
 #pragma once
-// La finestra SDL3: mostra la tela 960x540 a multipli interi, oppure riempie lo schermo con bordi morbidi solo fra pixel.
+// La finestra SDL3: porta la tela 960x540 a riempire la finestra o lo schermo, nel modo che chi gioca ha scelto.
 #include <cstdint>
 #include <string>
 #include <vector>
 
 #include "grafica/tavolozza.hpp"
 #include "grafica/tela.hpp"
+#include "piattaforma/quadro.hpp"
 
 struct SDL_Window;
 struct SDL_Renderer;
@@ -20,7 +21,12 @@ class Finestra {
   void presenta(const grafica::Tela& t, const grafica::Tavolozza& p, double luce = 1);     // luce 0..1 per le dissolvenze
   void schermo_intero(bool si);
   bool intero() const { return intero_; }
-  void cambia_nitidezza() { nitida_ = !nitida_; }
+  void uscita_da_intero() { intero_ = false; }      // l'ha deciso il gestore delle finestre
+  void fotografa(const std::string& file) { foto_ = file; }      // il prossimo quadro, com'è nella finestra: per le prove
+  void mostra();                                   // nasce nascosta: compare già della misura giusta
+  struct Scelte { int modo = Quadro::proporzione, punti = Quadro::puliti, righe = 0, monitor = 0, misura = 0; bool intero = false, vsync = true; Ritocco colori; bool operator==(const Scelte&) const; };
+  void scegli(const Scelte& s);                    // cambia solo ciò che è diverso da prima
+  static std::vector<std::string> monitor();       // i nomi degli schermi collegati
   SDL_Window* sdl() const { return finestra_; }
   void su_tela(float fx, float fy, int& x, int& y) const;       // dal punto della finestra al pixel della tela; fuori da essa può uscire dai bordi
 
@@ -28,8 +34,11 @@ class Finestra {
   SDL_Window* finestra_ = nullptr;
   SDL_Renderer* disegno_ = nullptr;
   SDL_Texture *trama_ = nullptr, *doppia_ = nullptr;
-  bool nitida_ = true, intero_ = false;
-  float x0_ = 0, y0_ = 0, scala_ = 1;               // dove sta la tela, in pixel dello schermo
+  bool intero_ = false;
+  Scelte s_;
+  std::string foto_;
+  Quadro q_;                                       // dove sta la tela, in pixel dello schermo
+  void misura();
   std::vector<std::uint32_t> argb_;
 };
 

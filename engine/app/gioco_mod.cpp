@@ -79,7 +79,7 @@ std::string relativo(const std::string& cartella, std::string m) { for (size_t p
 struct Genere { const char *cartella, *tipo, *uno, *tanti; };
 constexpr Genere CATEGORIE[] = {{"auto", "auto", "auto", "auto"}, {"forme", "forma", "carrozzeria", "carrozzerie"}, {"cruscotti", "cruscotto", "cruscotto", "cruscotti"}, {"piloti", "pilota", "pilota", "piloti"}, {"piloti/ritratti", "ritratto", "ritratto", "ritratti"},
                                    {"piste", "pista", "pista", "piste"}, {"stampi", "stampo", "stampo", "stampi"}, {"gamepad", "gamepad", "gamepad", "gamepad"}, {"scenari", "scenario", "scenario", "scenari"}, {"vita", "vita", "elenco di abitanti", "elenchi di abitanti"}, {"testi", "testi", "traduzione", "traduzioni"}, {"caratteri", "carattere", "carattere", "caratteri"},
-                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}};
+                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"guida", "guida", "pagina di guida", "pagine di guida"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}};
 }  // namespace
 
 std::string Mod::riassunto() const {
@@ -110,8 +110,20 @@ void Catalogo::controlla(Mod& m, const Strati& sotto) {
   std::set<std::string> provate;                             // forme e cruscotti già passati insieme alla loro auto
   std::set<std::string> nomi;
 
+  // le varianti: ognuna si controlla sopra la mod, come se fosse stata scelta
+  std::set<std::string> varianti;
+  for (const auto& o : m.carta.opzioni) for (const auto& v : o.cartelle) if (!v.empty() && varianti.insert(v).second) {
+    if (std::none_of(f.begin(), f.end(), [&](const Trovato& w) { return w.nome.rfind("varianti/" + v + "/", 0) == 0; })) { errore("[opzioni." + o.chiave + "]: la cartella varianti/" + v + " non c'è o è vuota"); continue; }
+    Mod q;
+    q.carta.id = m.carta.id; q.cartella = m.cartella + "/varianti/" + v;
+    controlla(q, qui);
+    for (const auto& e : q.errori) errore("varianti/" + v + "/" + e);
+    for (const auto& e : q.avvisi) avviso("varianti/" + v + "/" + e);
+  }
+
   for (const auto& w : f) {
     ++m.file; m.byte += w.byte;
+    if (w.nome.rfind("varianti/", 0) == 0) { const std::string v = w.nome.substr(9, w.nome.find('/', 9) - 9); if (varianti.insert(v).second) avviso("varianti/" + v + ": nessuna opzione la usa"); nomi.insert(minuscolo(w.nome)); continue; }
     if (!nomi.insert(minuscolo(w.nome)).second) errore(w.nome + ": c'è due volte, con maiuscole diverse: su Windows sarebbero lo stesso file");
     const fs::path p(w.nome);
     const std::string dove = p.parent_path().generic_string(), n = p.stem().string(), est = minuscolo(p.extension().string()), file = m.cartella + "/" + w.nome;
@@ -177,6 +189,7 @@ void Catalogo::controlla(Mod& m, const Strati& sotto) {
         const auto a = grafica::Abitanti::leggi(file);
         c.titolo = (n == "citta" ? "città" : n) + ", " + std::to_string(a.gente.size()) + " vestiti e " + std::to_string(a.animali.size()) + " animali";
       } else if (dove == "testi" && est == ".txt") { c.tipo = "testi"; c.titolo = n + ", " + std::to_string(grafica::Testi::leggi(file).size()) + " frasi"; }
+      else if (dove == "guida" && est == ".txt") c.tipo = "guida";
       else if (dove == "caratteri" && est == ".fnt") {
         c.tipo = "carattere";
         if (std::none_of(std::begin(grafica::Caratteri::FILE), std::end(grafica::Caratteri::FILE), [&](const char* k) { return w.nome == std::string("caratteri/") + k; })) throw std::runtime_error(w.nome + ": non è il nome di un carattere del gioco");
@@ -292,7 +305,7 @@ void Catalogo::rileggi() {
     }
   }
   m_ = std::move(v);
-  leggi_ordine();
+  leggi_ordine(); leggi_scelte();
   risolvi();
   firma_.clear(); cambiati_i_file();
 }
@@ -373,13 +386,108 @@ void Catalogo::risolvi() {
     ancora = false;
     for (auto& m : m_) if (m.attiva && !messe.count(m.carta.id) && std::all_of(m.carta.richiede.begin(), m.carta.richiede.end(), [&](const auto& r) { return messe.count(r.first) != 0; })) {
       for (auto& c : m.cose) { const Genere* k = nullptr; for (const auto& w : CATEGORIE) if (c.tipo == w.tipo) k = &w;       // chi copre chi dipende da che cosa è acceso
-        if (!k || c.tipo == "pista" || c.tipo == "testi" || c.tipo == "obiettivi" || c.tipo == "icone") continue;      // questi si aggiungono, non coprono
+        if (!k || c.tipo == "pista" || c.tipo == "testi" || c.tipo == "obiettivi" || c.tipo == "icone" || c.tipo == "guida") continue;      // questi si aggiungono, non coprono
         for (const char* est : {".toml", ".txt", ".bmp", ".fnt"}) if (const std::string r = std::string(k->cartella) + "/" + c.nome + est; strati_.ha(r)) { const std::string di = strati_.di(r); c.copre = di.empty() ? "il gioco" : di; } }
-      strati_.sopra(m.carta.id, m.cartella); messe.insert(m.carta.id); ancora = true;
+      strati_.sopra(m.carta.id, m.cartella);
+      for (size_t o = 0; o < m.carta.opzioni.size() && o < m.scelte.size(); ++o) if (const auto& v = m.carta.opzioni[o].cartelle[static_cast<size_t>(m.scelte[o])]; !v.empty()) strati_.sopra(m.carta.id, m.cartella + "/varianti/" + v);
+      messe.insert(m.carta.id); ancora = true;
       break;
     }
   }
   for (auto& m : m_) if (m.attiva && !messe.count(m.carta.id)) { m.attiva = false; m.perche = "le mod che si richiedono a vicenda non possono partire"; }
+  for (auto& m : m_) for (auto& c : m.cose) {      // e chi, alla fine, è stata coperta da un'altra
+    c.coperta.clear();
+    if (!m.attiva || c.tipo == "testi" || c.tipo == "obiettivi" || c.tipo == "icone" || c.tipo == "scenario") continue;
+    for (const auto& w : CATEGORIE) if (c.tipo == w.tipo) for (const char* est : {".toml", ".txt", ".bmp", ".fnt", ".pista", ".TRK"}) if (const std::string r = std::string(w.cartella) + "/" + c.nome + est; fs::exists(m.cartella + "/" + r)) if (const std::string di = strati_.di(r); di != m.carta.id) if (const int i = trova(di); i >= 0) c.coperta = m_[static_cast<size_t>(i)].carta.nome;
+  }
+}
+
+// ---- opzioni, gruppi, cestino --------------------------------------------------------------------------------------
+void Catalogo::leggi_scelte() {
+  scelte_.clear(); gruppi_.clear();
+  if (scrivibile()) {
+    { std::ifstream f(cartella() + "/opzioni.txt"); std::string id, k; int n = 0; while (f >> id >> k >> n) if (scelte_.size() < 4000) scelte_[id + " " + k] = n; }
+    std::ifstream f(cartella() + "/gruppi.txt");
+    for (std::string r; std::getline(f, r);) {
+      if (!r.empty() && r.back() == '\r') r.pop_back();
+      if (r.rfind("gruppo ", 0) == 0 && gruppi_.size() < 40) gruppi_.push_back({r.substr(7), {}});
+      else if (!gruppi_.empty() && r.size() > 2 && (r[0] == '+' || r[0] == '-') && r[1] == ' ' && gruppi_.back().mod.size() < 4000) gruppi_.back().mod.emplace_back(r.substr(2), r[0] == '+');
+    }
+  }
+  for (auto& m : m_) {
+    m.scelte.clear();
+    for (const auto& o : m.carta.opzioni) { const auto i = scelte_.find(m.carta.id + " " + o.chiave); m.scelte.push_back(i != scelte_.end() && i->second >= 0 && i->second < static_cast<int>(o.scelte.size()) ? i->second : 0); }
+  }
+}
+void Catalogo::scegli_opzione(size_t i, size_t quale, int n) {
+  if (i >= m_.size() || quale >= m_[i].scelte.size()) return;
+  Mod& m = m_[i];
+  const auto& o = m.carta.opzioni[quale];
+  const int q = static_cast<int>(o.scelte.size());
+  m.scelte[quale] = ((n % q) + q) % q;
+  scelte_[m.carta.id + " " + o.chiave] = m.scelte[quale];
+  if (scrivibile()) { std::string s; for (const auto& [k, v] : scelte_) s += k + " " + std::to_string(v) + "\n"; try { scrivi(cartella() + "/opzioni.txt", s); } catch (const std::exception&) {} }
+  risolvi();
+}
+void Catalogo::scrivi_gruppi() const {
+  if (!scrivibile()) return;
+  std::string s;
+  for (const auto& g : gruppi_) { s += "gruppo " + g.nome + "\n"; for (const auto& [id, si] : g.mod) s += std::string(si ? "+ " : "- ") + id + "\n"; }
+  scrivi(cartella() + "/gruppi.txt", s);
+}
+bool Catalogo::salva_gruppo(const std::string& nome) {
+  if (nome.empty() || !scrivibile()) return false;
+  auto g = std::find_if(gruppi_.begin(), gruppi_.end(), [&](const Gruppo& q) { return q.nome == nome; });
+  if (g == gruppi_.end()) { if (gruppi_.size() >= 40) return false; g = gruppi_.insert(gruppi_.end(), {nome, {}}); }
+  g->mod.clear();
+  for (const auto& m : m_) g->mod.emplace_back(m.carta.id, m.accesa);
+  scrivi_gruppi();
+  return true;
+}
+std::string Catalogo::usa_gruppo(size_t g) {
+  if (g >= gruppi_.size()) return "";
+  prudenza_.clear();
+  const Gruppo q = gruppi_[g];
+  std::vector<Mod> v;
+  std::string manca;
+  for (const auto& [id, si] : q.mod) {
+    const int i = trova(id);
+    if (i < 0) { if (si) manca += (manca.empty() ? "" : ", ") + id; continue; }
+    Mod& m = m_[static_cast<size_t>(i)];
+    m.accesa = si && !m.sospesa;
+    v.push_back(std::move(m)); m = Mod{};
+  }
+  for (auto& m : m_) if (!m.cartella.empty()) { m.accesa = false; v.push_back(std::move(m)); }
+  m_ = std::move(v);
+  risolvi(); scrivi_ordine();
+  const size_t n = attive();
+  return q.nome + ": " + (n == 1 ? std::string("una mod in uso") : std::to_string(n) + " mod in uso") + (manca.empty() ? "" : "; non ci sono più: " + manca);
+}
+void Catalogo::togli_gruppo(size_t g) { if (g < gruppi_.size()) { gruppi_.erase(gruppi_.begin() + static_cast<std::ptrdiff_t>(g)); scrivi_gruppi(); } }
+
+std::vector<Catalogo::Buttata> Catalogo::cestino() const {
+  std::vector<Buttata> v;
+  std::error_code e;
+  if (scrivibile()) for (fs::directory_iterator i(cartella() + "/cestino", e), fine; !e && i != fine && v.size() < 500; i.increment(e)) {
+    if (!i->is_directory(e) || i->is_symlink(e) || !fs::is_regular_file(i->path() / "mod.toml", e)) continue;
+    Buttata b;
+    b.cartella = i->path().string();
+    const std::string n = i->path().filename().string();      // sigla-secondi, o sigla-secondi-2
+    for (size_t p = n.find('-'); p != std::string::npos; p = n.find('-', p + 1)) if (n.size() >= p + 11 && std::all_of(n.begin() + static_cast<std::ptrdiff_t>(p) + 1, n.begin() + static_cast<std::ptrdiff_t>(p) + 11, [](char c) { return c >= '0' && c <= '9'; })) b.quando = std::stoll(n.substr(p + 1, 10));
+    try { const CartaMod c = leggi_carta((i->path() / "mod.toml").string()); b.id = c.id; b.nome = c.nome; b.versione = c.versione; } catch (const std::exception&) { continue; }      // se la carta non si legge non si saprebbe con che nome rimetterla
+    v.push_back(b);
+  }
+  std::sort(v.begin(), v.end(), [](const Buttata& a, const Buttata& b) { return a.quando != b.quando ? a.quando > b.quando : a.cartella > b.cartella; });
+  return v;
+}
+std::string Catalogo::riprendi(const Buttata& b) {
+  std::error_code e;
+  if (const int i = trova(b.id); i >= 0 && !m_[static_cast<size_t>(i)].compresa) throw std::runtime_error("c'è già " + m_[static_cast<size_t>(i)].carta.nome + " " + m_[static_cast<size_t>(i)].carta.versione + ": prima va tolta");
+  if (fs::exists(cartella() + "/" + b.id, e)) throw std::runtime_error("c'è già una cartella " + b.id);
+  fs::rename(b.cartella, cartella() + "/" + b.id, e);
+  if (e) throw std::runtime_error("non riesco a riprenderla dal cestino");
+  rileggi(); scrivi_ordine();
+  return b.id;
 }
 
 std::string Catalogo::in_uso() const { std::string s; for (size_t i = 1; i < strati_.tutti().size(); ++i) s += strati_.tutti()[i].id + firma_di(strati_.tutti()[i].cartella); return s; }
@@ -576,6 +684,12 @@ std::string Catalogo::crea(const Ricetta& r) {
   } else if (r.tipo == "testi") {
     file = {{"testi/" + id + ".txt", "# Una riga per frase: ORIGINALE = TRADUZIONE. {1}, {2} stanno al posto di ciò che cambia.\n# L'elenco delle frasi del gioco si ottiene con: stunts --raccogli-testi frasi.txt\nGarage e piste = Garage e piste\n"}};
     dice = "testi/" + id + ".txt: le parole del gioco, da tradurre o cambiare.";
+  } else if (r.tipo == "file") {
+    std::string d;
+    if (r.da.rfind("scenari/", 0) == 0 && !s.ha(r.da)) { const int q = grafica::numero_scenario(fs::path(r.da).stem().string()); if (q < 0) throw std::runtime_error("non c'è " + r.da); d = grafica::testo_scenario(q); }
+    else { if (!percorso_sicuro(r.da) || !ammesso(r.da) || !s.ha(r.da)) throw std::runtime_error("non c'è " + r.da); d = leggi(s.file(r.da)); }
+    file = {{r.da, d}};
+    dice = r.da + ": prende il posto di quello del gioco finché la mod è accesa.";
   } else if (r.tipo != "niente") throw std::runtime_error("non so creare " + r.tipo);
   for (const auto& [n, d] : file) if (fs::exists(cart + "/" + n)) throw std::runtime_error(n + " c'è già in questa mod");
   if (r.dentro.empty()) {

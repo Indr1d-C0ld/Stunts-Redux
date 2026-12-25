@@ -1,0 +1,10 @@
+Every sentence the game shows can be translated or changed: one line each, the original on the left.
+  Garage e piste = Garage and tracks
+  sorpassi {1} a {2} = overtakes {1} to {2}
+{1} and {2} stand for what changes, and can be moved. All-capitals writing is translated by itself.
+
+= A new language
+A mod that holds only words appears by itself under Settings, Game, Language. To see what is missing, play with the translation on and read the file:
+  stunts --raccogli-testi missing.txt
+
+These pages can be translated too: put a file with the same name in the mod's guida folder. The English translation is a complete example.

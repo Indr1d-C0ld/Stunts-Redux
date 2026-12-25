@@ -1,0 +1,6 @@
+Tracks are built in the track editor, not by hand: Build a track, then Export the track writes a .pista, a text with title, author, notes, author's time and layout.
+
+= In a mod
+They go in piste/, as .pista or as .TRK, the format of the 1990 game. N, Create, One of my tracks does it for you.
+
+A mod's tracks are added to the ones already there; their times are kept by layout, not by name. The original 1990 tracks belong to their owners: do not put them in a mod you give to others.

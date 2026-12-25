@@ -1,0 +1,16 @@
+Extra achievements, gone when the mod is switched off; the ones you earned stay written.
+
+= A series counts over the career
+  serie buzz
+  conta km_mod/auto:ZANZ
+  gradi 5 50 200 700
+  dice Drive {n} km in the Zanzara.
+
+= A feat looks at one race
+  impresa sting
+  metallo argento
+  se auto = ZANZ e vinta = 1
+  nome Sting
+  icona bersaglio ; zanzara 0 -2 *0.75
+
+Conditions are joined by e (and); compare with = != < > <= >=. There are dozens of measures, from vmax to giri_morte (loops): the list is in docs/MOD.md. Slow-motion races do not count.

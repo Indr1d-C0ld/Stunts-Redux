@@ -1,0 +1,12 @@
+Una stagione: che auto, contro chi, su che piste, con che tempo.
+  titolo Coppa dei Colli
+  auto COUN VETT
+  rivali uguali
+  ripartenze 5
+  punti 10 7 5 4 3 2 1
+  tappa CTRACK04 pioggia notte
+  tappa DEFAULT sorpresa auto=LM02
+
+Tempo: nuvoloso, nebbia, pioviggine, pioggia, temporale, asciuga, scroscio, neve, sabbia. Ora: alba, giorno, tramonto, notte. Fino a 60 tappe.
+
+Il modo più comodo è costruirne uno in Campionato e poi copiare il file, che è scritto nella stessa lingua.

@@ -1,0 +1,9 @@
+Un avversario: come guida, che cosa rischia e che cosa dice alla radio.
+
+= Le sezioni
+[originale]: le velocità a cui mira su ogni pezzo di pista, in miglia orarie come nel gioco del 1990.
+[guida]: quanto rischia, quanto è costante, quanto reagisce in fretta, quanto si appoggia agli altri.
+[voci]: le battute, per ogni momento della corsa.
+[veste]: facoltativa, livrea e numero della sua auto.
+
+La fisica e le penalità sono le stesse di chi gioca: un avversario più forte guida meglio, non ha un'auto truccata. Se si cambia come guida, le sfide con lui ricominciano a parte.

@@ -138,10 +138,10 @@ void Registro::chiudi(Referto r, const Telemetria& t) {
   if (lette_) corse_.push_back(r);
   somma(c_, nucleo::contatori(r));
   const auto fila = [&](const std::string& k, bool bene) { auto& x = c_["adesso/" + k]; x = bene ? x + 1 : 0; auto& m = c_["max/" + k]; m = std::max(m, x); };
-  fila("serie_pulita", pulita);
-  if (duello) fila("serie_vinte", r.num("vinta") > 0);
+  if (r.num("lento") <= 0) fila("serie_pulita", pulita);
+  if (duello && r.num("lento") <= 0) fila("serie_vinte", r.num("vinta") > 0);
   // la corsa è già nei conti: le condizioni la guardano, ma non si somma di nuovo
-  const bool di_mod = r.testo("auto").find('~') != std::string::npos || r.testo("pilota").find('~') != std::string::npos;
+  const bool di_mod = r.testo("auto").find('~') != std::string::npos || r.testo("pilota").find('~') != std::string::npos || r.num("lento") > 0;
   c_["obiettivi"] = static_cast<double>(presi(true));
   ob_.valuta(c_, &r, [&](const Obiettivo& o, size_t i) { if (!(di_mod && !o.serie && o.origine.empty())) prendi(o, i, &r); });
   controlla();
@@ -156,7 +156,7 @@ void Registro::controlla(const Referto* r) {
   if (r) {
     Contatori c = c_;
     somma(c, nucleo::contatori(*r));
-    const bool di_mod = r->testo("auto").find('~') != std::string::npos || r->testo("pilota").find('~') != std::string::npos;      // un'auto cambiata da una mod non fa le imprese del gioco
+    const bool di_mod = r->testo("auto").find('~') != std::string::npos || r->testo("pilota").find('~') != std::string::npos || r->num("lento") > 0;      // un'auto cambiata da una mod, o una corsa al rallentatore, non fa le imprese del gioco
     ob_.valuta(c, r, [&](const Obiettivo& o, size_t i) { if (!(di_mod && !o.serie && o.origine.empty())) prendi(o, i, r); });
     return;
   }

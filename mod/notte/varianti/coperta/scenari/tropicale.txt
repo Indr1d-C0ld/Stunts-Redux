@@ -1,0 +1,6 @@
+# Cielo coperto: niente stelle, luce piatta, si vede meno lontano. Il resto viene dalla mod.
+ambiente 0.27
+diretta 0.26
+visibilita 950
+nubi 1.7
+stelle 0.08

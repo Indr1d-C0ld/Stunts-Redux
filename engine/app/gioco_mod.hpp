@@ -5,6 +5,8 @@
 //   <casa>/mod/ordine.txt       quali sono accese e in che ordine: la più in basso vince
 //   <casa>/mod/cestino/         ciò che si è tolto o sostituito
 //   <casa>/esportate/*.stuntsmod   da dare agli altri: è un normale ZIP
+//   <casa>/mod/opzioni.txt      che cosa si è scelto nelle opzioni che le mod dichiarano
+//   <casa>/mod/gruppi.txt       insiemi di mod col loro ordine, da accendere tutti in una volta
 // Una mod non contiene mai codice, e una mod rovinata resta spenta dicendo in che file, a che riga e perché. Il gioco parte comunque.
 #include <map>
 #include <string>
@@ -17,6 +19,7 @@
 struct Mod {
   struct Cosa {
     std::string tipo, nome, titolo;                          // "auto", "ZANZ", "Melchior Zanzara 500"
+    std::string coperta;                                     // chi, più in basso, ha preso il suo posto; vuoto: vale lei
     std::string copre;                                       // di chi prende il posto: "il gioco" o la sigla di un'altra mod; vuoto se è nuova
   };
   nucleo::CartaMod carta;
@@ -29,6 +32,7 @@ struct Mod {
   std::vector<std::string> errori, avvisi;                   // "auto/ZANZ.toml:34: [massa] totale = 3: deve stare fra 120 e 20000"
   std::string perche;                                        // accesa ma non attiva: il motivo
   std::vector<Cosa> cose;
+  std::vector<int> scelte;                                   // una per ogni opzione della carta
   size_t file = 0, byte = 0;
   size_t quante(const std::string& tipo) const { size_t n = 0; for (const auto& c : cose) n += c.tipo == tipo; return n; }
   std::string riassunto() const;                             // "1 auto, 3 piste"
@@ -43,7 +47,7 @@ class Catalogo {
   const nucleo::Strati& strati() const { return strati_; }   // il gioco con sopra le mod attive
   const std::string& base() const { return base_; }
   int trova(const std::string& id) const;
-  size_t attive() const { return strati_.tutti().size() - 1; }
+  size_t attive() const { size_t n = 0; for (const auto& m : m_) n += m.attiva; return n; }
   bool scrivibile() const { return !casa_.empty(); }
   std::string cartella() const { return casa_.empty() ? "" : casa_ + "/mod"; }
   bool cambiati_i_file();                                    // qualcuno ha modificato una mod attiva, o ne ha aggiunta una: conviene rileggere
@@ -53,6 +57,20 @@ class Catalogo {
   bool cestina(size_t i);                                    // solo quelle di chi gioca
   std::string esporta(size_t i) const;                       // ritorna il file; std::runtime_error se non riesce
 
+  void scegli_opzione(size_t i, size_t quale, int n);        // vale subito
+
+  // I gruppi: quali mod, accese o spente, e in che ordine.
+  struct Gruppo { std::string nome; std::vector<std::pair<std::string, bool>> mod; };
+  const std::vector<Gruppo>& gruppi() const { return gruppi_; }
+  bool salva_gruppo(const std::string& nome);                // com'è adesso; se il nome c'è già lo riscrive
+  std::string usa_gruppo(size_t g);                          // chi non è nel gruppo si spegne; ritorna che cosa ha fatto
+  void togli_gruppo(size_t g);
+
+  // Il cestino
+  struct Buttata { std::string cartella, id, nome, versione; long long quando = 0; };        // quando: secondi dal 1970
+  std::vector<Buttata> cestino() const;                      // la più recente per prima
+  std::string riprendi(const Buttata& b);                    // torna fra le mod, spenta; ritorna la sigla
+
   // Installare: prima si guarda dentro, poi si decide.
   struct Esame { Mod mod; std::string prima, attesa; std::vector<std::string> lasciati; };      // prima: la versione che c'è già; lasciati: file che non servono e non si copiano
   Esame esamina(const std::string& percorso);                // un pacco .stuntsmod o .zip, o una cartella
@@ -60,7 +78,7 @@ class Catalogo {
   void annulla(const Esame& e) const;
 
   // Cominciare una mod, o aggiungere qualcosa a una propria.
-  struct Ricetta { std::string dentro, nome, autore, tipo, da; };      // dentro: la sigla di una mod propria, o vuoto; tipo: auto, pilota, pista, scenario, testi, niente; da: di che cosa si fa la copia
+  struct Ricetta { std::string dentro, nome, autore, tipo, da; };      // dentro: la sigla di una mod propria, o vuoto; tipo: auto, pilota, pista, scenario, vita, testi, niente, o "file" per rifare un file del gioco così com'è (da: "forme/COUN.txt"); da: di che cosa si fa la copia
   std::string crea(const Ricetta& r);                        // ritorna la sigla
 
   // Se il gioco si interrompe mentre carica una mod, la volta dopo parte senza.
@@ -83,7 +101,11 @@ class Catalogo {
   std::string in_cestino(const std::string& cartella) const;
   std::string base_, comprese_, casa_, prudenza_;
   bool spente_;
+  void leggi_scelte();
+  void scrivi_gruppi() const;
   std::vector<Mod> m_;
+  std::map<std::string, int> scelte_;                        // "notte cielo" -> 1
+  std::vector<Gruppo> gruppi_;
   nucleo::Strati strati_;
   std::string firma_, colpevole_;
   int giro_ = 0;
