@@ -1,0 +1,17 @@
+titolo Trofeo Gran Turismo
+motto Cinque granturismo stradali che non si somigliano. Ognuno dei sei ha scelto la sua: chi ha potenza la usa in rettilineo, chi ha equilibrio aspetta le curve.
+icona coccarda 0 -4 ; auto:FGTO_lato 0 8 *0.8
+livello 2
+auto COUN FGTO PC04 ANSX VETT
+rivali BR=PC04 OP=COUN JS=VETT CC=FGTO HW=VETT SV=ANSX
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa FAST
+tappa CTRACK08 nuvoloso
+tappa CTRACK01 tramonto
+tappa HEIZ2!
+tappa CTRACK09 nebbia alba
+tappa CTRACK04
+tappa HEAVY notte

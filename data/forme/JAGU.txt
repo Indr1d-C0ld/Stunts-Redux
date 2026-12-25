@@ -1,0 +1,80 @@
+# Jaguar XJR-9 1988: muso tondo coi fari sotto la carenatura, cupola a goccia, fiancate lisce e lunghe
+sbalzo 1.02
+occhi 2.02 0.90 -0.30
+gomme 0.320 0.370
+cerchio piena 12 7.5 0.216 0.216
+incavo 0.030 0.090
+archi 0.345 0.36
+spigolo 38
+tondo 0.72 0.75
+interno NERO GRIGIO
+alto 0:0.215 0.10:0.270 0.3:0.370 0.6:0.475 1.02:0.560 1.40:0.60 1.40:0.60 1.66:0.86 1.92:1.02 2.2:1.10 2.6:1.075 3.1:0.94 3.8:0.82 4.5:0.76 4.78:0.735
+cintura 0:0.190 0.10:0.240 0.3:0.360 0.6:0.560 0.85:0.680 1.02:0.715 1.25:0.690 1.5:0.62 2.3:0.61 3.0:0.68 3.7:0.765 4.5:0.735 4.78:0.70
+fianco 0:0.125 0.5:0.36 1:0.46 2:0.36 3.8:0.46 4.78:0.50
+fondo 0:0.075 1:0.065 3.6:0.065 4.3:0.18 4.78:0.32
+largo 0:0.82 0.10:0.90 0.4:0.955 1.02:0.98 1.6:0.97 2.4:0.97 3.2:0.985 3.9:0.985 4.4:0.97 4.78:0.94
+largo_cintura 0:0.74 0.10:0.80 0.5:0.85 1.02:0.885 1.5:0.88 2.4:0.89 3.4:0.90 3.8:0.90 4.78:0.86
+largo_tetto 0:0.5 1.4:0.56 1.92:0.43 2.6:0.38 3.2:0.40 4.78:0.6
+spalla 0.10:0 0.35:0.050 0.70:0.120 1.02:0.135 1.35:0.060 1.60:0 3.1:0 3.6:0.030 4.2:0
+muso_tondo 0.42 0.85 2.2
+coda_tondo 0.05 0.60 3
+parafanghi 0.010 0.012 0.14
+# la cupola
+sopra VETRO 1.45 0 1.45 0.54 1.92 0.39 1.92 0
+riga_sopra NERO 0.018 1.42 0 1.42 0.58 1.94 0.43
+riga_sopra NERO 0.022 1.50 0 1.78 0.02
+lato VETRO 1.62 0.655 1.74 0.80 1.98 0.97 2.44 0.98 2.58 0.70
+riga_lato NERO 0.011 2.18 0.67 2.18 0.98
+# la livrea: verde, bianco, un filo rosso; [livrea=0] e [numero=0] spariscono quando chi gioca sceglie i suoi
+[livrea=0] sopra SECONDA 0.26 0.0 0.26 0.20 1.38 0.42 1.38 0
+[livrea=0] sopra VERNICE 0.36 0.0 0.36 0.13 1.30 0.33 1.30 0
+[livrea=0] sopra SECONDA 1.98 0 4.7 0.07
+[livrea=0] riga_sopra TERZA 0.020 1.98 0.10 4.70 0.10
+[livrea=0] riga_sopra TERZA 0.020 0.24 0.24 1.38 0.46
+[livrea=0] lato SECONDA 1.42 0.17 4.78 0.17 4.78 0.52 3.60 0.45 1.42 0.38
+[livrea=0] lato TERZA 1.42 0.39 3.60 0.46 4.78 0.53 4.78 0.56 3.60 0.49 1.42 0.42
+[numero=0] lato BIANCO 1.72 0.41 2.34 0.62
+[numero=0] lato NERO 1.95 0.435 1.99 0.585
+[numero=0] lato NERO 2.07 0.435 2.11 0.585
+[livrea=0] lato VERNICE 2.40 0.21 3.30 0.33
+# prese, sfoghi, sportelli
+riga_lato NERO 0.011 1.52 0.62 1.50 0.22 2.38 0.20 2.62 0.66
+lato NERO 2.66 0.42 2.62 0.60 3.02 0.64 3.06 0.46
+sopra NERO 2.55 0.10 2.60 0.16 2.98 0.30 2.98 0.10
+riga_sopra NERO 0.012 3.18 0 3.18 0.78
+riga_sopra NERO 0.011 1.36 0 1.36 0.40
+sopra LAMELLE 0.80 0.62 1.24 0.78
+sopra LAMELLE 3.52 0.62 4.10 0.80
+lato LAMELLE 1.40 0.50 1.50 0.64
+sopra SCURA 4.42 0 4.46 0.80
+# i fari doppi, incassati nei parafanghi
+sopra NERO 0.22 0.50 0.20 0.72 0.42 0.80 0.60 0.76 0.52 0.54
+disco LENTE GRIGIO 0.36 0.425 0.575 0.074 0.72 0.66 0.10 0.014
+disco LENTE GRIGIO 0.44 0.445 0.725 0.074 0.72 0.66 0.18 0.014
+# davanti e dietro
+muso NERO 0 0.085 0.56 0.165
+muso NERO 0 0.075 0.80 0.095
+coda NERO 0 0.0 0.95 0.69
+coda RETE 0 0.44 0.62 0.64
+coda STOP 0.68 0.52 0.86 0.60
+coda STOP 0.68 0.42 0.80 0.49
+prisma NERO -0.50 0.50 4.30 0.10 4.30 0.13 5.02 0.40 5.02 0.37
+prisma NERO 0.24 0.255 4.36 0.12 4.36 0.36 5.00 0.42 5.00 0.37
+prisma NERO 0.48 0.495 4.36 0.12 4.36 0.36 5.00 0.42 5.00 0.37
+scarico GRIGIO 4.60 4.90 0.340 0.62 0.050
+scarico GRIGIO 4.60 4.90 0.340 0.74 0.050
+# l'ala: due piani in configurazione sprint, uno solo e più basso a Le Mans, dove le ruote dietro sono coperte
+[corpo=0,1] ala_post VERNICE -0.92 0.92 4.46 0.93 4.48 0.98 4.86 1.01 4.86 0.97
+[corpo=1] ala_post VERNICE -0.92 0.92 4.70 1.06 4.72 1.09 4.94 1.16 4.94 1.13
+[corpo=2] ala_post VERNICE -0.90 0.90 4.62 0.80 4.64 0.83 4.92 0.845 4.92 0.82
+[corpo=1] prisma NERO -0.92 0.92 -0.06 0.075 -0.06 0.095 0.16 0.115 0.16 0.085
+[corpo=2] prisma VERNICE 0.965 0.985 3.38 0.17 3.40 0.42 3.52 0.60 3.68 0.67 3.92 0.67 4.08 0.60 4.20 0.42 4.22 0.24
+[corpo=2] prisma SECONDA 0.984 0.990 3.38 0.17 3.40 0.45 4.20 0.50 4.22 0.24
+[corpo=2] prisma TERZA 0.984 0.991 3.40 0.45 3.40 0.48 4.19 0.53 4.20 0.50
+[corpo=0] prisma SECONDA 0.92 0.95 4.34 0.70 4.40 1.05 4.90 1.05 4.90 0.70
+[corpo=1] prisma SECONDA 0.92 0.95 4.34 0.70 4.44 1.20 4.98 1.20 4.98 0.70
+[corpo=2] prisma SECONDA 0.90 0.93 4.40 0.66 4.46 0.90 4.95 0.90 4.95 0.66
+[corpo=0,1] prisma NERO 0.26 0.28 4.40 0.72 4.50 0.96 4.80 0.98 4.80 0.70
+# specchi sui parafanghi
+sfera SECONDA 1.28 0.905 0.800 0.085 0.055 0.075 3
+prisma VERNICE 0.76 0.79 1.24 0.70 1.25 0.88 1.31 0.88 1.33 0.70

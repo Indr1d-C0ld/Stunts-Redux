@@ -1,0 +1,12 @@
+nome PlayStation 4 (DualShock 4)
+famiglia playstation
+note La luce del pad fa da contagiri: verde, gialla, rossa al limitatore.
+riconosce 054c:05c4
+riconosce 054c:09cc
+riconosce 054c:0ba0
+schema classico
+sterzo 0.08 0.97 0.55
+gas 0.03 0.97 0
+freno 0.03 0.97 0.30
+prontezza 10
+vibra 0.7 0.5 0.8 0.7 1

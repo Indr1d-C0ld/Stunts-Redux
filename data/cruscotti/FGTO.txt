@@ -1,0 +1,48 @@
+# GTO: plancia scamosciata opaca contro i riflessi, strumenti arancio, tre in più girati verso chi guida, griglia lucida
+curve 0.75
+gemello solido camoscio GRIGIO 2.4 8 0 -30 -30 194 -30 194 18 174 18 124 18 110 64 24 372 16 402 44 408 -30 408
+gemello filo GRIGIO 4 2 194 18 174 18 124 18 110 64 24 372 16 402 44 408
+solido camoscio GRIGIO 2.8 6 0 -30 -30 990 -30 990 17 -30 17
+gemello solido pelle GRIGIO 2.6 8 16 186 -20 380 -20 374 26 196 26
+specchio 396 20 168 32
+solido camoscio GRIGIO 4.2 20 0 -30 400 120 390 300 384 480 382 660 384 840 388 990 398 990 590 -30 590
+gemello incavo plastica GRIGIO 0.6 2 2 60 396 190 392 190 397 60 401
+# la palpebra
+solido camoscio GRIGIO 4.6 20 0 240 590 252 410 284 368 380 358 480 356 580 358 676 368 708 410 720 590
+incavo crespo GRIGIO 1.4 9 0 266 590 276 414 302 381 390 372 480 370 570 372 658 381 684 414 694 590
+# pelle rossa sotto, con le cuciture
+gemello solido pelle ROSSO 4.6 14 0 -30 446 110 440 218 432 250 470 240 590 -30 590
+gemello cucitura ROSSO 9 -20 457 110 451 208 443 234 466
+bocchetta GRIGIO 2.4 34 404 110 22 2
+# le tre sorelle al centro
+solido camoscio GRIGIO 3.6 14 0 716 442 730 398 770 386 838 384 906 386 946 398 960 442
+bottone GRIGIO 4 40 470 30 12
+bottone GRIGIO 4 76 470 30 12
+bottone ROSSO 6 112 470 30 12
+clima cursori 40 492
+strumenti cromata
+quadrante kmh 410 446 52 0 320 40 999 -140 140 GRIGIO 0.8 ARANCIO 11 ROSSO 9 km/h
+quadrante giri 550 446 52 0 10000 1000 7800 -140 140 GRIGIO 0.8 ARANCIO 11 ROSSO 9 x1000
+quadrante turbo 480 412 17 0 1 0.25 0.9 -120 120 GRIGIO 0.8 ARANCIO 11 ROSSO 9 BAR
+quadrante olio_p 480 466 17 0 8 2 99 -120 120 GRIGIO 0.8 ARANCIO 11 ROSSO 9 OLIO
+quadrante acqua 776 415 19 40 130 30 110 -120 120 GRIGIO 0.8 ARANCIO 11 ROSSO 9 H2O
+quadrante olio_t 838 415 19 40 160 40 140 -120 120 GRIGIO 0.8 ARANCIO 11 ROSSO 9 T.O
+quadrante benzina 900 415 19 0 1 0.5 99 -120 120 GRIGIO 0.8 ARANCIO 11 ROSSO 9 F
+spia batteria 807 407 ROSSO
+spia freno 807 420 ROSSO
+spia olio 472 439 ROSSO
+spia turbo 488 439 VERDE
+spia riserva 869 407 ARANCIO
+spia fari 869 420 BLU
+cambio griglia GRIGIO 11
+leva 838 492 1 GRIGIO GRIGIO
+volante 480 530 168 13 3 GRIGIO 2.4 forato ARANCIO 12
+mozzo pulsante 42 GRIGIO 2.4
+razze forate 16 90 -90 180
+bordo 364
+pilota pelle GRIGIO 3.2 ROSSO 8 ROSSO 5.6 GRIGIO 4
+fianco stradale GRIGIO 2.4 ROSSO 5 -0.27 0.13 0.82 -0.24 0
+interno pelle pelle camoscio GRIGIO 2.8 ROSSO 11 quadri
+portiera cinghia manovella
+luce ARANCIO 11
+tergi 2

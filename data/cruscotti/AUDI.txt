@@ -1,0 +1,55 @@
+# Sport quattro: un pezzo solo rivestito di pelle, squadrato, tre strumenti e i blocchi dei differenziali sulla consolle
+curve 0.35
+gemello solido tessuto CEMENTO 7 8 0 -30 -30 116 -30 116 22 96 22 66 22 62 50 19 377 18 394 34 400 -30 400
+gemello filo GRIGIO 3 3 116 22 96 22 66 22 62 50 19 377 18 394 34 400
+solido tessuto CEMENTO 8 6 0 -30 -30 990 -30 990 20 -30 20
+gemello solido tessuto CEMENTO 7.4 8 16 140 -20 368 -20 364 30 148 30
+specchio 392 24 176 34
+solido pelle GRIGIO 4 16 0 -30 394 160 388 480 385 800 388 990 394 990 590 -30 590
+gemello incavo plastica GRIGIO 1 2 1 30 394 220 394 220 399 30 399
+solido pelle GRIGIO 4.4 16 16 234 590 243 392 268 364 480 361 692 364 717 392 726 590
+cucitura GRIGIO 8 256 394 276 373 480 370 684 373 704 394
+incavo plastica GRIGIO 1 7 10 282 590 289 392 304 380 480 378 656 380 671 392 678 590
+# le due ali coi tasti
+gemello solido plastica GRIGIO 2.4 3 3 250 412 280 412 278 482 246 482
+bottone GRIGIO 4 254 418 20 14
+bottone ARANCIO 7 254 436 20 14
+bottone GRIGIO 4 254 454 20 14
+bottone GRIGIO 4 686 418 20 14
+bottone ROSSO 7 686 436 20 14
+bottone GRIGIO 4 686 454 20 14
+gemello cucitura GRIGIO 8 -10 412 230 412
+solido plastica GRIGIO 2.2 9 14 720 590 726 414 946 414 952 590
+bocchetta GRIGIO 2.6 30 424 150 28 2
+bocchetta GRIGIO 2.6 742 398 82 14 1
+bocchetta GRIGIO 2.6 846 398 82 14 1
+autoradio cassetta 28 480
+strumenti nera
+quadrante kmh 410 446 52 0 300 50 999 -135 135 GRIGIO 0.8 GRIGIO 14 ROSSO 10 km/h
+quadrante giri 550 446 52 0 8000 1000 7300 -135 135 GRIGIO 0.8 GRIGIO 14 ROSSO 10 x1000
+quadrante turbo 480 412 17 0 1 0.25 0.9 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 BAR
+quadrante benzina 480 466 17 0 1 0.5 99 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 F
+strumenti incassata
+quadrante olio_p 764 444 19 0 8 4 99 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 BAR
+quadrante olio_t 818 444 19 40 160 40 140 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 OLIO
+quadrante acqua 872 444 19 40 130 45 115 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 H2O
+manopola GRIGIO 4.6 764 500 14 -50
+scritta 764 522 cifre GRIGIO 10 DIFF
+spia turbo 302 392 VERDE
+spia olio 459 487 ROSSO
+spia batteria 501 487 ROSSO
+spia freno 493 439 ROSSO
+spia riserva 467 439 ARANCIO
+spia abs 480 439 ARANCIO
+cambio cuffia GRIGIO 3
+leva 884 508 0 GRIGIO GRIGIO
+volante 480 532 172 14 4 GRIGIO 3 pelle GRIGIO 11
+mozzo imbottito 50 GRIGIO 3.4
+razze nere 13 72 -72 124 -124
+bordo 364
+pilota corsa CEMENTO 9.5 ROSSO 7.5 CEMENTO 10 GRIGIO 4
+fianco stradale GRIGIO 3.6 CEMENTO 6 -0.30 0.20 0.70 -0.26 1
+interno pelle tessuto tessuto CEMENTO 7.6 GRIGIO 8 corsa
+portiera manovella tasca maniglione
+luce ROSSO 10
+tergi 2

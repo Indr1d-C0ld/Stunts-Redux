@@ -1,0 +1,33 @@
+STUNTS REDUX @VERSIONE@ per Windows
+
+Come si avvia
+  Estrai tutta la cartella dallo zip, poi apri stunts.exe. SDL3.dll e le cartelle data
+  e mod devono restare accanto.
+  Il programma non ha una firma digitale: la prima volta Windows può mostrare un avviso
+  di SmartScreen. Prima di proseguire si può controllare l'impronta del file scaricato con
+  SHA256SUMS.txt, che sta nella stessa pagina della release.
+
+In English
+  Extract the whole folder and open stunts.exe. For English text choose "Mod" in the menu,
+  select "English" and press Enter.
+
+Che cosa serve
+  Windows 10 (versione 1903 o successiva) o Windows 11, a 64 bit. Non si installa niente.
+
+Dove stanno primati, replay, piste e mod
+  %APPDATA%\melchior\stunts
+
+Le piste del 1990
+  Non sono comprese. Chi possiede il gioco originale può copiare i file .TRK in
+  %APPDATA%\melchior\stunts\piste_1990 : compaiono da sole, con i loro campionati.
+
+Tasti principali
+  Frecce guida   R rimette in strada   C cambia vista   G danni e telemetria
+  F11 schermo intero   F12 fotografia   P pausa
+
+Da riga di comando
+  stunts.exe --aiuto                                      tutte le opzioni
+  stunts.exe --pista LUNGOMARE --auto COUN --avversario HW
+
+Le licenze sono in LICENSE.txt e nella cartella licenze.
+Il codice sorgente di questa versione: https://github.com/Indr1d-C0ld/Stunts-Redux/tree/v@VERSIONE@

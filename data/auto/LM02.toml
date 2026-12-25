@@ -1,0 +1,226 @@
+# Lamborghini LM002, versione europea a carburatori
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+
+[identita]
+id = "LM02"                       # codice dell'auto in Stunts
+nome = "Lamborghini LM002"
+breve = "LM002"
+anno = 1986                       # [F46]
+categoria = "fuoristrada"         # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V12 60° 5.2 aspirato, 48 valvole"
+scheda = "Motore anteriore longitudinale, quattro ruote motrici con ridotte"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 8.3                  # s, 0-100 km/h [F44]; C&D 0-60 mph in 7,7 [F47]
+velocita_massima = 201.0          # km/h (125 mph) [F43], [F45]; altri 210 [F42], C&D 190 misurati [F45]
+quattrocento_metri = 16.0         # s, 0-400 m da fermo, a 138 km/h [F47]
+frenata_100 = 52.0                # m, da 100 km/h a 0 [S]
+laterale = 0.68                   # g, accelerazione laterale stabile [S]
+
+[massa]
+totale = 2920.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 2700 kg [F42] + 35 di liquidi + 107 di benzina; 3085 col pieno secondo [F45]
+anteriore = 0.50                  # frazione del peso sull'asse anteriore [F42]
+baricentro = 0.78                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.90                  # [F42]
+larghezza = 2.00                  # [F42]
+altezza = 1.85                    # [F42]
+passo = 3.00                      # [F42]
+carreggiata_ant = 1.615           # [F42]
+carreggiata_post = 1.615          # [F42]
+luce = 0.295                      # m, altezza da terra [F44]
+
+[aerodinamica]
+cx = 0.58                         # [S]; Automobile-Catalog stima 0,70 [F48], che non permette i 201 km/h
+area = 3.20                       # m2, area frontale [S]
+cz_ant = 0.12                     # portanza sull'asse anteriore, positiva verso l'alto [S]
+cz_post = 0.10                    # [S]
+
+[motore]
+cilindrata = 5167                 # cm3 [F42]
+sovralimentato = false
+minimo = 900                      # giri/min [S]
+limitatore = 7000                 # giri/min [S]: poco oltre il regime di potenza massima
+inerzia = 0.32                    # kg m2, volano e albero [S]
+coppia = [[900, 300], [2000, 405], [3000, 462], [4500, 500], [5300, 496], [6000, 485], [6800, 465], [7000, 446]]   # giri/min, Nm: 500 Nm a 4500 e 450 CV a 6800 [F42], [F44], forma [S]
+
+[trasmissione]
+trazione = "integrale"            # posteriore | integrale
+marce = [2.99, 1.90, 1.32, 1.00, 0.89]   # quinta [F46]; le altre tipiche della famiglia ZF S5-24/3 [S]
+retromarcia = 2.70                # [F42]
+finale = 4.125                    # [F42]; riduttore in marcia alta considerato 1:1 [S], rapporto non trovato
+rendimento = 0.79                 # riduttore, tre differenziali, gomme da 11 pollici [S]
+cambiata = 0.50                   # s, coppia interrotta durante la cambiata [S]
+quota_ant = 0.50                  # frazione di coppia all'anteriore (integrali) [S]
+blocco_ant = 0.25                 # 0 differenziale libero, 1 bloccato [F42], [F43]
+blocco_centro = 1.0               # bloccabile al 100% [F42], [F43]; chi guida su asfalto lo libera
+blocco_post = 0.75                # [F42], [F43]
+
+[luci]                            # i fari: alti [S]
+portata = 50                      # m a cui la luce si dimezza
+apertura = 0.44                   # tangente di mezzo fascio
+quota = 1.02                      # m da terra
+
+[gomme]
+ant = "345/60 VR 17"              # Pirelli Scorpion Zero [F43]; altre schede: 325/65 VR 17
+post = "345/60 VR 17"             # [F43]
+raggio_ant = 0.410                # m, sotto carico [C]
+raggio_post = 0.410               # [C]
+mu = 0.80                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.08                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 10.5               # gradi, angolo di deriva al picco: spalla alta [S]
+scorrimento_picco = 0.15          # rapporto di scorrimento al picco [S]
+pressione = [1.7, 1.7]            # bar a freddo: 1,5, 1,7 o 1,9 secondo il carico [A10]
+sterrato = 0.88                   # fattore di aderenza su terra [S]
+ghiaccio = 0.24                   # [S]
+erba = 0.72                       # [S]
+bagnato = 0.79                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 4.6                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; tasselli alti: l'acqua passa
+
+[sospensioni]
+frequenza_ant = 1.55              # Hz; di serie circa 1,25 [S]: assetto da acrobazie
+frequenza_post = 1.62             # di serie circa 1,35 [S]
+smorzamento = 0.60                # rapporto di smorzamento; di serie circa 0,32 [S]: assetto da acrobazie, perché dopo i salti non rimbalzi sul muso
+corsa = 0.30                      # m, totale [S]
+antirollio = 0.45                 # frazione di rigidezza in più dovuta alle barre; di serie circa 0,20 [S]
+antirollio_ant = 0.55             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Due quintali di ruote per asse: sulle pietre ballano per conto loro, e il corpo resta indietro.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [0.3, 0.0]          # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [10, 10]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.10, 0.10]        # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [-2.0, 0.0]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.18, 0.20]      # m da terra [S]
+anti = [0.25, 0.30]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.06, 0.02]        # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 3.5                   # gradi [S]
+non_sospese = [95, 100]           # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S] cerchi d'acciaio e gomme da 325/65 [T11]
+gomma = [330, 330]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 6000                   # Nm per grado fra avantreno e retrotreno [S] telaio a traliccio [T11]
+
+[freni]
+coppia_massima = 8900.0           # Nm sulle quattro ruote [C] 0,95 volte la coppia di bloccaggio: impianto al limite della massa
+ripartizione = 0.62               # frazione all'anteriore [S]
+abs = false                       # [S] nessuna fonte lo cita
+capacita_termica = 25.0           # kJ/K [C] dischi anteriori da 330 mm e tamburi da 305 x 76 mm [F43], [F44], masse [S]
+
+[sterzo]
+angolo_massimo = 33.5             # gradi alla ruota, media fra le due [C] dal diametro di volta di 12,2 m [F42]
+rapporto = 20.1                   # giri di volante per giro di ruota [C] da 3,75 giri [T11]
+servo = 0.7                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T11] servoassistito, entità [S]
+
+[aspetto]
+colore = "nero"                   # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "fuoristrada"             # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Un carro: paraurti di ferro, telaio doppio delle altre e gomme Pirelli Scorpion che viaggiano anche a terra [D7].
+
+[struttura]
+telaio = "traliccio di tubi d'acciaio pesante, pannelli d'alluminio, cofano, parafanghi e tetto in vetroresina"   # [D7]
+muso = 0.86                       # m, sbalzo anteriore
+cabina = [1.62, 2.12, 3.60, 3.76]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [95.0, 760.0]
+fianco = [60.0, 640.0]
+post   = [98.0, 600.0]
+tetto  = [55.0, 520.0]
+fondo  = [320.0, 1900.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["acciaio", 3.0]
+cofano         = ["vetroresina", 3.5]
+parafanghi_ant = ["vetroresina", 3.5]
+porte          = ["alluminio", 1.5]
+fiancate       = ["vetroresina", 3.5]
+cofano_post    = ["alluminio", 1.5]
+coda           = ["acciaio", 2.5]
+tetto          = ["vetroresina", 3.5]
+fondo          = ["acciaio", 2.0]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.85, 1.10], regge = 26.0, strappo = 20.0 }
+raffreddamento = { dove = [0.00, 0.85, 0.30], regge = 9.0, strappo = 14.0 }
+lubrificazione = { dove = [0.00, 0.55, 1.05], regge = 10.0, strappo = 16.0 }
+scarico        = { dove = [0.50, 0.45, 4.30], regge = 12.0, strappo = 16.0 }
+frizione       = { dove = [0.00, 0.75, 1.70], regge = 16.0, strappo = 19.0 }
+cambio         = { dove = [0.00, 0.70, 2.00], regge = 18.0, strappo = 19.0 }
+trasmissione   = { dove = [[0.00, 0.50, 0.86], [0.00, 0.50, 3.86]], regge = 18.0, strappo = 19.0 }
+sterzo         = { dove = [-0.30, 0.55, 0.75], regge = 16.0, strappo = 16.0 }
+serbatoio      = { dove = [0.00, 0.85, 4.10], regge = 16.0, strappo = 18.0 }
+impianto       = { dove = [0.60, 1.00, 0.60], regge = 18.0, strappo = 15.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 28.0, strappo = 17.0, botta = 10.5 }
+freni = { regge = 30.0, strappo = 18.0, limite = 680.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 26.0, strappo = 17.0, botta = 12.0 }
+gomme = { regge = 30.0, strappo = 18.0, botta = 13.5, a_terra = 0.30, usura = 80.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 20.0
+olio = 17.5
+benzina = 290.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.00                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Tre differenziali che si bloccano, le ridotte e gomme fatte per girare quasi a terra: qui l'assetto si fa contro la sabbia, non contro il cronometro.
+[assetto]
+pressione = [-1.2, 0.6]             # le Scorpion viaggiano quasi sgonfie [A11]
+altezza = [-60, 80]
+blocco_ant = [-25, 75]
+blocco_centro = false               # ci pensa la leva dei blocchi
+
+[[assetto.scelta]]
+id = "ridotte"
+nome = "Ridotte"
+nota = "Il ripartitore a due velocità: con le corte si arrampica ovunque, a passo d'uomo."
+posizioni = ["marce lunghe", "marce corte"]
+effetti = [{}, { finale = 2.4 }]
+
+[[assetto.scelta]]
+id = "blocchi"
+nome = "Differenziali"
+nota = "Le leve sul tunnel. Coi tre bloccati le quattro ruote girano insieme, punto: trazione dappertutto, e sull'asfalto non vuole girare."
+posizioni = ["centrale", "centrale e posteriore", "tutti e tre"]
+effetti = [{}, { blocco_centro = 2, blocco_post = 1 }, { blocco_centro = 2, blocco_post = 1, blocco_ant = 1 }]
+
+[[assetto.scelta]]
+id = "gomme_montate"
+nome = "Gomme"
+nota = "La Scorpion fu fatta in due disegni: misto, e uno quasi liscio solo per la sabbia."
+posizioni = ["Scorpion miste", "Scorpion da sabbia"]
+effetti = [{}, { presa = 0.94, terra = 1.10, neve = 0.85, erba = 1.05, bagnato = 0.85, drena = -3 }]
+
+[[assetto.scelta]]
+id = "piastra"
+nome = "Protezioni"
+nota = "Piastre d'acciaio sotto motore, cambio e serbatoi, come quelle dei militari."
+posizioni = ["di serie", "da deserto"]
+effetti = [{}, { massa = 70, fondo = 1.6 }]
+
+[[assetto.pronto]]
+nome = "Rub' al-Khali"
+nota = "Gomme a un bar e battistrada da sabbia, blocchi inseriti: il deserto è una strada come un'altra, l'asfalto molto meno."
+voci = { pressione = -0.7, gomme_montate = 1, blocchi = 1, molle = -10, altezza = 20, piastra = 1 }
+
+[[assetto.pronto]]
+nome = "Hollywood Boulevard"
+nota = "Bassa e dura quanto si può: si corica meno e arriva alla prima senza rovesciare lo champagne."
+voci = { altezza = -50, molle = 40, barra = 60, pressione = 0.3, estensione = 20 }
+
+[[assetto.pronto]]
+nome = "Trampolino"
+nota = "Per i salti di Stunts: alta, molle e ammortizzatori da atterraggio, e un rapporto corto per arrivare in cima alle rampe."
+voci = { altezza = 30, molle = 30, compressione = 40, estensione = 40, finale = 4 }

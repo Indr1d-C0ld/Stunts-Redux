@@ -1,0 +1,16 @@
+titolo Fine Corsa
+motto I due prototipi e la monoposto sulle piste dove si può davvero spingere. Nessun assetto e due ripartenze: il resto lo fa il piede destro.
+icona quadrante ; auto:P962_muso 0 9 *0.7
+livello 5
+auto P962 JAGU PMIN
+rivali uguali
+assetto serie
+ripartenze 2
+punti 25 18 15 12 10 8 6
+pulita 2
+tappa ANELLO_VELOCE
+tappa LUNGOMARE tramonto
+tappa TRE_CORONE
+tappa CANYON
+tappa GRAN_CORNICHE
+tappa GRAN_TEATRO notte

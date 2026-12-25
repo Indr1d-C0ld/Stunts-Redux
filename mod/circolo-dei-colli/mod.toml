@@ -1,0 +1,11 @@
+[mod]
+id = "circolo-dei-colli"
+nome = "Circolo dei colli"
+autore = "Melchior"
+versione = "1.0"
+licenza = "GPL-3.0-or-later"
+descrizione = "Quattro piste nuove, uno stampo per il cantiere e un'avversaria: Pia Marmitta, settantun anni, che presiede il circolo e non ha mai lasciato passare nessuno. I tempi degli autori sono fatti con la Zanzara, che serve per sfidarli."
+formato = 1
+
+[richiede]
+zanzara = "1.0"

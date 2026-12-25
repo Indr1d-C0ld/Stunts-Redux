@@ -1,0 +1,4 @@
+# Chi vive attorno alla pista, per le icone: ritagli delle figure vere del gioco. "vita:mucca" è il file icone/vita/mucca.bmp.
+
+oggetto vita = mucca
+  immagine 0 0 0.56 icone/vita/$

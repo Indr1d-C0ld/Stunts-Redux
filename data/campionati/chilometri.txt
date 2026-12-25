@@ -1,0 +1,14 @@
+titolo Primi Chilometri
+motto Quattro piste tranquille: una curva alla volta, un ponte, un po' di terra, qualche galleria. I sei hanno la tua stessa auto, e non aspettano.
+icona volante
+livello 1
+auto tutte
+rivali uguali
+assetto libero
+ripartenze libere
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa PRIMO_GIRO
+tappa LUNGOMARE
+tappa STRADA_BIANCA
+tappa CENTRO_STORICO tramonto

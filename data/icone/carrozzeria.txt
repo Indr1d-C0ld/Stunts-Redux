@@ -1,0 +1,104 @@
+# Gli oggetti della carrozzeria: vernici, pistole, cerchi, numeri. Come si scrive un oggetto è spiegato in MOD.md.
+
+oggetto barattolo = rosso
+  a 0 -7 11 180 360 1.4 : acciaio
+  r -11 -7 22 20 2 : acciaio b2.4
+  r -11 -2 22 10 0 : $ b1.6
+  e 0 -7 11 3.4 : $ b1.4
+  e -4 -7.6 3.4 1 : bianco b0 netto
+  p 6 5 -5 10 -5 10 4 8.6 6 7 4 6.4 -1 : $ b1
+
+oggetto spruzzatore = acciaio
+  p 4 -13 -6 -10 -8 -10 -3 -13 -4 : rame b1
+  r -10 -8 18 5 2 : $ b2
+  p 4 2 -4 8 -4 11 10 5 11 : $ b2
+  p 4 -1 -3 2 -3 1 3 -1 2 : nero b0
+  p 5 -7 -9 3 -9 4 -17 -2 -19 -8 -17 : rosso b2
+  r -5 -10 6 2 0 : ferro b0
+  l 9 11 13 16 2 : nero
+
+oggetto spruzzo = rosso
+  e -15 -5.5 1.6 1.6 : $ b0
+  e -18 -9 1.4 1.4 : $ b0
+  e -18 -2 1.6 1.6 : $ b0
+  e -20.5 -5.4 2 2 : $ b0
+  e -21 -10.6 1.2 1.2 : $ b0
+  e -21 0 1.3 1.3 : $ b0
+
+oggetto bomboletta = blu
+  r -7 -8 14 24 2 : $ b3
+  r -7 -2 14 9 0 : bianco b1
+  e 0 2.4 3 3 : $ b0 netto
+  p 4 -7 -8 7 -8 4 -12 -4 -12 : acciaio b2
+  r -2.4 -16 4.8 4 1 : bianco b1
+
+oggetto cerchio_razze = argento
+  e 0 0 15 15 : nero b2.4
+  e 0 0 12.4 12.4 : acciaio b1.4
+  e 0 0 10.6 10.6 : inchiostro b0
+  l 0 0 0 -11 3.6 : $ b1.4
+  l 0 0 10.46 -3.4 3.6 : $ b1.4
+  l 0 0 6.47 8.9 3.6 : $ b1.4
+  l 0 0 -6.47 8.9 3.6 : $ b1.4
+  l 0 0 -10.46 -3.4 3.6 : $ b1.4
+  e 0 0 3 3 : $ b1.6
+  e 0 0 1.2 1.2 : inchiostro b0
+
+oggetto cerchio_rete = oro
+  e 0 0 15 15 : nero b2.4
+  e 0 0 12.4 12.4 : acciaio b1.4
+  e 0 0 10.4 10.4 : inchiostro b0
+  l -10 -3 10 -3 1.5 : $ b0.8
+  l -10 3 10 3 1.5 : $ b0.8
+  l -7 -8 3 9.8 1.5 : $ b0.8
+  l -3 -9.8 7 8 1.5 : $ b0.8
+  l 7 -8 -3 9.8 1.5 : $ b0.8
+  l 3 -9.8 -7 8 1.5 : $ b0.8
+  e 0 0 2.6 2.6 : $ b1.4
+
+oggetto tabella = bianco
+  e 0 0 13 13 : $ b2
+  a 0 0 12 0 360 1.2 : inchiostro netto
+  scritta 0 0 2.6 7 : #14161c
+
+oggetto tabella:1
+  e 0 0 13 13 : bianco b2
+  a 0 0 12 0 360 1.2 : inchiostro netto
+  scritta 0 0 2.6 1 : #14161c
+
+oggetto tabella:13
+  e 0 0 13 13 : nero b2
+  a 0 0 12 0 360 1.2 : giallo netto
+  scritta 0 0 2.2 13 : #f0c418
+
+oggetto tabella:27
+  e 0 0 13 13 : bianco b2
+  a 0 0 12 0 360 1.2 : rosso netto
+  scritta 0 0 2.2 27 : #c01820
+
+oggetto tabella:99
+  r -13 -13 26 26 3 : giallo b2
+  scritta 0 0 2.2 99 : #14161c
+
+oggetto campionario
+  stacca
+  p 4 -15 8 -9 11 -3 -12 -9 -14 : rosso b1.6
+  stacca
+  p 4 -8 10 -2 11 1 -13 -5 -14 : giallo b1.6
+  stacca
+  p 4 -1 11 5 10 6 -14 0 -14 : verde b1.6
+  stacca
+  p 4 6 10 12 8 11 -13 5 -14 : blu b1.6
+  e -5 8.4 1.4 1.4 : inchiostro b0
+
+oggetto scritta_fianco
+  r -17 -7 34 14 2 : rosso b2
+  scritta 0 0 1.5 CIAO : #ffffff
+  l -15 9.6 15 9.6 1.4 : bianco b0
+
+oggetto appendiabiti = legno
+  a 0 -11 3.4 180 450 1.5 : acciaio
+  l 0 -8 0 -5 1.6 : acciaio
+  l 0 -5 -15 5 2.6 : $ b1.4
+  l 0 -5 15 5 2.6 : $ b1.4
+  l -15 5 15 5 2 : $ b1.4

@@ -1,0 +1,103 @@
+categoria garage | Garage | targa | righe | cemento
+
+serie collezione
+conta arrivi/auto:*
+gradi 3 6 9 11
+nomi Mazzo di chiavi | Posto auto doppio | Collezionista | Garage al completo
+dice Arriva al traguardo con {n} auto diverse.
+icone mazzo | auto:VETT_muso -3 -5 *0.6 ; auto:ANSX_muso 4 6 *0.65 | libro:A-Z/navy ; auto:FGTO_lato 0 7 *0.7 | auto:PC04_muso -7 -8 *0.5 ; auto:COUN_muso 7 -3 *0.55 ; auto:PMIN_muso -5 4 *0.55 ; auto:JAGU_muso 5 10 *0.6
+
+serie eclettico
+conta vinte/auto:*
+gradi 2 5 8 11
+nomi Cambio di stile | Eclettico | Qualunque cosa con le ruote | Undici su undici
+dice Batti un avversario con {n} auto diverse.
+icone chiave 0 -4 @-30 ; chiave:argento 0 5 @30 | tavolozza ; ruota 8 8 *0.4 | skateboard 0 3 ; coppa 0 -6 *0.6 | trofeo ; ruota 0 -6 *0.3
+
+serie nsx
+conta km/auto:ANSX
+gradi 10 60 200 600
+unita km
+nomi Tutta d'alluminio | Affidabile di natura | Ottomila giri | Taratura brasiliana
+dice Percorri {n} km con la NSX.
+icone auto:ANSX_muso | auto:ANSX_lato 0 3 ; spunta 8 -8 *0.6 | quadrante:0.95 0 -1 ; auto:ANSX_coda 0 10 *0.6 | auto:ANSX_muso 0 4 ; casco:giallo 0 -8 *0.6
+
+serie quattro
+conta km/auto:AUDI
+gradi 10 60 200 600
+unita km
+nomi Cinque cilindri | Passo corto | Gruppo B | Verso Pikes Peak
+dice Percorri {n} km con la Sport quattro.
+icone auto:AUDI_lato 0 6 *0.9 ; cinque 0 -6 *0.6 | auto:AUDI_lato ; frecce_strette 0 10 *0.8 | ^terra ; polvere -10 4 *0.8 ; auto:AUDI_coda 2 2 | ^montagna 0 -3 *1.1 ; auto:AUDI_muso 1 8 *0.8 ; nuvola -10 -9 *0.4
+
+serie countach
+conta km/auto:COUN
+gradi 10 60 200 600
+unita km
+nomi Poster in camera | Portiere all'insù | Retromarcia seduti fuori | Toro scatenato
+dice Percorri {n} km con la Countach.
+icone ^foglio 0 0 *1.3 ; auto:COUN_muso 0 1 *0.8 ; puntina 0 -13 *0.45 | auto:COUN_lato 0 5 ; frecciona:giallo 0 -8 *0.5 @-90 | auto:COUN_coda 0 5 *0.95 ; testa_indietro 0 -7 *0.6 | toro:nero 0 -5 *0.85 ; auto:COUN_lato 0 9 *0.8
+
+serie gto
+conta km/auto:FGTO
+gradi 10 60 200 600
+unita km
+nomi Rosso, ovviamente | Due turbine | Al galoppo | Nata per un'altra guerra
+dice Percorri {n} km con la GTO.
+icone auto:FGTO_muso ; pennello 9 -7 *0.6 | turbina -7 -6 *0.6 ; turbina 7 -6 *0.6 ~ ; auto:FGTO_lato 0 8 *0.8 | cavallo 0 -5 *0.85 ; auto:FGTO_lato 0 10 *0.75 | spade 0 -3 *0.9 ; auto:FGTO_coda 0 6 *0.85
+
+serie xjr
+conta km/auto:JAGU
+gradi 10 60 200 600
+unita km
+nomi Dodici cilindri | Unghiate | Lungo il rettilineo | Il giaguaro non dorme
+dice Percorri {n} km con la XJR-9.
+icone motore:argento 0 -4 *0.8 ; auto:JAGU_lato 0 9 *0.75 | auto:JAGU_muso ; unghiate 0 0 *0.8 | strada 0 -3 ; auto:JAGU_coda 0 8 *0.8 | giaguaro 0 -4 *0.85 ; auto:JAGU_lato 0 11 *0.7
+
+serie delta
+conta km/auto:LANC
+gradi 10 60 200 600
+unita km
+nomi Trazione ovunque | Prova speciale | Sei anni di fila | Il Deltone
+dice Percorri {n} km con la Delta integrale.
+icone auto:LANC_lato 0 -2 ; ruota -9 9 *0.35 ; ruota -3 9 *0.35 ; ruota 3 9 *0.35 ; ruota 9 9 *0.35 | cronometro 0 -6 *0.6 ; auto:LANC_muso 0 7 *0.85 | auto:LANC_muso 0 5 *0.85 ; stella -14 -8 *0.26 ; stella -8.4 -10 *0.26 ; stella -2.8 -11 *0.26 ; stella 2.8 -11 *0.26 ; stella 8.4 -10 *0.26 ; stella 14 -8 *0.26 | serto:oro ; auto:LANC_muso 0 0 *0.8
+
+serie lm
+conta km/auto:LM02
+gradi 10 60 200 600
+unita km
+nomi Due tonnellate e sette | Duecentonovanta litri | Rinoceronte | Oltre le dune
+dice Percorri {n} km con la LM002.
+icone auto:LM02_muso 0 -3 ; peso 0 10 *0.5 | tanica -8 -4 *0.5 ; tanica 0 -6 *0.5 ; tanica 8 -4 *0.5 ; auto:LM02_lato 0 7 *0.8 | rinoceronte 0 -5 *0.8 ; auto:LM02_lato 0 9 *0.7 | ^duna 0 2 ; sole 9 -10 *0.45 ; auto:LM02_muso 0 2 *0.9
+
+serie p962
+conta km/auto:P962
+gradi 10 60 200 600
+unita km
+nomi Effetto suolo | Notte a Daytona | Due giri di lancette | Regina dei prototipi
+dice Percorri {n} km con la 962.
+icone auto:P962_lato 0 -2 ; freccia_giu -8 8 *0.4 ; freccia_giu 0 8 *0.4 ; freccia_giu 8 8 *0.4 | luna 8 -10 *0.5 ; auto:P962_muso 0 4 ; stella -9 -10 *0.25 | orologio 0 -4 *0.8 ; auto:P962_lato 0 9 *0.8 | corona 0 -8 *0.8 ; auto:P962_muso 0 5 *0.95
+
+serie carrera
+conta km/auto:PC04
+gradi 10 60 200 600
+unita km
+nomi Motore al posto sbagliato | Sei boxer | Quattro zampe | Non si lascia più
+dice Percorri {n} km con la Carrera 4.
+icone auto:PC04_coda ; ingranaggio 0 -9 *0.45 | guantone -8 -5 *0.55 ; guantone 8 -5 *0.55 ~ ; auto:PC04_lato 0 7 *0.85 | auto:PC04_muso 0 -4 *0.9 ; zampa -7 9 *0.45 ; zampa 7 9 *0.45 | cuore 0 -3 *1.1 ; auto:PC04_muso 0 4 *0.8
+
+serie indy
+conta km/auto:PMIN
+gradi 10 60 200 600
+unita km
+nomi Ruote al vento | Va ad alcool | Baciare il muretto | Latte sul podio
+dice Percorri {n} km con la March-Porsche.
+icone auto:PMIN_muso ; vento 0 -9 *0.6 | bicchiere -8 -5 *0.6 ; auto:PMIN_lato 0 6 | muro 0 -5 *0.8 ; auto:PMIN_coda 0 6 *0.9 ; cuore 8 -8 *0.35 | latte -10 -1 *0.85 ; auto:PMIN_muso 4 5 *0.75
+
+serie corvette
+conta km/auto:VETT
+gradi 10 60 200 600
+unita km
+nomi Vetroresina | Re della collina | Otto cilindri a vu | Primato di durata
+dice Percorri {n} km con la Corvette ZR-1.
+icone auto:VETT_muso ; pennello 9 -8 *0.5 ~ | ^prato 0 -3 *1.6 ; auto:VETT_lato 0 0 *0.85 ; corona 0 -11 *0.5 | motore 0 -5 *0.75 ; auto:VETT_lato 0 9 *0.75 | auto:VETT_muso 0 5 ; cronometro 0 -8 *0.6

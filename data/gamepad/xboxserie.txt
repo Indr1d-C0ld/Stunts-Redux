@@ -1,0 +1,11 @@
+nome Xbox Series X e S
+famiglia xbox
+riconosce 045e:0b12
+riconosce 045e:0b13
+riconosce 045e:0b20
+schema classico
+sterzo 0.10 0.98 0.55
+gas 0.03 0.98 0
+freno 0.03 0.98 0.30
+prontezza 10
+vibra 0.75 0.5 0.8 0.8 1

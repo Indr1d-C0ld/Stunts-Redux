@@ -1,0 +1,16 @@
+# Notte sul mare. Ogni rampa va dal buio alla luce; ciò che non si scrive resta com'è nel gioco.
+nome notte sul mare
+cielo #010410 #030e26 #082046 #123a66 #34708a
+prato #030e14 #082428 #12423e #2a6a5c #6ea490
+suolo #0a0c14 #1c2230 #384254 #5e6c7c #9cacb4
+chioma #020a10 #061c20 #103632 #265a4c #5e9080
+roccia #060e1a #122638 #28465c #4c7086 #90b2bc
+acqua #010818 #041c3c #083e68 #1c7498 #70c4d4
+# da dove viene la luce: est, altezza, nord
+sole -0.40 0.78 0.36
+ambiente 0.27
+diretta 0.46
+visibilita 1500
+nubi 0.5
+stelle 0.85
+astro luna

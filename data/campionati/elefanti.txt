@@ -1,0 +1,15 @@
+titolo La Marcia degli Elefanti
+motto Sette fuoristrada da quasi tre tonnellate e il dodici cilindri della Countach, dove un'auto sensata non andrebbe mai. Saltano, a modo loro.
+icona rinoceronte 0 2 *0.95 ; corona 4 -12 *0.4
+livello 2
+auto LM02
+rivali uguali
+assetto libero
+ripartenze libere
+punti 10 7 5 4 3 2 1
+pulita 3
+tappa EXERCISE
+tappa CTRACK04 sabbia
+tappa CLEANER pioggia
+tappa CTRACK08
+tappa DEFAULT scroscio

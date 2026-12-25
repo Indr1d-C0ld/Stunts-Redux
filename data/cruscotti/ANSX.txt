@@ -1,0 +1,49 @@
+# NSX: plancia bassa e avvolgente che scende nella consolle, tutto nero, cinque strumenti bianchi
+curve 1
+gemello solido tessuto GRIGIO 3 9 0 -30 -30 172 -30 172 12 152 12 88 12 76 73 20 364 14 404 50 410 -30 410
+gemello filo GRIGIO 4 2 172 12 152 12 88 12 76 73 20 364 14 404 50 410
+solido tessuto GRIGIO 3.4 6 0 -30 -30 990 -30 990 12 -30 12
+gemello solido plastica GRIGIO 2.6 8 16 170 -20 366 -20 360 22 180 22
+specchio 388 16 184 36
+# l'onda: dal bordo sinistro sale sulla palpebra e ricade verso il passeggero
+solido pelle GRIGIO 4.6 26 0 -30 432 110 416 230 404 320 370 480 364 640 370 730 404 850 416 990 432 990 590 -30 590
+solido pelle GRIGIO 3.4 16 0 206 590 226 452 262 398 350 378 480 374 610 378 698 398 734 452 754 590
+incavo plastica GRIGIO 0.8 9 0 226 590 244 456 278 408 356 390 480 386 604 390 682 408 716 456 734 590
+gemello cucitura GRIGIO 7 -20 443 110 427 214 416 262 392
+# la consolle inclinata verso chi guida
+solido plastica GRIGIO 2.6 14 0 734 590 738 470 756 424 830 424 990 436 990 590
+solido pelle GRIGIO 3.8 12 0 -30 476 90 470 176 456 222 490 212 590 -30 590
+cucitura GRIGIO 7 -20 486 90 480 172 467 206 490
+bocchetta GRIGIO 2.4 26 430 128 24 2
+bocchetta GRIGIO 2.4 764 436 82 22 2
+bocchetta GRIGIO 2.4 868 436 82 24 2
+autoradio cifre 34 486
+bottone GRIGIO 4 176 432 22 11
+bottone GRIGIO 4 176 446 22 11
+bottone ARANCIO 5 202 438 18 12
+clima cifre 746 484
+strumenti nuda
+quadrante giri 418 442 48 0 10000 1000 8000 -130 130 GRIGIO 0.5 GRIGIO 14 ROSSO 10 x1000
+quadrante kmh 542 442 48 0 300 50 999 -130 130 GRIGIO 0.5 GRIGIO 14 ROSSO 10 km/h
+quadrante acqua 480 408 15 40 130 45 115 -90 90 GRIGIO 0.5 GRIGIO 14 ROSSO 10 
+quadrante benzina 480 466 13 0 1 0.5 99 -90 90 GRIGIO 0.5 GRIGIO 14 ROSSO 10 
+quadrante olio_p 292 432 21 0 8 4 99 -90 90 GRIGIO 0.5 GRIGIO 14 ROSSO 10 
+quadrante volt 668 432 21 10 16 3 99 -90 90 GRIGIO 0.5 GRIGIO 14 ROSSO 10 
+spia olio 370 498 ROSSO
+spia freno 354 498 ROSSO
+spia abs 472 437 ARANCIO
+spia slitta 592 498 ARANCIO
+spia riserva 608 498 ARANCIO
+spia batteria 488 437 ROSSO
+cambio cuffia GRIGIO 2.6
+leva 902 500 0 GRIGIO GRIGIO
+volante 480 534 170 14 3 GRIGIO 2.6 pelle GRIGIO 11
+mozzo airbag 50 GRIGIO 2.8
+razze pelle 22 90 -90 180
+bordo 372
+pilota pelle GRIGIO 3.4 GRIGIO 9 CEMENTO 9 GRIGIO 5
+fianco stradale GRIGIO 2.8 GRIGIO 1.8 -0.27 0.15 0.82 -0.28 0
+interno pelle pelle tessuto GRIGIO 3.4 GRIGIO 8 liscio
+portiera alzavetri altoparlante
+luce ARANCIO 12
+tergi 2

@@ -1,0 +1,10 @@
+# Imbocco, tubo, un blocco da evitare sulla parete, uscita.
+stampo Tubo con ostacolo
+misure 1 7
+pezzo 04 0 0
+pezzo 46 0 1
+pezzo 44 0 2
+pezzo 53 0 3
+pezzo 44 0 4
+pezzo 47 0 5
+pezzo 04 0 6

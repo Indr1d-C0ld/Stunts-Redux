@@ -1,0 +1,19 @@
+# Trust GXT 542 Muta: croce in alto a sinistra, levette basse e simmetriche, lettere come sull'Xbox, grilletti analogici, 15 tasti.
+# Come si presenta su Linux: via cavo "shanwan Android GamePad" 2563:0526 (senza vibrazione), via Bluetooth come pad Xbox 045e:02e0 (con vibrazione).
+# Il ricevitore da 2,4 GHz non ha un codice documentato: se finisce sotto un altro nome, si sceglie questo profilo una volta e il gioco se lo ricorda.
+nome Trust GXT 542 Muta
+famiglia muta
+note Con il Bluetooth (HOME + R per abbinarlo) il pad vibra; col cavo, su Linux, di solito no.
+note Il tasto T è il turbo del pad: se un comando si ripete da solo, è acceso quello.
+riconosce muta
+riconosce gxt 542
+riconosce shanwan android gamepad
+riconosce 2563:0526
+riconosce 045e:02e0
+mappa 03000000632500002605000010010000,Trust GXT 542 Muta,a:b0,b:b1,x:b3,y:b4,leftshoulder:b6,rightshoulder:b7,lefttrigger:a5,righttrigger:a4,back:b10,start:b11,guide:b12,leftstick:b13,rightstick:b14,leftx:a0,lefty:a1,rightx:a2,righty:a3,dpup:h0.1,dpright:h0.2,dpdown:h0.4,dpleft:h0.8,platform:Linux,
+schema classico
+sterzo 0.10 0.97 0.60
+gas 0.05 0.96 0
+freno 0.05 0.96 0.30
+prontezza 9
+vibra 0.8 0.5 0.8 0.7 1

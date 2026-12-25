@@ -1,0 +1,3 @@
+titolo Gran teatro
+autore Stunts Redux
+note Tutte le acrobazie che sappiamo costruire, in una pista sola. Applausi a chi arriva.

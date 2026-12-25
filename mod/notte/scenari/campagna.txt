@@ -1,0 +1,16 @@
+# Notte in campagna. Ogni rampa va dal buio alla luce; ciò che non si scrive resta com'è nel gioco.
+nome notte in campagna
+cielo #01030a #040e20 #0c203e #1c3c5c #4a7086
+prato #060c12 #121e24 #283a3a #4a605a #869c8e
+suolo #0a0a14 #1e1e2c #3a3c4c #626676 #9ea2ae
+chioma #040a10 #0a181c #182e2e #304e48 #648478
+roccia #080c18 #1a2434 #364658 #60748a #a0b2c0
+acqua #020812 #081a30 #183c58 #3c7090 #92bed0
+# da dove viene la luce: est, altezza, nord
+sole 0.52 0.66 0.30
+ambiente 0.27
+diretta 0.46
+visibilita 1500
+nubi 0.4
+stelle 1.0
+astro luna

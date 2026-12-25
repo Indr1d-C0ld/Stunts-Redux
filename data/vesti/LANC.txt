@@ -1,0 +1,114 @@
+# Lancia Delta HF integrale 16v 1989: la regina dei rally
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta rosso Monza | #b81418
+tinta bianco Saratoga | #e8e8e2
+tinta nero Lucido | #101116
+tinta blu Lancia | #16244c
+tinta verde York | #14342a | metallizzata
+tinta giallo Ginestra | #ecc01c
+tinta grigio Quartz | #7c8288 | metallizzata
+tinta rosso Winner | #6c1220 | metallizzata
+tinta azzurro Agnano | #8cb0cc | metallizzata
+seconda bianco
+terza notte
+casco bianco azzurro
+numero_lato 1.60 0.655 0.175
+numero_sopra 0.80 0 0.14
+scritta_lato 1.98 0.370 0.080
+
+cerchi rally | da rally, otto razze | razze 8 12.4
+cerchi cinque | cinque razze, da asfalto | stella 5 13.2
+cerchi terra | da terra, spessi | fori 6 13.4
+cerchi nido | a nido d'ape | rete 12 11.0
+
+livrea nastri | nastri da mondiale
+lato SECONDA 0 0.46 1.10 0.56 2.60 0.70 3.898 0.92 3.898 0.80 2.60 0.60 1.10 0.48 0 0.40
+lato TERZA 0 0.38 1.10 0.46 2.60 0.58 3.898 0.77 3.898 0.72 2.60 0.54 1.10 0.43 0 0.355
+lato AZZURRO 0 0.335 1.10 0.41 2.60 0.52 3.898 0.695 3.898 0.65 2.60 0.485 1.10 0.385 0 0.315
+sopra SECONDA 0.05 0.06 1.00 0.14 1.00 0.30 0.05 0.16
+sopra TERZA 0.05 0.18 1.00 0.33 1.00 0.40 0.05 0.23
+sopra AZZURRO 0.05 0.25 1.00 0.43 1.00 0.48 0.05 0.28
+sopra SECONDA 1.54 0.10 3.32 0.22
+sopra TERZA 1.54 0.24 3.32 0.29
+fine
+livrea sanremo | notte sull'Aurelia, blocchi
+lato SECONDA 0 0.20 1.40 0.20 2.10 0.92 0 0.92
+lato TERZA 1.40 0.20 1.52 0.20 2.22 0.92 2.10 0.92
+sopra SECONDA 0 0 1.02 0.80
+fine
+livrea safari | safari, zebra dei polverosi
+lato SECONDA 0.10 0.20 0.30 0.20 0.62 0.86 0.44 0.86
+lato SECONDA 1.12 0.20 1.40 0.20 1.24 0.56 1.50 0.90 1.26 0.90 1.02 0.54
+lato SECONDA 1.72 0.20 1.92 0.20 1.80 0.52 2.06 0.90 1.84 0.90 1.60 0.52
+lato SECONDA 2.26 0.20 2.48 0.20 2.36 0.56 2.62 0.90 2.38 0.90 2.16 0.54
+lato SECONDA 2.80 0.20 2.94 0.20 2.96 0.90 2.80 0.90
+lato SECONDA 3.52 0.20 3.74 0.20 3.60 0.90 3.44 0.90
+sopra SECONDA 0.12 0 0.26 0 0.20 0.70 0.12 0.70
+sopra SECONDA 0.52 0 0.64 0 0.52 0.70 0.42 0.70
+sopra SECONDA 1.62 0 1.78 0 1.70 0.60 1.60 0.60
+sopra SECONDA 2.10 0 2.28 0 2.40 0.60 2.26 0.60
+sopra SECONDA 2.70 0 2.88 0 2.76 0.60 2.62 0.60
+fine
+livrea martina | bande diritte
+lato SECONDA 0 0.64 3.898 0.72
+lato TERZA 0 0.56 3.898 0.62
+lato SECONDA 0 0.52 3.898 0.54
+sopra SECONDA 0.05 0 1.02 0.08
+sopra TERZA 0.05 0.10 1.02 0.14
+sopra SECONDA 1.54 0 3.32 0.08
+sopra TERZA 1.54 0.10 3.32 0.14
+coda SECONDA 0 0.82 0.70 0.90
+fine
+
+accessorio fari | fanaliera
+posizione quattro fari sul cofano
+prisma NERO 0 0.62 0.05 0.770 0.05 0.790 0.12 0.790 0.12 0.770
+prisma NERO 0.08 0.56 0.085 0.79 0.085 0.96 0.110 0.96 0.110 0.79
+disco LENTE NERO 0.060 0.880 0.150 0.088 1 0 0 0.018
+disco LENTE NERO 0.060 0.880 0.440 0.088 1 0 0 0.018
+posizione sei fari, prova notturna
+prisma NERO 0 0.68 0.05 0.770 0.05 0.790 0.12 0.790 0.12 0.770
+prisma NERO 0.06 0.64 0.085 0.79 0.085 0.96 0.110 0.96 0.110 0.79
+disco LENTE NERO 0.060 0.875 0.125 0.080 1 0 0 0.018
+disco LENTE NERO 0.060 0.875 0.335 0.080 1 0 0 0.018
+disco LENTE NERO 0.060 0.875 0.545 0.080 1 0 0 0.018
+fine
+accessorio paraspruzzi | paraspruzzi
+posizione rossi
+prisma ROSSO 0.60 0.83 1.10 0.09 1.10 0.30 1.11 0.30 1.11 0.09
+prisma ROSSO 0.60 0.83 3.58 0.09 3.58 0.30 3.59 0.30 3.59 0.09
+posizione neri
+prisma NERO 0.60 0.83 1.10 0.09 1.10 0.30 1.11 0.30 1.11 0.09
+prisma NERO 0.60 0.83 3.58 0.09 3.58 0.30 3.59 0.30 3.59 0.09
+posizione gialli
+prisma GIALLO 0.60 0.83 1.10 0.09 1.10 0.30 1.11 0.30 1.11 0.09
+prisma GIALLO 0.60 0.83 3.58 0.09 3.58 0.30 3.59 0.30 3.59 0.09
+fine
+accessorio tetto | sul tetto
+posizione presa d'aria
+prisma VERNICE 0 0.22 1.62 1.33 1.62 1.440 1.70 1.455 2.10 1.375 2.10 1.34
+prisma NERO 0 0.19 1.610 1.36 1.610 1.430 1.62 1.430 1.62 1.36
+posizione portasci con due paia di sci
+prisma NERO -0.52 0.52 1.90 1.385 1.90 1.42 1.95 1.42 1.95 1.385
+prisma NERO -0.52 0.52 2.90 1.375 2.90 1.42 2.95 1.42 2.95 1.375
+prisma ROSSO 0.10 0.17 1.50 1.47 1.56 1.425 3.35 1.425 3.35 1.440 1.57 1.440 1.51 1.485
+prisma GIALLO 0.24 0.31 1.50 1.47 1.56 1.425 3.35 1.425 3.35 1.440 1.57 1.440 1.51 1.485
+posizione ruota di scorta
+prisma NERO -0.50 0.50 2.05 1.385 2.05 1.415 2.09 1.415 2.09 1.385
+prisma NERO -0.50 0.50 2.75 1.385 2.75 1.415 2.79 1.415 2.79 1.385
+disco NERO NERO 2.42 1.425 0 0.28 0 1 0 0.0
+disco NERO NERO 2.42 1.475 0 0.28 0 1 0 0.0
+disco NERO NERO 2.42 1.525 0 0.28 0 1 0 0.0
+disco ARGENTO GRIGIO 2.42 1.530 0 0.17 0 1 0 0.010
+fine
+accessorio antenna | antenna della radio
+posizione in coda al tetto
+prisma NERO -0.006 0.006 3.20 1.34 3.22 1.35 3.60 1.86 3.59 1.86
+fine
+
+pronta mondiale | Sei volte campione | Bianca coi nastri, numero 1. | tinta=#e8e8e2 livrea=sua.nastri seconda=rosso terza=notte numero=1 tabella=quadra pezzo.fari=1 pezzo.paraspruzzi=1 cerchi=sua.rally cerchi_colore=bianco scritta=INTEGRALE scritta_dove=parasole parasole=notte scritta_colore=bianco
+pronta gialla | Ginestra | Gialla, vetri fumé, cerchi antracite. | tinta=#ecc01c vetri=fume cerchi=sua.cinque cerchi_colore=antracite bordo=lucido
+pronta safari | Diecimila chilometri di polvere | Zebra, ruota sul tetto. | tinta=#e8e8e2 livrea=sua.safari seconda=nero numero=6 pezzo.tetto=3 pezzo.paraspruzzi=2 pezzo.fari=1 pezzo.antenna=1 cerchi=sua.terra cerchi_colore=ocra
+pronta settimana | Settimana bianca | Blu, sci sul tetto, fari gialli. | tinta=#16244c finitura=metallizzata pezzo.tetto=2 fari=gialli sedili=sabbia targa=AO4810
+pronta notte | Prova notturna | Nera e corallo, sei fari. | tinta=#101116 finitura=satinata livrea=sua.sanremo seconda=corallo terza=bianco numero=5 tabella=nessuna numero_colore=bianco pezzo.fari=2 cerchi_colore=corallo

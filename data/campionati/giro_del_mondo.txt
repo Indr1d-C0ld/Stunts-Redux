@@ -1,0 +1,21 @@
+titolo Undici Volanti
+motto Undici tappe, undici auto: a ogni gara tutti cambiano macchina. Vince chi sa guidarle tutte, e il tempo si scopre solo il giorno della corsa.
+icona globo ; volante 0 2 *0.6
+livello 5
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa DEFAULT auto=VETT
+tappa CTRACK07 sorpresa auto=LANC
+tappa CTRACK08 sorpresa auto=COUN
+tappa CTRACK01 sorpresa auto=ANSX
+tappa CTRACK04 sorpresa auto=LM02
+tappa FAST auto=FGTO
+tappa CTRACK09 sorpresa auto=PC04
+tappa CTRACK10 sorpresa auto=AUDI
+tappa HEAVY sorpresa auto=JAGU
+tappa HEIZ2! sorpresa auto=P962
+tappa CTRACK11 auto=PMIN

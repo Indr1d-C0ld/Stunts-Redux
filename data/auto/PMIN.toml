@@ -1,0 +1,218 @@
+# March 89P/90P-Porsche IndyCar (progetto Porsche 2708), assetto da circuito stradale
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+# Configurazione dichiarata: ali da circuito stradale, non da superovale; metanolo; sei marce.
+
+[identita]
+id = "PMIN"                       # codice dell'auto in Stunts
+nome = "March 90P-Porsche IndyCar"
+breve = "March-Porsche"
+anno = 1990                       # [F68]
+categoria = "monoposto"           # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V8 90° 2.65 turbo a metanolo, 32 valvole"
+scheda = "Monoposto CART, motore centrale, effetto suolo"
+
+[attese]                          # nessuna prova di accelerazione pubblicata trovata: valori calcolati con un modello longitudinale semplice, senza fonte
+zero_cento = 3.1                  # s, 0-100 km/h [C]
+velocita_massima = 302.0          # km/h [C] con ali da stradale; 360 in assetto da superovale [F66]
+quattrocento_metri = 9.9          # s, 0-400 m da fermo [C]
+frenata_100 = 24.0                # m, da 100 km/h a 0 [C] al 95% di mu, con deportanza e resistenza dell'aria
+laterale = 1.65                   # g, stabile a circa 100 km/h, quasi solo gomma; a 250 km/h si va oltre 3 [S]
+
+[massa]
+totale = 853.0                    # kg con pilota (75 kg) e mezzo serbatoio [C] da 703 kg [F66] + 15 di liquidi + 60 di metanolo
+anteriore = 0.42                  # frazione del peso sull'asse anteriore [S]
+baricentro = 0.30                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.66                  # [F66]
+larghezza = 2.01                  # [F66]
+altezza = 0.98                    # [F66]
+passo = 2.85                      # [F66]: 2,80 o 2,85
+carreggiata_ant = 1.71            # [F66]
+carreggiata_post = 1.62           # [F66]
+luce = 0.105   # assetto da acrobazie; in gara 0.045: m, altezza da terra [S]
+
+[aerodinamica]
+cx = 1.10                         # ruote scoperte e ali da stradale, di poco sotto la Galmer 1992 (1,141) [F67], valore [S]
+area = 1.25                       # m2, area frontale [C] da resistenza e cx della Galmer 1992 [F67]
+cz_ant = -1.06                    # deportanza, circa il 36% davanti [S]
+cz_post = -1.89                   # deportanza totale 9% sotto la Galmer 1992 (4466 lb a 200 mph) [F67], valore [S]
+
+[motore]
+cilindrata = 2649                 # cm3 [F66]
+sovralimentato = true
+minimo = 2500                     # giri/min [S]
+limitatore = 12000                # giri/min [S]
+inerzia = 0.055                   # kg m2, volano e albero [S]
+coppia = [[2500, 170], [4000, 260], [5500, 350], [7000, 435], [8500, 465], [10000, 464], [11200, 463], [12000, 405]]   # giri/min, Nm a pressione piena: 465 Nm a 8500 [F66]; 551 kW a 11200 chiederebbero 470 Nm, qui 543 kW
+
+[turbo]
+pressione = 0.55                   # bar: 45 pollici di mercurio assoluti [A17]
+soglia = 5000                     # giri/min da cui la sovralimentazione diventa sensibile [S]
+piena = 7500                      # giri/min a cui è piena [S]
+ritardo = 0.45                    # s, costante di tempo della risposta a pieno gas [S]
+base = 0.60                       # frazione della coppia massima disponibile senza sovralimentazione (compressione 12,0:1, metanolo) [S]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [3.20, 2.42, 1.95, 1.64, 1.42, 1.25]   # assetto da stradale plausibile [S]; sei marce [F66]
+retromarcia = 3.20                # [S]
+finale = 3.75                     # [S]
+rendimento = 0.92                 # [S]
+cambiata = 0.11                   # s, coppia interrotta durante la cambiata, innesti frontali [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 0.65                # [S]
+
+[luci]                            # i fari: una IndyCar non ne ha: due faretti montati dai meccanici [S]
+portata = 34                      # m a cui la luce si dimezza
+apertura = 0.50                   # tangente di mezzo fascio
+quota = 0.38                      # m da terra
+
+[gomme]
+ant = "240/635 R 15 slick"        # larghezza e diametro in mm [C] da 9,5"/25"-15 [F66]
+post = "370/685 R 15 slick"       # [C] da 14,5"/27"-15 [F66]
+raggio_ant = 0.308                # m, sotto carico [C]
+raggio_post = 0.332               # [C]
+mu = 1.55                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.14                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 5.0                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.08          # rapporto di scorrimento al picco [S]
+pressione = [1.8, 1.8]            # bar a freddo, slick [S]
+sterrato = 0.32                   # fattore di aderenza su terra [S]
+ghiaccio = 0.05                   # [S]
+erba = 0.20                       # [S]
+bagnato = 0.36                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 0.0                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; slick: nessun intaglio
+
+[sospensioni]
+frequenza_ant = 2.3   # assetto da acrobazie; in gara 4.6: Hz, oscillazione della massa sospesa [S]
+frequenza_post = 2.2   # assetto da acrobazie; in gara 4.3: [S]
+smorzamento = 0.65                # rapporto di smorzamento [S]
+corsa = 0.190   # assetto da acrobazie; in gara 0.05: m, totale [S]
+antirollio = 0.08   # assetto da acrobazie; in gara 0.30: frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.60             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Puntoni e bracci scoperti: le gomme sono la molla più morbida che ha, e si vede ogni sobbalzo.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-2.5, -1.0]        # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [30, 18]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [-0.10, 0.10]       # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [0.0, 0.0]         # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.02, 0.04]      # m da terra [S]
+anti = [0.20, 0.20]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.004, 0.003]      # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 7.0                   # gradi [S]
+non_sospese = [24, 34]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S]
+gomma = [230, 300]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 12000                  # Nm per grado fra avantreno e retrotreno [S] alluminio a nido d'ape al posto del carbonio [T55]
+
+[freni]
+coppia_massima = 7600.0           # Nm sulle quattro ruote [C] 1,8 volte il bloccaggio da fermo: serve al carico aerodinamico
+ripartizione = 0.57               # frazione all'anteriore [S]
+abs = false                       # [S]
+capacita_termica = 15.5           # kJ/K dei quattro dischi in ghisa, misure e spessori [S]
+
+[sterzo]
+angolo_massimo = 16.0             # gradi alla ruota [S]
+rapporto = 10.0                   # giri di volante per giro di ruota [S]
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1 [S]
+
+[aspetto]
+colore = "blu"                    # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "monoposto"               # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Tutto fuori, niente attorno: bracci scoperti, ali di carbonio, ruote che prendono per prime.
+
+[struttura]
+telaio = "monoscocca di carbonio e alluminio a nido d'ape"   # [D10]
+muso = 1.10                       # m, sbalzo anteriore
+cabina = [2.10, 2.30, 2.72, 2.86]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [26.0, 260.0]
+fianco = [36.0, 480.0]
+post   = [44.0, 420.0]
+tetto  = [55.0, 600.0]
+fondo  = [185.0, 1500.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["carbonio", 2.2]
+cofano         = ["carbonio", 1.8]
+porte          = ["carbonio", 1.6]
+fiancate       = ["kevlar", 1.5]
+cofano_post    = ["kevlar", 1.5]
+coda           = ["carbonio", 2.0]
+fondo          = ["carbonio", 4.0]
+parabrezza     = ["plexiglas", 3.0]
+specchi        = ["carbonio", 1.5]
+ala_ant        = ["carbonio", 2.5]
+ala_post       = ["carbonio", 3.0]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.35, 3.10], regge = 20.0, strappo = 21.0 }
+raffreddamento = { dove = [[-0.62, 0.35, 2.40], [0.62, 0.35, 2.40]], regge = 6.0, strappo = 13.0 }
+lubrificazione = { dove = [0.00, 0.25, 2.80], regge = 7.0, strappo = 16.0 }
+turbo          = { dove = [0.00, 0.42, 3.75], regge = 9.0, strappo = 16.0 }
+scarico        = { dove = [0.25, 0.40, 3.60], regge = 9.0, strappo = 15.0 }
+frizione       = { dove = [0.00, 0.30, 3.50], regge = 12.0, strappo = 18.0 }
+cambio         = { dove = [0.00, 0.30, 4.05], regge = 13.0, strappo = 17.0 }
+trasmissione   = { dove = [0.00, 0.30, 3.93], regge = 12.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.42, 1.35], regge = 12.0, strappo = 16.0 }
+serbatoio      = { dove = [0.00, 0.40, 2.65], regge = 15.0, strappo = 22.0 }
+impianto       = { dove = [0.00, 0.20, 2.20], regge = 14.0, strappo = 16.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 13.0, strappo = 17.0, botta = 6.5 }
+freni = { regge = 16.0, strappo = 18.0, limite = 880.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 13.0, strappo = 17.0, botta = 7.0 }
+gomme = { regge = 14.0, strappo = 18.0, botta = 7.0, a_terra = 1.15, usura = 24.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 18.0
+olio = 12.0
+benzina = 151.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.05                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Un'auto da corsa per ovali e cittadini, e si regola come due auto diverse. Quello che le altre non hanno è il peso incrociato: su un ovale si gira da una parte sola.
+[assetto]
+altezza = [-30, 40]
+turbo = [-0.25, 0.25]
+incrocio = [-4, 4]
+ala_ant = { gradi = [-8, 8], cz = -0.040, cx = 0.008 }       # [S]
+ala_post = { gradi = [-10, 6], cz = -0.050, cx = 0.018 }     # [S]
+
+[[assetto.scelta]]
+id = "ali"
+nome = "Ali"
+nota = "Quelle a più piani per strade e cittadini, o le lame sottili dei grandi ovali: un terzo del carico, e il dritto non finisce più."
+posizioni = ["da cittadino", "da grande ovale"]
+effetti = [{}, { cx = -0.42, cz_ant = 0.66, cz_post = 1.16 }]
+
+[[assetto.scelta]]
+id = "gomme_montate"
+nome = "Gomme"
+nota = "Slick da asciutto, o scolpite da pioggia per i circuiti stradali."
+posizioni = ["slick", "scolpite"]
+effetti = [{}, { presa = 0.88, terra = 1.35, neve = 3.0, erba = 1.5, usura = 0.7, bagnato = 2.25, drena = 4.2, da_pioggia = 1, da_neve = 1 }]
+
+[[assetto.pronto]]
+nome = "Cinquecento miglia"
+nota = "Lame sottili, rapporti lunghi, peso incrociato per girare a sinistra. A destra, auguri."
+voci = { ali = 1, finale = -14, incrocio = 2, altezza = -8, pressione = 0.1, benzina = 50 }
+
+[[assetto.pronto]]
+nome = "Long Beach"
+nota = "Tutto il carico che c'è, bassa e pronta, pochi litri a bordo."
+voci = { ala_ant = 4, ala_post = 4, molle_ant = -10, barra_ant = -50, benzina = -40, finale = 6 }
+
+[[assetto.pronto]]
+nome = "Marciapiedi"
+nota = "Alta e morbida, per i cordoli e i salti: perde un po' di fondo e tiene insieme il pilota."
+voci = { altezza = 30, molle = -20, compressione = 30, estensione = 20, blocco_post = -20 }

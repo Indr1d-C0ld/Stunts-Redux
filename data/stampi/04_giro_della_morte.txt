@@ -1,0 +1,9 @@
+# Il giro della morte con la rincorsa che gli serve.
+stampo Giro della morte
+misure 1 7
+pezzo 04 0 0
+pezzo 04 0 1
+pezzo 04 0 2
+pezzo 40 0 4
+pezzo 04 0 5
+pezzo 04 0 6

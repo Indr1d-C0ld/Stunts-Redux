@@ -1,0 +1,27 @@
+// Risorse degli eseguibili per Windows: icona, manifesto, versione. CMake riempie i campi fra chiocciole.
+#include <winver.h>
+1 ICON "@CMAKE_CURRENT_SOURCE_DIR@/piattaforma/emblema/stunts.ico"
+1 24 "@CMAKE_CURRENT_BINARY_DIR@/stunts.manifest"
+1 VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041004B0"
+    BEGIN
+      VALUE "ProductName", "Stunts Redux"
+      VALUE "FileDescription", "Stunts Redux, simulatore di guida acrobatica"
+      VALUE "FileVersion", "@PROJECT_VERSION@"
+      VALUE "ProductVersion", "@PROJECT_VERSION@"
+      VALUE "CompanyName", "Indr1d-C0ld"
+      VALUE "LegalCopyright", "GPL-3.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0410, 0x04B0
+  END
+END

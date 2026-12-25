@@ -1,0 +1,8 @@
+# Una chicane presa in pieno.
+stampo Esse veloce
+misure 2 6
+pezzo 04 0 0
+pezzo 3c 0 2
+pezzo 04 1 3
+pezzo 04 1 4
+pezzo 04 1 5

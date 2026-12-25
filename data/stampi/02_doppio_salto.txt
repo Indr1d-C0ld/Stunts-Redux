@@ -1,0 +1,9 @@
+# Si atterra su un pezzo di viadotto e si salta di nuovo.
+stampo Doppio salto
+misure 1 8
+pezzo 04 0 0
+pezzo 04 0 1
+pezzo 26 0 2
+pezzo 22 0 4
+pezzo 27 0 6
+pezzo 04 0 7

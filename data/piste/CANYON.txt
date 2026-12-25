@@ -1,0 +1,3 @@
+titolo Il canyon
+autore Stunts Redux
+note Quattro salti fra le rocce rosse, e ognuno chiede una velocità diversa.

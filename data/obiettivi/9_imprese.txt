@@ -1,0 +1,372 @@
+categoria imprese | Imprese | coccarda | stelle | grigio
+
+impresa primo_colpo
+metallo argento
+se arrivo = 1 e prima_volta = 1 e rimesse = 0 e lunghezza >= 3000
+nome Al primo colpo
+dice Finisci una pista mai finita prima, senza rimesse.
+icona bersaglio ; freccia_arco 3 -3 *0.9
+
+impresa perfezione
+metallo platino
+se arrivo = 1 e intatta = 1 e primato = 1 e senza_aiuti = 1
+nome Perfezione
+dice Primato con l'auto intatta e senza aiuti.
+icona gemma 0 0 *0.9 ; serto:oro
+
+impresa airone
+metallo oro
+se volo >= 2.6
+nome Airone
+dice Resta in aria più di due secondi e mezzo in un salto solo.
+icona airone
+
+impresa luna_park
+metallo oro
+se arrivo = 1 e rimesse = 0 e giri_morte >= 1 e viti >= 1 e tubi >= 1 e salti >= 3
+nome Luna park
+dice In una corsa sola, senza rimesse: un giro della morte, un avvitamento, un tubo e tre salti.
+icona ruota_panoramica
+
+impresa ferro_vecchio
+metallo argento
+se arrivo = 1 e carrozzeria <= 35 e lunghezza >= 1000
+nome Ferro vecchio
+dice Taglia il traguardo con meno di un terzo della carrozzeria.
+icona scocca_nuda ; scacchi 7 -7 *0.5
+
+impresa cerchione
+metallo argento
+se arrivo = 1 e a_terra >= 1
+nome Arrivo sul cerchione
+dice Taglia il traguardo con una gomma a terra.
+icona forata 0 -2 *0.85 ; scintille 0 11 *0.5
+
+impresa tre_ruote
+metallo platino
+se arrivo = 1 e a_terra >= 2
+nome Chi ha bisogno delle gomme?
+dice Taglia il traguardo con due gomme a terra.
+icona forata -7 -3 *0.65 ; forata 7 4 *0.65
+
+impresa aria_fresca
+metallo bronzo
+se arrivo = 1 e perso:parabrezza = 1
+nome Aria fresca
+dice Arriva in fondo senza parabrezza.
+icona auto:ANSX_muso 0 4 ; vento -2 -7 *0.8 ; mosca 8 -8 *0.4
+
+impresa a_fari_spenti
+metallo bronzo
+se arrivo = 1 e rotto:faro_sinistro = 1 e rotto:faro_destro = 1
+nome A fari spenti
+dice Arriva in fondo con tutti e due i fari rotti.
+icona faro:rotto -6 -2 *0.7 ; faro:rotto 7 3 *0.7
+
+impresa sette_anni
+metallo argento
+se arrivo = 1 e perso:specchio_sinistro = 1 e perso:specchio_destro = 1 e vinta = 1
+nome Quello che è dietro non conta
+dice Vinci un duello dopo aver perso tutti e due gli specchi.
+icona specchietto ; divieto 0 0 *0.8
+
+impresa bollito
+metallo argento
+se arrivo = 1 e acqua_max >= 115
+nome Bollito misto
+dice Arriva in fondo con l'acqua oltre i 115 gradi.
+icona radiatore 0 4 *0.85 ; fumo:bianco 0 -8 *0.6
+
+impresa olio_di_gomito
+metallo oro
+se arrivo = 1 e rotto:lubrificazione = 1
+nome Olio di gomito
+dice Arriva in fondo dopo aver rotto la lubrificazione.
+icona oliatore ; divieto 6 6 *0.45
+
+impresa miracolo
+metallo oro
+se arrivo = 1 e meccanica <= 80
+nome Per miracolo
+dice Taglia il traguardo con la meccanica all'80% o peggio.
+icona motore 0 3 *0.8 ; aureola 0 -10 *0.9
+
+impresa golia
+metallo platino
+se vinta = 1 e auto = LM02 e auto_sua = PMIN|P962|JAGU
+nome Davide su quattro ruote
+dice Con la LM002 batti una 962, una XJR-9 o una March-Porsche.
+icona fionda -6 -3 *0.7 ; auto:LM02_lato 3 7 *0.75
+
+impresa fuoristrada
+metallo bronzo
+se arrivo = 1 e auto = LM02 e erba >= 1500
+nome Chi ha messo questa strada sul mio prato?
+dice Finisci una corsa con la LM002 dopo un chilometro e mezzo di prato.
+icona ^prato 0 -4 *1.3 ; auto:LM02_muso ; fiore 11 7 *0.4
+
+impresa fotofinish
+metallo oro
+se vinta = 1 e distacco > 0 e distacco <= 0.2
+nome Al fotofinish
+dice Vinci un duello per meno di due decimi.
+icona macchina_foto 0 -7 *0.6 ; auto:FGTO_lato -5 7 *0.55 ; auto:VETT_lato 5 11 *0.55
+
+impresa mannaggia
+metallo argento
+se persa = 1 e distacco < 0 e distacco >= -0.2
+nome Mannaggia
+dice Perdi un duello per meno di due decimi.
+icona fumetto:#?! 0 -4 ; pugno 5 9 *0.5
+
+impresa altra_categoria
+metallo argento
+se vinta = 1 e distacco >= 60
+nome Un'altra categoria
+dice Vinci un duello con più di un minuto di vantaggio.
+icona podio 0 3 ; auto:COUN_muso 0 -9 *0.5
+
+impresa rimonta
+metallo oro
+se vinta = 1 e svantaggio_max >= 8
+nome Rimonta
+dice Vinci dopo essere stato indietro di otto secondi.
+icona tartaruga 6 7 *0.5 ; frecciona:verde -2 -3 *0.8 @-30
+
+impresa dal_via
+metallo argento
+se vinta = 1 e superato = 0 e svantaggio_max <= 0.3
+nome Dal via alla bandiera
+dice Vinci senza mai essere dietro.
+icona semaforo:verde -7 0 *0.65 ; scacchi 6 0 *0.75
+
+impresa altalena
+metallo oro
+se vinta = 1 e sorpassi >= 4
+nome Altalena
+dice Vinci dopo aver sorpassato quattro volte.
+icona altalena
+
+impresa tregua
+metallo oro
+se vinta = 1 e pilota = HW e contatti = 0 e davanti >= 20
+nome Non mi hai nemmeno sfiorato
+dice Batti Helen Wheels senza un contatto.
+icona ritratto:HW_cupo 0 -1 *0.95 ; piuma 9 6 *0.6
+
+impresa re_nudo
+metallo platino
+se vinta = 1 e pilota = SV e senza_aiuti = 1 e severita = 3
+nome Il re è nudo
+dice Batti Skid Vicious senza aiuti e con i danni reali.
+icona corona 0 -2 *1.1 ; ritratto:SV_cupo 0 7 *0.6
+
+impresa pari_armi
+metallo argento
+se vinta = 1 e stessa_auto = 1 e pilota = SV
+nome Ad armi pari
+dice Batti Skid Vicious con la sua stessa auto.
+icona spade ; auto:COUN_lato 0 -9 *0.5 ; auto:COUN_lato 0 10 *0.5
+
+impresa retromarcia
+metallo oro
+se arrivo = 1 e retro >= 300
+nome Al contrario
+dice Finisci una corsa in cui hai fatto trecento metri in retromarcia.
+icona frecciona:rosso -2 -5 *0.7 @180 ; auto:PC04_coda 0 7 *0.8
+
+impresa di_fianco
+metallo argento
+se due_ruote >= 1.5
+nome Due ruote possono bastare
+dice Resta su due ruote di fianco per un secondo e mezzo.
+icona auto:LANC_muso 0 -1 *0.95 @-32
+
+impresa equilibrista
+metallo platino
+se due_ruote >= 3.5
+nome Equilibrista
+dice Resta su due ruote di fianco per tre secondi e mezzo.
+icona fune ; auto:LM02_muso 0 -4 *0.8 @-20 ; ombrello 9 -8 *0.4
+
+impresa senza_rete
+metallo platino
+se arrivo = 1 e rimesse = 0 e senza_aiuti = 1 e giri_morte >= 3
+nome Trapezio
+dice Tre giri della morte in una corsa, senza aiuti e senza rimesse.
+icona loop 0 2 *0.95 ; aquila 0 -8 *0.5
+
+impresa senza_freni
+metallo oro
+se arrivo = 1 e rimesse = 0 e freno <= 0.5 e lunghezza >= 4000
+nome A che serve quel pedale?
+dice Finisci una pista di almeno quattro chilometri senza frenare e senza rimesse.
+icona pedaliera ; divieto 0 0 *0.75
+
+impresa atterraggi
+metallo oro
+se arrivo = 1 e salti >= 5 e atterraggio <= 8 e rimesse = 0
+nome Atterraggi morbidi
+dice Cinque salti in una corsa senza mai cadere forte.
+icona auto:FGTO_lato 0 -5 *0.8 ; cuscino 0 8 *0.8
+
+impresa testardo
+metallo argento
+se arrivo = 1 e rimesse >= 10
+nome Testardo
+dice Arriva in fondo dopo dieci rimesse in pista.
+icona mulo
+
+impresa maratoneta
+metallo oro
+se arrivo = 1 e rimesse = 0 e lunghezza >= 25000
+nome Maratoneta
+dice Finisci una pista di oltre venticinque chilometri senza rimesse.
+icona scarpa 0 -3 *0.9 ; ali 0 5 *0.6
+
+impresa velocista
+metallo bronzo
+se arrivo = 1 e tempo <= 60
+nome Meno di un minuto
+dice Finisci una corsa in meno di un minuto.
+icona tabellone:0:59
+
+impresa una_marcia
+metallo platino
+se arrivo = 1 e cambi = 0 e lunghezza >= 1200
+nome Una marcia basta
+dice Finisci una corsa senza mai cambiare marcia.
+icona griglia ; lucchetto 6 5 *0.55
+
+impresa spaccato
+metallo oro
+se arrivo = 1 e centesimi = 0
+nome Secondo spaccato
+dice Taglia il traguardo con zero centesimi sul cronometro.
+icona tabellone:.00
+
+impresa limatura
+metallo argento
+se primato = 1 e limatura > 0 e limatura <= 0.05
+nome Un battito di ciglia
+dice Batti il tuo primato per meno di cinque centesimi.
+icona occhio
+
+impresa balzo
+metallo argento
+se primato = 1 e limatura >= 20
+nome Un'altra persona
+dice Batti il tuo primato di oltre venti secondi.
+icona farfalla
+
+impresa formica
+metallo oro
+se testa_kmh >= 130
+nome Formica sul soffitto
+dice Guida a testa in giù a 130 km/h.
+icona formica:rosso 0 -1 *0.85 @180
+
+impresa muso_in_su
+metallo argento
+se capriola >= 45
+nome Tuffo carpiato
+dice Ruota di 45 gradi in volo e atterra sulle ruote.
+icona auto:PMIN_lato 0 -2 *0.9 @52 ; onda 0 11 *0.5
+
+impresa catene
+metallo oro
+se arrivo = 1 e rimesse = 0 e senza_aiuti = 1 e gelo >= 300
+nome Catene? No, grazie
+dice Trecento metri di neve e ghiaccio, senza aiuti e senza rimesse.
+icona catena ; fiocco 0 0 *0.7
+
+impresa limitatore
+metallo bronzo
+se limitatore >= 15
+nome Cantante lirico
+dice Tieni il motore al limitatore per quindici secondi in una corsa.
+icona bocca -2 2 *0.9 ; nota 10 -9 *0.55
+
+impresa gomme_cotte
+metallo argento
+se gomme_max >= 135
+nome Ben cotte
+dice Porta le gomme a 135 gradi.
+icona ruota ; fiamme 0 6 *0.7
+
+impresa tutto_rotto
+metallo argento
+se rotti >= 60
+nome Inventario
+dice Rompi sessanta pezzi in una corsa sola.
+icona foglio ; croce 0 -4 *0.35 ; croce 0 4 *0.35 ; bullone 8 8 *0.4
+
+impresa testacoda_vince
+metallo argento
+se vinta = 1 e testacoda >= 2
+nome Due piroette e un inchino
+dice Vinci un duello dopo due testacoda.
+icona tornado 0 -2 *0.8 ; coppa 6 6 *0.5
+
+impresa gufo
+metallo bronzo
+se arrivo = 1 e ora >= 0 e ora <= 4 e notte = 1
+nome Gufo
+dice Finisci una corsa fra mezzanotte e le cinque.
+icona gufo ; luna 9 -9 *0.45
+
+impresa gallo
+metallo bronzo
+se arrivo = 1 e ora >= 5 e ora <= 6
+nome Gallo
+dice Finisci una corsa fra le cinque e le sette del mattino.
+icona gallo
+
+impresa natale
+metallo argento
+se arrivo = 1 e mese = 12 e giorno = 25
+nome Slitta truccata
+dice Finisci una corsa il giorno di Natale.
+icona abete ; stella 0 -11 *0.35 ; pacco 8 9 *0.45
+
+impresa capodanno
+metallo argento
+se arrivo = 1 e mese = 1 e giorno = 1
+nome Buoni propositi
+dice Finisci una corsa il primo giorno dell'anno.
+icona bottiglia -3 2 *0.95 ; scintille 6 -8 *0.6
+
+impresa ferragosto
+metallo argento
+se arrivo = 1 e mese = 8 e giorno = 15
+nome Chiuso per ferie
+dice Finisci una corsa a Ferragosto.
+icona ^ombrellone
+
+impresa venerdi
+metallo argento
+se arrivo = 1 e giorno = 17 e settimana = 5 e rimesse = 0
+nome Non è vero ma ci credo
+dice Finisci una corsa senza rimesse di venerdì 17.
+icona gatto_nero ; calendario:17 8 8 *0.45
+
+impresa tutte_in_una
+metallo platino
+se @puliti >= 20 e @intatte >= 5 e @senza_aiuti >= 5 e @vinte/pilota:* >= 6 e @giri_morte >= 20
+nome Pilota completo
+dice Venti arrivi puliti, cinque con l'auto intatta, cinque senza aiuti, tutti e sei gli avversari battuti e venti giri della morte.
+icona casco:oro 0 0 *0.8 ; serto
+
+impresa prima_pista
+metallo argento
+se @costruite/pista:* >= 1 e arrivo = 1 e pista_mia = 1 e rimesse = 0
+nome L'ho fatta io
+dice Finisci senza rimesse una pista tua o di un altro giocatore.
+icona mattone_pista 0 3 ; scacchi 3 -6 *0.6
+
+impresa ospite
+metallo oro
+se vinta = 1 e auto_sua = P962|PMIN|JAGU e auto = AUDI|LANC|ANSX|PC04
+nome Ospite inatteso
+dice Batti un'auto da corsa con una stradale da meno di trecento cavalli circa.
+icona porta:red ; auto:LANC_muso 0 5 *0.7

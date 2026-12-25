@@ -1,0 +1,15 @@
+# Un campionato: una voce per riga. La grammatica è in docs/MOD.md
+titolo Coppa d'Esordio
+motto Quattro piste corte, l'auto che vuoi, i rivali con la tua stessa auto. Per capire come funziona un campionato, e quanto vanno forte loro.
+icona coppa
+livello 1
+auto tutte
+rivali uguali
+assetto libero
+ripartenze libere
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa DEFAULT
+tappa CLEANER
+tappa CTRACK01
+tappa CTRACK04 tramonto

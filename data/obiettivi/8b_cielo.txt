@@ -1,0 +1,177 @@
+categoria cielo | Ora e tempo | goccia | pioggia | vetro
+
+serie bagnato
+conta km_bagnato
+gradi 5 50 200 600
+unita km
+nomi Due gocce | Strada lucida | Tempo da papere | Il mago della pioggia
+dice Percorri {n} km sulla strada bagnata.
+icone ombrello | ^asfalto ; goccia 0 -4 *0.8 | ^acqua ; papera 0 0 *0.8 | goccia 0 2 *0.9 ; corona 0 -12 *0.5
+
+serie pozze
+conta pozze
+gradi 20 200 1000 4000
+nomi Cic ciac | Stivali di gomma | Scarpe nuove, addio | Le conosco per nome
+dice Prendi {n} pozze.
+icone pozzanghera | stivale ; goccia -11 8 *0.4 | scarpa 0 -3 *0.8 ; pozzanghera 0 7 *0.7 | pozzanghera 0 3 *0.9 ; cuore 0 -10 *0.45
+
+serie acquaplaning
+conta acquaplaning
+gradi 5 60 300 1200
+unita s
+nomi Lo sterzo è leggero | Sci nautico | Più nave che auto | Capitano di lungo corso
+dice Passa {n} secondi in acquaplaning.
+icone volante 0 -4 *0.75 ; velo_acqua 0 9 *0.8 | ^acqua ; ruota 0 -4 *0.8 | ^acqua ; auto:COUN_lato 0 0 *0.8 ; salvagente 9 -10 *0.4 | ^acqua ; nave 0 0 *0.8 ; volante:oro 9 -10 *0.4
+
+serie temporale
+conta arrivi/cielo:temporale
+gradi 1 5 20 50
+nomi Tuoni e fulmini | Parafulmine | Occhio del ciclone | Il dio del tuono
+dice Finisci {n} corse sotto il temporale.
+uno Finisci una corsa sotto il temporale.
+icone nuvola:ardesia 0 -4 ; fulmine 0 8 *0.6 | grattacieli 0 3 *0.9 ; fulmine 7 -9 *0.55 | tornado ; fulmine 10 -7 *0.45 | martello ; fulmine 8 -8 *0.55
+
+serie neve
+conta arrivi/cielo:neve
+gradi 1 5 20 50
+nomi Prima neve | Pupazzo di neve | Settimana bianca | L'abominevole pilota
+dice Finisci {n} corse sotto la neve.
+uno Finisci una corsa sotto la neve.
+icone ^neve_suolo ; fiocco 0 -3 *0.8 | pupazzo | ^neve_suolo ; montagna 0 -3 *0.85 ; auto:LANC_coda 0 6 *0.55 | ^neve_suolo ; zampa 0 -3 *0.9
+
+serie nebbia
+conta arrivi/cielo:nebbia
+gradi 1 5 20 50
+nomi Si va a memoria | Val Padana | Sirena da nebbia | Radar
+dice Finisci {n} corse nella nebbia.
+uno Finisci una corsa nella nebbia.
+icone nebbia | mulino 0 -2 *0.85 ; nebbia 0 8 *0.7 | megafono 0 -4 *0.85 ; nebbia 0 9 *0.7 | bersaglio:verde ; nebbia 0 9 *0.6
+
+serie sabbia
+conta arrivi/cielo:sabbia
+gradi 1 5 20 50
+nomi Sabbia nei denti | Ghibli | Il radiatore scricchiola | Miraggio vero
+dice Finisci {n} corse nella tempesta di sabbia.
+uno Finisci una corsa nella tempesta di sabbia.
+icone duna 0 4 ; vento:sabbia 0 -8 *0.8 | cammello 0 2 *0.8 ; vento:sabbia 0 -10 *0.7 | radiatore 0 -3 *0.8 ; duna 0 11 *0.7 | duna 0 5 ; palma 4 -4 *0.6 ; vento:sabbia -5 -10 *0.6
+
+serie buio
+conta km_notte
+gradi 5 50 200 600
+unita km
+nomi Accendi i fari | Civetta | Turno di notte | Chi dorme non piglia curve
+dice Percorri {n} km di notte.
+icone fascio | gufo ; luna 10 -10 *0.4 | luna 0 -3 *0.85 ; caffe 6 7 *0.55 | ^asfalto ; luna -9 -10 *0.45 ; auto:P962_muso 0 3 *0.75
+
+serie cieli
+conta arrivi/cielo:*
+gradi 2 5 8 10
+nomi Mezze stagioni | Previsioni variabili | Colonnello del meteo | Un cielo per ogni giorno
+dice Arriva al traguardo con {n} tempi diversi.
+icone sole 6 -6 *0.7 ; nuvola -4 5 *0.7 | bandiera_vento | schermo ; sole 0 -3 *0.4 | globo 0 1 *0.8 ; arcobaleno 0 -7 *0.7
+
+serie vinte_bagnato
+conta vinte_bagnato
+gradi 1 8 25 60
+nomi Pesce fuor d'acqua? No | Nel suo elemento | Squalo d'asfalto | Re della pioggia
+dice Vinci {n} duelli sul bagnato.
+uno Vinci un duello sul bagnato.
+icone ^acqua ; pesce 0 -3 *0.8 | ^acqua ; rana 0 -2 *0.8 | ^acqua ; squalo 0 -2 *0.85 | ombrello 0 2 *0.9 ; corona 0 -12 *0.5
+
+impresa lupi
+metallo oro
+se arrivo = 1 e cielo = temporale e luce = notte e rimesse = 0
+nome Notte da lupi
+dice Finisci senza rimesse un temporale di notte.
+icona luna 0 -3 ; cane 0 5 *0.7 ; fulmine 11 -9 *0.4
+
+impresa sci_nautico
+metallo platino
+se arrivo = 1 e cielo = temporale e auto = P962|PMIN|JAGU e rimesse = 0 e senza_aiuti = 1
+nome Mille cavalli nell'acqua
+dice Porta un'auto da corsa in fondo a un temporale, senza rimesse e senza aiuti.
+icona ^acqua ; auto:PMIN_muso 0 0 *0.8 ; fulmine 10 -11 *0.4
+
+impresa monocolo
+metallo argento
+se arrivo = 1 e luce = notte e rotto:faro_sinistro = 1 e rotto:faro_destro = 0
+nome Monocolo
+dice Finisci una corsa di notte dopo aver rotto il faro sinistro.
+icona faro:rotto -7 0 *0.65 ; faro 7 0 *0.65
+
+impresa al_buio
+metallo platino
+se arrivo = 1 e luce = notte e rotto:faro_sinistro = 1 e rotto:faro_destro = 1 e rimesse = 0
+nome A lume di naso
+dice Finisci una corsa di notte con entrambi i fari rotti e senza rimesse.
+icona faro:rotto 0 -2 *0.8 ; candela_cera 9 7 *0.5
+
+impresa toro_neve
+metallo platino
+se arrivo = 1 e cielo = neve e auto = COUN|FGTO|VETT e rimesse = 0
+nome Tacchi a spillo sul ghiaccio
+dice Finisci sotto la neve con la Countach, la 288 GTO o la Corvette, senza rimesse.
+icona ^neve_suolo ; auto:FGTO_muso 0 1 *0.8 ; fiocco 10 -10 *0.45
+
+impresa fede_cieca
+metallo oro
+se arrivo = 1 e cielo = nebbia e vmax >= 260
+nome Fede cieca
+dice Tocca i 260 km/h nella nebbia, e arriva in fondo.
+icona nebbia 0 5 *0.9 ; quadrante:0.95 0 -5 *0.65
+
+impresa sereno_dopo
+metallo bronzo
+se arrivo = 1 e cielo = asciuga e rimesse = 0
+nome Dopo il temporale
+dice Finisci senza rimesse una corsa mentre la strada si asciuga.
+icona ^prato ; arcobaleno 0 -4 *0.95
+
+impresa sprovvista
+metallo argento
+se vinta = 1 e cielo = scroscio
+nome Chi porta l'ombrello
+dice Vinci un duello cominciato all'asciutto e finito sotto l'acqua.
+icona sole -7 -8 *0.5 ; ombrello 3 3 *0.8
+
+impresa cammina
+metallo oro
+se arrivo = 1 e acquaplaning >= 2 e rimesse = 0
+nome Camminare sulle acque
+dice Resta due secondi di fila in acquaplaning e finisci senza rimesse.
+icona ^acqua ; scarpa 0 -4 *0.8 ; aureola 0 -13 *0.5
+
+impresa doppia_alba
+metallo argento
+se arrivo = 1 e luce = alba e ora >= 5 e ora <= 7
+nome Due albe
+dice Finisci una corsa all'alba mentre è l'alba anche fuori dalla finestra.
+icona finestrino ; sole 0 0 *0.5
+
+impresa abbaglianti
+metallo argento
+se vinta = 1 e luce = notte e sorpassi >= 1
+nome Abbaglianti
+dice Di notte, sorpassa l'avversario e vinci.
+icona fascio 0 4 *0.85 ; occhiali_sole 0 -10 *0.6
+
+impresa sorpresa
+metallo bronzo
+se arrivo = 1 e sorpresa = 1 e rimesse = 0
+nome Quel che viene, viene
+dice Finisci senza rimesse una corsa col tempo a sorpresa.
+icona punto_domanda ; nuvola 8 9 *0.5
+
+impresa giornata
+metallo argento
+se @arrivi/ora:* >= 4
+nome Ventiquattr'ore di luce
+dice Arriva al traguardo all'alba, di giorno, al tramonto e di notte.
+icona orologio 0 2 *0.8 ; sole -11 -10 *0.35 ; luna 11 -10 *0.35
+
+impresa diluvio
+metallo platino
+se vinta = 1 e cielo = temporale e contatti = 0 e rimesse = 0 e senza_aiuti = 1
+nome Dopo di me il diluvio
+dice Vinci un duello sotto il temporale senza contatti, senza rimesse e senza aiuti.
+icona ^acqua ; coppa 0 -3 *0.8 ; goccia -12 -6 *0.35 ; goccia 12 -6 *0.35

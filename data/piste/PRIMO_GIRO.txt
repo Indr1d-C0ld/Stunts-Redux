@@ -1,0 +1,3 @@
+titolo Primo giro
+autore Stunts Redux
+note Curve larghe e rettilinei: per conoscere l'auto prima di chiederle qualcosa.

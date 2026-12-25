@@ -1,0 +1,18 @@
+titolo Mondiale Monoposto
+motto Una sola auto per tutti, la più veloce che c'è, e nessun assetto: decide chi guida. Non perdona niente, e nemmeno loro.
+icona serto ; auto:PMIN_muso 0 1 *0.75 ; corona 0 -11 *0.5
+livello 5
+auto PMIN
+rivali uguali
+assetto serie
+ripartenze 3
+punti 9 6 4 3 2 1
+pulita 0
+tappa DEFAULT
+tappa FAST
+tappa CTRACK01
+tappa HEIZ2! tramonto
+tappa CTRACK08
+tappa CTRACK07 nuvoloso
+tappa CTRACK09
+tappa CTRACK10

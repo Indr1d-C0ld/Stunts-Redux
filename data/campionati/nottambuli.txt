@@ -1,0 +1,16 @@
+titolo I Nottambuli
+motto Sei tappe a fari accesi. Si vede quello che si vede, il resto bisogna ricordarselo: vince chi ha studiato la strada di giorno.
+icona luna ; stella 11 -11 *0.35
+livello 3
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 4
+punti 10 7 5 4 3 2 1
+pulita 2
+tappa PRIMO_GIRO notte
+tappa LUNGOMARE notte
+tappa CENTRO_STORICO pioviggine notte
+tappa PASSO_DEL_LUPO notte
+tappa CANYON notte
+tappa ANELLO_VELOCE notte

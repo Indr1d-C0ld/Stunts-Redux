@@ -1,0 +1,137 @@
+categoria vita | Attorno alla pista | coccarda | raggi | verde
+
+serie applausi
+conta applausi
+gradi 25 300 2000 10000
+nomi Qualcuno guarda | Beniamino del pubblico | Idolo delle folle | Leggenda delle transenne
+dice Passa {n} volte veloce davanti al pubblico.
+icone vita:applaude | vita:esulta | vita:tifoso | vita:tifoso 0 3 *0.85 ; serto:oro
+
+serie ovazioni
+conta ovazioni
+gradi 5 50 250 1000
+nomi Tutti in piedi | Il salto che aspettavano | Showman | Bis, bis, bis!
+dice Fai {n} salti davanti al pubblico atterrando bene.
+icone vita:esulta 0 4 *0.8 ; scintille 0 -11 *0.5 | vita:esulta -7 2 *0.75 ; vita:applaude 8 3 *0.75 | vita:tifoso -6 2 *0.8 ; stella 10 -9 *0.4 | vita:esulta 0 3 *0.85 ; corona:oro 0 -14 *0.45
+
+serie spaventi
+conta spaventi
+gradi 3 25 100 400
+nomi Oooh! | Mani nei capelli | Non posso guardare | Il cardiologo ringrazia
+dice Spaventa il pubblico con {n} incidenti.
+icone vita:spavento | vita:spavento -7 2 *0.75 ; vita:guarda 8 3 *0.75 | vita:gialla | vita:spavento -4 1 *0.85 ; cuore 10 -8 *0.5
+
+serie specie
+conta avvistati/specie:*
+gradi 5 12 22 35
+nomi Occhio lungo | Naturalista della domenica | Esploratore a duecento all'ora | Taccuino pieno
+dice Avvista {n} abitanti diversi del cielo e della terra.
+icone vita:naturalista | vita:volpe ; taccuino 10 -10 *0.4 | mappa_citta 0 -2 *0.9 ; vita:cervo 0 3 *0.75 | taccuino 0 0 *0.95 ; vita:aquila 0 0 *0.65
+
+serie palloni
+conta avvistati/specie:mongolfiera
+gradi 3 25 100 400
+nomi Naso all'insù | Vento in quota | Il giro del mondo | Dov'è finito il cestino?
+dice Avvista {n} mongolfiere.
+icone vita:mongolfiera | vita:mongolfiera -7 -3 *0.7 ; vita:mongolfiera 9 5 *0.45 | globo 0 4 *0.8 ; vita:mongolfiera 8 -6 *0.55 | vita:mongolfiera 0 -2 *0.9 ; punto_domanda 11 9 *0.4
+
+serie mandria
+conta avvistati/specie:mucca
+gradi 10 75 300 1000
+nomi Muuu | Conosco Carolina | Transumanza | Il casaro dell'autodromo
+dice Avvista {n} mucche.
+icone vita:mucca | vita:mucca 0 2 *0.9 ; fiore 11 -9 *0.4 | vita:mucca -7 -5 *0.55 ; vita:mucca 7 0 *0.55 ; vita:mucca -4 8 *0.55 | formaggio 0 5 *0.8 ; vita:mucca 0 -8 *0.6
+
+serie gregge
+conta avvistati/specie:pecora
+gradi 10 75 300 1000
+nomi Una pecora, due pecore... | Contarle senza dormire | Pastore a motore | Maglione fatto in casa
+dice Avvista {n} pecore.
+icone vita:pecora | vita:pecora 0 3 *0.85 ; luna 10 -9 *0.4 | vita:pecora -6 4 *0.7 ; vita:sanbernardo 8 1 *0.6 | vita:pecora 0 -4 *0.75 ; gomitolo 6 8 *0.5
+
+serie delfini
+conta avvistati/specie:delfino
+gradi 1 8 30 100
+nomi Là, nell'acqua! | Amico del mare | Il capobranco saluta | Guida con le pinne
+dice Avvista {n} delfini.
+uno Avvista un delfino.
+icone ^acqua ; vita:delfino 0 -4 *0.85 | vita:delfino -5 -5 *0.65 ; vita:delfino 6 6 *0.65 | onda 0 6 *0.9 ; vita:delfino 0 -6 *0.75 | vita:delfino 0 -3 *0.8 ; volante:blu 0 9 *0.5
+
+serie notturni
+conta avvistati/specie:coyote
+gradi 1 10 40 150
+nomi Chi ulula? | Occhi nel buio | Il branco mi conosce | Mezzo coyote anch'io
+dice Avvista {n} coyote.
+uno Avvista un coyote.
+icone vita:coyote | vita:coyote 0 4 *0.8 ; luna 9 -10 *0.45 | vita:coyote -7 -2 *0.65 ; vita:coyote 7 5 *0.65 | vita:coyote 0 2 *0.85 ; zampa 10 -10 *0.4
+
+serie birilli
+conta abbattuti/cosa:cono
+gradi 10 75 300 1200
+nomi Chi l'ha messo lì? | Slalom sbagliato | Strike! | Ministero dei coni
+dice Butta giù {n} coni.
+icone vita:cono | vita:cono -8 1 *0.6 ; vita:cono 0 -3 *0.6 ; vita:cono 8 1 *0.6 | vita:cono 3 0 *0.8 ; palla 0 9 *0.45 | vita:cono 0 3 *0.8 ; corona:oro 0 -13 *0.45
+
+serie paglia
+conta abbattuti/cosa:balla
+gradi 5 50 200 800
+nomi Paglia nel paraurti | Raccolto anticipato | Mietitrebbia | Fienile su ruote
+dice Travolgi {n} balle di paglia.
+icone vita:balla | vita:balla -5 -5 *0.65 ; vita:balla 5 6 *0.65 | vita:balla 0 5 *0.8 ; forbici 6 -8 *0.5 | casa 0 -4 *0.8 ; vita:balla 0 9 *0.55
+
+serie ombra
+conta abbattuti/cosa:ombrellone
+gradi 1 10 40 150
+nomi Oggi niente ombra | Bagnino disoccupato | Vento forte da ovest | Stagione balneare finita
+dice Travolgi {n} ombrelloni.
+uno Travolgi un ombrellone.
+icone vita:ombrellone | vita:ombrellone 0 -2 *0.85 ; salvagente 9 9 *0.4 | vita:ombrellone -6 -3 *0.7 ; vento 6 8 *0.6 | vita:ombrellone 0 -2 *0.8 ; divieto 0 0 *0.95
+
+serie sfascio
+conta abbattuti
+gradi 25 250 1000 4000
+nomi Largo, passo io | Passa il ciclone | Prima c'era qualcosa | Chi rimette a posto?
+dice Butta all'aria {n} oggetti a bordo pista.
+icone vita:transenna | vita:gomme -6 0 *0.7 ; vita:cassette 7 2 *0.65 | esplosione 0 -2 *0.9 ; vita:transenna 0 6 *0.7 | spazzola_scopa -5 0 *0.85 ; vita:cono 8 6 *0.5
+
+impresa arca
+metallo oro
+se specie >= 9
+nome L'arca
+dice Avvista nove abitanti diversi in una corsa sola.
+icona nave 0 6 *0.85 ; vita:cicogna -7 -8 *0.4 ; vita:cervo 6 -7 *0.45
+
+impresa pulito
+metallo oro
+se arrivo = 1 e applausi >= 20 e abbattuti = 0 e spaventi = 0 e rimesse = 0
+nome Un signore al volante
+dice Finisci strappando venti applausi, senza incidenti e senza toccare niente a bordo pista.
+icona vita:applaude 0 3 *0.85 ; fiore 10 -10 *0.45
+
+impresa bowling
+metallo argento
+se abbattuti >= 12
+nome Sala da bowling
+dice Butta giù dodici oggetti in una corsa sola.
+icona birillo -5 -2 *0.8 ; vita:cono 6 2 *0.7
+
+impresa spettacolo
+metallo platino
+se arrivo = 1 e ovazioni >= 6 e rimesse = 0
+nome Lo spettacolo sono io
+dice Sei ovazioni e il traguardo, senza rimesse.
+icona ciak -9 -8 *0.5 ; vita:esulta 3 3 *0.85
+
+impresa grigliata
+metallo argento
+se abbattuti >= 1 e spaventi = 0 e arrivo = 1 e primato = 1
+nome Danno collaterale
+dice Fai un primato buttando all'aria qualcosa a bordo pista.
+icona cronometro 0 -3 *0.8 ; vita:gomme 6 8 *0.45
+
+impresa safari_notte
+metallo oro
+se arrivo = 1 e luce = notte e specie >= 4
+nome Safari notturno
+dice Avvista quattro abitanti diversi in una corsa di notte, e finiscila.
+icona stella 10 -10 *0.35 ; luna -9 -9 *0.45 ; vita:volpe 0 4 *0.8

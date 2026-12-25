@@ -1,0 +1,72 @@
+# Jaguar XJR-9 1988: la lunga notte di Le Mans
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta verde di serie | verde
+tinta verde British Racing | #0a3a24
+tinta viola Notturno | #3a1c58
+tinta bianco Silverstone | #ecece6
+tinta nero Carbone | #14151a | satinata
+tinta blu Ecurie | #16305e
+tinta giallo Dunlop Bend | #e8bc1c
+tinta argento Freccia | #a8adb2 | metallizzata
+tinta rosso Brands | #b41c1c
+seconda bianco
+terza rosso
+casco bianco verde
+senza_targa
+numero_lato 2.03 0.515 0.115
+numero_sopra 0.80 0 0.20
+scritta_lato 2.70 0.295 0.10
+
+cerchi razze | scomponibili a raggi | razze 14 11.0
+cerchi stella | a cinque razze, asciutto | stella 5 6.0
+cerchi ventole | con le ventole dei freni | turbina 18 9.0
+
+livrea seta | seta, nastri che si allungano
+sopra SECONDA 0.20 0.05 1.38 0.16 1.38 0.32 0.20 0.13
+sopra TERZA 0.20 0.16 1.38 0.36 1.38 0.42 0.20 0.20
+sopra SECONDA 1.98 0.10 4.70 0.20
+sopra TERZA 1.98 0.22 4.70 0.25
+lato SECONDA 1.42 0.17 4.78 0.17 4.78 0.34 3.60 0.26 1.42 0.20
+lato TERZA 1.42 0.22 3.60 0.285 4.78 0.37 4.78 0.42 3.60 0.325 1.42 0.25
+fine
+livrea nove | mezzanotte, spicchi
+lato SECONDA 2.40 0.14 4.78 0.14 4.78 0.80 3.10 0.44
+lato TERZA 3.10 0.44 4.78 0.80 4.78 0.86 3.00 0.47
+sopra SECONDA 2.70 0.0 4.70 0.0 4.70 0.60 3.60 0.44
+sopra TERZA 2.62 0.0 2.70 0.0 3.60 0.44 4.70 0.60 4.70 0.66 3.55 0.48
+fine
+livrea ecurie | croce sul muso
+sopra SECONDA 0.20 0.0 1.38 0.09
+sopra SECONDA 0.62 0.0 0.80 0.80
+lato SECONDA 2.10 0.14 2.30 0.62
+lato SECONDA 1.42 0.29 3.10 0.42
+fine
+
+accessorio luci | luci di riconoscimento
+posizione tre lampade sul tetto
+sfera FRECCIA 2.10 1.095 0.0 0.030 0.022 0.030
+sfera FRECCIA 2.16 1.080 0.16 0.030 0.022 0.030
+posizione due azzurre, sui fianchi
+sfera AZZURRO 1.36 0.70 0.84 0.030 0.026 0.030
+posizione una rossa e una verde
+sfera ROSSO 2.12 1.090 0.08 0.030 0.024 0.030
+sfera VERDE 2.24 1.090 0.08 0.030 0.024 0.030
+fine
+accessorio pannello | pannello illuminato del numero
+posizione acceso, per la notte
+prisma CROMO 0.80 0.86 1.90 0.660 1.90 0.680 2.16 0.680 2.16 0.660
+prisma FARO 0.84 0.87 1.92 0.650 1.92 0.660 2.14 0.660 2.14 0.650
+fine
+accessorio antenna | antenna della telemetria
+posizione sul tetto
+prisma NERO -0.012 0.012 2.42 1.02 2.44 1.24 2.47 1.24 2.55 1.02
+posizione doppia
+prisma NERO 0.14 0.16 2.42 1.00 2.44 1.20 2.47 1.20 2.55 1.00
+fine
+
+pronta notte | La notte di giugno | Viola, bianco e un filo d'oro: per chi non dorme. | tinta=#3a1c58 seconda=bianco terza=ocra numero=2 numero_colore=notte pezzo.luci=1 pezzo.pannello=1 fari=gialli casco=viola casco_fascia=bianco
+pronta seta | Nastri di seta | Verde scuro, avorio e corallo. | tinta=#0a3a24 livrea=sua.seta seconda=avorio terza=corallo numero=9 cerchi=sua.razze cerchi_colore=ocra
+pronta scozia | Scuderia di Scozia | Blu con la croce bianca. | tinta=#16305e livrea=sua.ecurie seconda=bianco terza=bianco numero=15 casco=notte casco_fascia=bianco cerchi_colore=perla
+pronta collaudo | Collaudo invernale | Carbone nudo e nessun nome. | tinta=#14151a finitura=opaca livrea=nessuna seconda=nero terza=rosso cerchi=sua.ventole cerchi_colore=antracite pezzo.antenna=2
+pronta mezzanotte | Rettilineo | Argento e rosso, spicchi in coda. | tinta=#a8adb2 finitura=metallizzata livrea=sua.nove seconda=rosso terza=nero numero=4 pezzo.luci=2

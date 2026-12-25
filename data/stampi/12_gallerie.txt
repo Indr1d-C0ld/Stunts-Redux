@@ -1,0 +1,10 @@
+# Luce e buio, una cella sì e una no.
+stampo Tre gallerie
+misure 1 7
+pezzo 04 0 0
+pezzo 42 0 1
+pezzo 04 0 2
+pezzo 42 0 3
+pezzo 04 0 4
+pezzo 42 0 5
+pezzo 04 0 6

@@ -1,0 +1,9 @@
+nome Steam Deck
+famiglia xbox
+riconosce 28de:1205
+schema classico
+sterzo 0.08 0.97 0.55
+gas 0.04 0.97 0
+freno 0.04 0.97 0.25
+prontezza 10
+vibra 0.7 0.4 0.8 0.7 1

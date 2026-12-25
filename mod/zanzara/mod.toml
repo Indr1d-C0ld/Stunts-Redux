@@ -1,0 +1,8 @@
+[mod]
+id = "zanzara"
+nome = "Zanzara 700"
+autore = "Melchior"
+versione = "1.0"
+licenza = "GPL-3.0-or-later"
+descrizione = "Un'auto inventata da noi: seicento chili, due cilindri dietro la schiena e un motore che urla fino a novemila giri. Va piano sul dritto e non frena mai in curva. Fa anche da esempio: scheda, carrozzeria, cruscotto e voce sono commentati riga per riga."
+formato = 1

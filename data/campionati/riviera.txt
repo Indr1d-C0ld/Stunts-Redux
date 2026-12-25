@@ -1,0 +1,15 @@
+titolo Coppa della Riviera
+motto Cinque granturismo fra il mare, la città e il deserto. Si parte di giorno e si finisce di notte, ognuno con la sua: potenza contro equilibrio.
+icona palma ; auto:COUN_lato 0 8 *0.8
+livello 2
+auto COUN FGTO PC04 ANSX VETT
+rivali BR=PC04 OP=COUN JS=VETT CC=FGTO HW=VETT SV=ANSX
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa LUNGOMARE
+tappa CENTRO_STORICO nuvoloso
+tappa CANYON
+tappa ANELLO_VELOCE tramonto
+tappa GRAN_CORNICHE notte

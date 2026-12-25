@@ -1,0 +1,89 @@
+categoria acrobazie | Acrobazie | cartello | raggi | arancio
+
+serie salti
+conta salti
+gradi 10 150 1000 5000
+nomi Piccolo balzo | Cavalletta | Canguro | Aeroporto internazionale
+dice Fai {n} salti.
+icone rampa | rampa -3 4 *0.8 ; cavalletta 6 -7 *0.65 | canguro | torre_controllo -6 1 *0.8 ; aereo 6 -6 *0.6
+
+serie volo
+conta volo
+gradi 20 180 1200 3600
+unita secondi
+nomi Staccati da terra | Tre minuti lassù | Libretto di volo | Un'ora senza strada
+dice Resta in volo per {n} secondi, sommando tutti i salti.
+icone auto:VETT_lato 0 -4 @-14 ; ombra 0 10 | nuvola -6 -7 *0.6 ; auto:COUN_lato 2 4 @-10 | libro:FLY/navy ; ali 0 -1 *0.6 | ali 0 -2 *1.1 ; cronometro 0 2 *0.65
+
+serie lunghi
+conta max/volo_metri
+gradi 30 50 75 100
+unita m
+nomi Oltre il fosso | Oltre i pullman | Oltre il campanile | Oltre il campo da calcio
+dice Salta per {n} metri in un colpo solo.
+icone ponte_rotto ; auto:ANSX_lato 0 -7 *0.6 @-8 | pullman 0 4 ; auto:FGTO_lato 0 -9 *0.6 @-6 | castello 0 3 *0.9 ; auto:LANC_lato 0 -10 *0.55 @-8 | ^prato 0 -6 *1.4 ; pallone 0 6 *0.55 ; auto:PMIN_lato 0 -8 *0.7 @-6
+
+serie loop
+conta giri_morte
+gradi 5 40 200 600
+nomi Stomaco in gola | Lavatrice | Otto volante | Forza centripeta
+dice Fai {n} giri della morte.
+icone loop | lavatrice | loop:rosso -5 3 *0.7 ; loop:blu 6 -2 *0.7 | loop:oro ; auto:P962_lato 0 -9 *0.4 @180
+
+serie viti
+conta viti
+gradi 3 30 150 500
+nomi Cavatappi | Sommelier | Avvitato | Elica della vita
+dice Attraversa {n} avvitamenti.
+icone vite | bottiglia -6 0 *0.9 ; bicchiere 7 3 *0.65 | bullone | dna ; auto:ANSX_lato 0 10 *0.5
+
+serie tubi
+conta tubi
+gradi 3 30 150 400
+nomi Talpa | Idraulico | Spazzacamino | Acceleratore di particelle
+dice Attraversa {n} tubi.
+icone talpa | tubo_strada ; chiave_inglese 8 6 *0.6 | camino ; spazzola 6 -5 *0.75 | orbita ; auto:PMIN_lato 0 0 *0.5
+
+serie testa
+conta testa
+gradi 5 60 300 900
+unita secondi
+nomi Pipistrello | Pioggia di monetine | Il soffitto è un pavimento | Saluti dall'Australia
+dice Guida a testa in giù per {n} secondi.
+icone pipistrello @180 | auto:PC04_lato 0 -7 *0.8 @180 ; monete 0 8 *0.55 | ^mattoni_soffitto ; auto:LANC_lato 0 -3 *0.8 @180 | globo 0 6 *0.8 ; canguro 0 -7 *0.6 @180
+
+serie due_ruote
+conta due_ruote
+gradi 2 15 60 200
+unita secondi
+nomi In equilibrio | Numero da circo | Metà gomme bastano | Motociclista mancato
+dice Guida su due ruote di fianco per {n} secondi.
+icone auto:LM02_muso @-24 | tenda ; ruota 0 6 *0.4 | ruota -8 0 *0.55 ; ruota 8 0 *0.55 ; spunta 0 10 *0.4 | moto
+
+serie paraboliche
+conta paraboliche
+gradi 10 100 500 2000
+nomi Appoggiati | Come in velodromo | Muro della morte | Conosco ogni pendenza
+dice Percorri {n} curve sopraelevate.
+icone parabolica 0 1 *0.86 | parabolica 0 1 *0.86 ; ruota 0 2 *0.45 | botte ; auto:FGTO_lato 0 -2 *0.6 @-90 | parabolica 0 1 *0.86 ; auto:JAGU_muso 0 0 *0.75 @-14
+
+serie chiocciole
+conta chiocciole
+gradi 3 25 100 400
+nomi Autosilo | Lumaca di corsa | Capogiro | Torre di Babele
+dice Percorri {n} rampe a chiocciola.
+icone spirale | lumaca ; vento -8 6 *0.5 | spirale:blu -1 2 *0.8 ; stella -9 -9 *0.3 ; stella 9 -9 *0.3 ; stella 0 -13 *0.3 | spirale:oro ; nuvola 8 -6 *0.5 ; nuvola -9 -1 *0.45
+
+serie slalom
+conta slalom
+gradi 5 50 250 800
+nomi Birilli in piedi | Destra, sinistra, destra | Pallina da flipper | Filo nell'ago
+dice Supera {n} slalom.
+icone birillo | blocchi | palla ; saetta_doppia 0 0 *0.9 | ago
+
+serie gallerie
+conta gallerie
+gradi 5 40 200 600
+nomi Fari accesi | La luce in fondo | Traforo | Linea metropolitana
+dice Attraversa {n} gallerie.
+icone faro | galleria | montagna 0 -4 ; galleria 0 6 *0.65 | treno ; galleria 0 -7 *0.5

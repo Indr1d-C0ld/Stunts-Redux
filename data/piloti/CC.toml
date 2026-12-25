@@ -1,0 +1,44 @@
+# Cherry Chassis, avversario numero 4 di Stunts. Carattere e testi sono nostri; le velocità sono la tabella dell'originale.
+
+[identita]
+id = "CC"
+numero = 4
+nome = "Cherry Chassis"
+soprannome = "A tavoletta"
+eta = 24
+esperienza = "8 anni"
+forte = "velocità sul dritto"
+debole = "curve strette"
+profilo = ["Ha imparato nel deserto, col pedale a fondo corsa.", "Le curve? Le trova pericolose, e frena molto prima."]
+colori = ["rosa", "bianco"]          # il secondo si usa se il giocatore ha già il primo
+
+[originale]                        # velocità bersaglio in miglia orarie, dalla risorsa "sped" del file OPP4.PRE
+rettilineo = [150, 120, 80]     # asfalto, terra, ghiaccio
+curva_stretta = [20, 10, 5]
+curva_larga = [50, 40, 30]
+parabolica = 120
+rampa = 115
+slalom = 20
+chiocciola = 30
+chicane = 70
+giro_della_morte = 120
+tubo = 50                          # anche l'avvitamento
+
+[guida]                            # la parte nuova: come usa la stessa fisica del giocatore
+margine = 0.86                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.72                    # 1: ogni curva uguale alla precedente; più bassa: stime sbagliate e linee sporche
+reazione = 0.20                    # s, dal verde al gas
+corpo_a_corpo = 0.20               # 0 gira al largo, 1 si appoggia
+difesa = 0.10                      # quanto copre la linea a chi lo insegue
+
+[veste]                            # la sua livrea, su qualunque auto corra: le stesse voci del garage (docs/MOD.md, "Le vesti")
+voci = "livrea=frecce seconda=fucsia terza=viola numero=4 numero_colore=viola cerchi_colore=bianco casco=rosa casco_fascia=bianco tuta=rosa"
+
+[voci]
+via = ["Dov'è il rettilineo più lungo?", "Tieniti il cappello."]
+sorpassa = ["Hai visto solo gli scarichi!", "Ciao ciao!"]
+superato = ["Dammi cento metri di dritto.", "Sì, ma in curva non vale."]
+contatto = ["Ehi, la vernice è nuova!", "Papà mi ammazza."]
+incidente = ["Chi ha messo lì quella curva?", "Ops. Frenavo, giuro."]
+vince = ["Che corsa! Un altro giro?", "Viva la velocità!"]
+perde = ["Troppe curve per i miei gusti.", "Rivincita nel deserto."]

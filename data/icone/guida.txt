@@ -1,0 +1,2084 @@
+# Gli oggetti di guida delle icone: volanti, pedali, freni, giri della morte, viti, tubi, e il resto che serve a raccontare questo gioco.
+# Come si scrive un oggetto è spiegato in MOD.md. Il centro è 0 0, la x va a destra e la y in giù; un oggetto grande sta fra -18 e 18.
+# "oggetto NOME = COLORE": il colore che prende "$" quando la scena non ne dice un altro; "oggetto NOME:VARIANTE" è un disegno a parte.
+
+oggetto auto = COUN_lato
+  immagine 0 0 0.5 icone/auto/$
+
+oggetto ritratto = SV_neutro
+  immagine 0 0 0.42 piloti/ritratti/$
+  taglia ! e 0 0 14 17
+
+oggetto abete
+  r -2 10 4 6 0 : legno_scuro
+  p 3 -12 11 12 11 0 -2 : verde_scuro b3
+  p 3 -9.6 4 9.6 4 0 -9 : verde_scuro b3
+  p 3 -7 -3 7 -3 0 -16 : verde_scuro b3
+
+oggetto abete:neve
+  r -2 10 4 6 0 : legno_scuro
+  p 3 -12 11 12 11 0 -2 : verde_scuro b3
+  p 3 -9.6 4 9.6 4 0 -9 : verde_scuro b3
+  p 3 -7 -3 7 -3 0 -16 : verde_scuro b3
+  p 6 -4.8 -1 0 -8 4.8 -1 1.92 -3 0 -0.6 -1.92 -3 : bianco b1
+  p 6 -3 -8 0 -15 3 -8 1.2 -10 0 -7.6 -1.2 -10 : bianco b1
+
+oggetto acceleratore = rosso
+  l 6 -15 2 -4 2.4 : ferro
+  p 4 -3 -6 6 -8 9 11 0 13 : argento
+  l -0.6 -3 5.2 -4.2 1.2 : nero b0
+  l -0.1 0.2 5.8 -1 1.2 : nero b0
+  l 0.4 3.4 6.4 2.2 1.2 : nero b0
+  l 0.9 6.6 7 5.4 1.2 : nero b0
+  l 1.4 9.8 7.6 8.6 1.2 : nero b0
+  p 7 -14 4 -4 -1 6 -5 9 -1 1 7 -8 14 -14 14 : $
+  p 8 -14 14 -8 14 1 7 9 -1 10 1 2 9 -7 16 -14 16 : bianco b1
+  l -4 1 0 4.6 1 : bianco
+  l -1 -0.6 3 2.6 1 : bianco
+
+oggetto acqua
+  r -99 4 198 95 0 : blu b3
+  s 31 1.2 -22 5 -20.53 5.79 -19.07 6.3 -17.6 6.36 -16.13 5.95 -14.67 5.2 -13.2 4.38 -11.73 3.78 -10.27 3.61 -8.8 3.92 -7.33 4.61 -5.87 5.44 -4.4 6.11 -2.93 6.4 -1.47 6.2 0 5.58 1.47 4.76 2.93 4.02 4.4 3.63 5.87 3.71 7.33 4.25 8.8 5.05 10.27 5.83 11.73 6.32 13.2 6.35 14.67 5.91 16.13 5.15 17.6 4.34 19.07 3.76 20.53 3.61 22 3.95 : ghiaccio b0 netto
+  s 31 1.2 -22 8.66 -20.53 9.12 -19.07 9.88 -17.6 10.69 -16.13 11.26 -14.67 11.39 -13.2 11.03 -11.73 10.31 -10.27 9.49 -8.8 8.84 -7.33 8.6 -5.87 8.85 -4.4 9.5 -2.93 10.32 -1.47 11.04 0 11.39 1.47 11.25 2.93 10.68 4.4 9.87 5.87 9.11 7.33 8.65 8.8 8.67 10.27 9.15 11.73 9.93 13.2 10.73 14.67 11.28 16.13 11.38 17.6 11 19.07 10.27 20.53 9.44 22 8.82 : ghiaccio b0 netto
+
+oggetto airone = ghiaccio
+  l 1 7 -1 17 1.2 : arancio b0
+  l 4 7 4 17 1.2 : arancio b0
+  e 2 3 9 5 : $ b4
+  s 4 2.6 -5 1 -9 -4 -6 -9 -9 -14 : $
+  e -10 -15 2.8 2.2 : bianco b2
+  p 3 -12 -15.6 -20 -13 -12 -13.6 : arancio b1
+  p 5 -1 1 8 -16 12 -3 15 3 5 5 : acciaio b3
+  l 3 0 9 -11 1 : bianco b0 netto
+  l -8 -16.6 -3 -18 1 : inchiostro b0
+  punto -10 -16 1 1 : #0c0c12
+
+oggetto ala = rosso
+  r -17 -8 34 5 1 : $ b2
+  r -15 -1 30 4 1 : $ b1.6
+  r -19 -12 4 20 0 : nero
+  r 15 -12 4 20 0 : nero
+  l -5 3 -3 14 2.4 : ferro
+  l 5 3 3 14 2.4 : ferro
+
+oggetto altalena
+  p 3 0 3 7 15 -7 15 : acciaio
+  l -17 8 17 -4 3 : legno
+  r -17 -1 7 7 0 : rosso b1.6
+  r 9 -12 7 7 0 : blu b1.6
+
+oggetto arcobaleno
+  a 0 10 17.4 180 360 2.2 : rosso b0
+  a 0 10 15.5 180 360 2.2 : arancio b0 netto
+  a 0 10 13.6 180 360 2.2 : giallo b0 netto
+  a 0 10 11.7 180 360 2.2 : verde b0 netto
+  a 0 10 9.8 180 360 2.2 : blu b0 netto
+  a 0 10 7.9 180 360 2.2 : viola b0
+  e -12 11 6.4 4.4 : bianco b3
+  e -15.4 12 3.4 3 : bianco b2 netto
+  e 12 11 6.4 4.4 : bianco b3
+  e 15.4 12 3.4 3 : bianco b2 netto
+
+oggetto asfalto
+  r -99 9 198 90 0 : ferro
+  r -14 12 8 1.4 0 : #f4f0dc b0 netto
+  r 6 12 8 1.4 0 : #f4f0dc b0 netto
+
+oggetto aspirapolvere
+  r -8 -2 16 14 4 : rosso b3
+  e -5 13 3.4 3.4 : nero b2
+  e 6 13 3.4 3.4 : nero b2
+  s 4 3 6 0 13 -8 6 -15 -3 -11 : ferro
+  p 4 -2 -15 -2 -7 -10 -5 -11 -16 : nero
+  r -4 1 8 3 0 : bianco b0
+
+oggetto astronauta
+  p 4 -13 17 -11 8 11 8 13 17 : bianco b3
+  e 0 -2 13 13 : bianco b5
+  e 0 -2 9.6 8.6 : inchiostro b0
+  e 0 -2 8.6 7.6 : arancio b4
+  l -5 -5 -1 -7 1.6 : bianco b0 netto
+  r -3 11 6 4 0 : rosso b1
+  r -15 -4 3 6 0 : acciaio
+  r 12 -4 3 6 0 : acciaio
+
+oggetto aureola
+  e 0 0 12 4 : giallo b2
+  taglia e 0 0 8 1.8
+
+oggetto autoscontro = rosso
+  r -15 6 30 6 3 : nero b2.4
+  p 6 -13 6 -11 -3 -3 -3 1 1 9 0 13 6 : $ b2.6
+  p 4 -11 -3 -10 -9 -6 -9 -4 -3 : $
+  l -9 -6 -9 -18 1.2 : argento
+  p 3 -9 -18 -4 -16 -9 -14.4 : giallo b1
+  e 8 3.4 2 1.6 : giallo
+  l 1 0 -1 -5 1.4 : ferro
+
+oggetto balla
+  e 0 1 14 14 : formaggio b4
+  a 0.6 1.4 11 0 360 1 : cuoio netto
+  a 0.6 1.4 8 0 360 1 : cuoio netto
+  a 0.6 1.4 5 0 360 1 : cuoio netto
+  a 0.6 1.4 2 0 360 1 : cuoio netto
+
+oggetto bandiera_vento
+  l -10 -17 -10 2 2 : argento
+  s 25 3.2 -9 -15 -8.17 -14.54 -7.33 -14.12 -6.5 -13.77 -5.67 -13.53 -4.83 -13.41 -4 -13.43 -3.17 -13.57 -2.33 -13.84 -1.5 -14.21 -0.67 -14.64 0.17 -15.11 1 -15.56 1.83 -15.97 2.67 -16.29 3.5 -16.51 4.33 -16.6 5.17 -16.55 6 -16.37 6.83 -16.08 7.67 -15.7 8.5 -15.25 9.33 -14.79 10.17 -14.34 11 -13.95 : rosso
+  s 25 3.2 -9 -9.25 -8.25 -9.06 -7.5 -9 -6.75 -9.07 -6 -9.28 -5.25 -9.59 -4.5 -9.99 -3.75 -10.44 -3 -10.9 -2.25 -11.34 -1.5 -11.72 -0.75 -12 0 -12.16 0.75 -12.19 1.5 -12.09 2.25 -11.86 3 -11.53 3.75 -11.11 4.5 -10.65 5.25 -10.19 6 -9.76 6.75 -9.41 7.5 -9.15 8.25 -9.02 9 -9.02 : bianco
+  s 25 3.2 -9 -4.75 -8.33 -5 -7.67 -5.35 -7 -5.78 -6.33 -6.24 -5.67 -6.7 -5 -7.11 -4.33 -7.45 -3.67 -7.69 -3 -7.79 -2.33 -7.77 -1.67 -7.61 -1 -7.33 -0.33 -6.96 0.33 -6.52 1 -6.05 1.67 -5.6 2.33 -5.2 3 -4.88 3.67 -4.68 4.33 -4.6 5 -4.66 5.67 -4.85 6.33 -5.15 7 -5.54 : rosso
+
+oggetto bandiere
+  l -3.6 14 -11.7 -12 1.6 : argento
+  p 4 -11.7 -13 -3.7 -11 -4.7 -4 -12.3 -5 : giallo b1.6
+  l 0 14 0 -12 1.6 : argento
+  p 4 0 -13 8 -11 7 -4 -0.6 -5 : verde b1.6
+  l 3.6 14 11.7 -12 1.6 : argento
+  p 4 11.7 -13 19.7 -11 18.7 -4 11.1 -5 : blu b1.6
+
+oggetto benzina = rosso
+  r -11 -14 17 28 2 : $ b2.4
+  r -8 -11 11 8 0 : bianco b1
+  scritta -2.4 -7 0.8 0L : #1a1c24
+  r -13 13 21 3.4 0 : ferro
+  s 6 2 6 -6 11 -4 11 8 14 8 14 -6 11 -11 : nero
+  r 8.6 -13 4.4 4 0 : acciaio
+
+oggetto bicicletta = rosso
+  a -9 6 7 0 360 2 : nero
+  e -9 6 1.4 1.4 : argento
+  a 9 6 7 0 360 2 : nero
+  e 9 6 1.4 1.4 : argento
+  s 5 2 -9 6 -4 -4 6 -4 0 6 -9 6 : $
+  s 2 2 0 6 -5 -7 : $
+  s 3 2 9 6 5 -9 9 -11 : $
+  r -9 -9 7 2.6 0 : nero
+
+oggetto bicipite
+  s 4 7 -14 10 0 10 9 8 8 -6 : pelle
+  e -1 5 7 5.6 : pelle b4
+  e 8 -9 5 5 : pelle b3
+  l -14 13 -6 14 3 : rosso
+
+oggetto biella_rotta
+  r -9 -15 18 11 1.4 : ferro b3
+  r -9 -12.4 18 1 0 : inchiostro b0
+  p 6 -2.4 -5 2.4 -5 3 1 0.6 -0.6 -1 2 -2.6 -0.6 : acciaio
+  p 6 1 6 3 3.6 5 5.6 8.4 4.4 9 10 4 10 : acciaio
+  e 7 12.6 4.6 4.6 : acciaio b2
+  e 7 12.6 2 2 : inchiostro b0
+
+oggetto biglietto = formaggio
+  r -15 -8 30 16 1 : $ b1.6
+  taglia + e -15 0 3 3 e 15 0 3 3
+  scritta 1 0 1.8 GP : #5a1c10
+
+oggetto birillo
+  p 4 -13 14 13 14 13 11 -13 11 : arancio b1
+  p 4 -9 11 9 11 2 -15 -2 -15 : arancio b3
+  p 4 -6.6 3 6.6 3 5 -3 -5 -3 : bianco
+  p 4 -3.6 -8 3.6 -8 2.6 -12 -2.6 -12 : bianco b1.4
+
+oggetto blocchi
+  r -14.4 -12 10.8 7.4 1 : rosso b1.8
+  r -14.4 -9 10.8 1.6 0 : bianco b0 netto
+  r 1.6 -6 10.8 7.4 1 : bianco b1.8
+  r 1.6 -3 10.8 1.6 0 : rosso b0 netto
+  r -13.4 3 10.8 7.4 1 : bianco b1.8
+  r -13.4 6 10.8 1.6 0 : rosso b0 netto
+  r 2.6 8 10.8 7.4 1 : rosso b1.8
+  r 2.6 11 10.8 1.6 0 : bianco b0 netto
+  s 6 1.6 -1 -16 4 -10 -1 -3 -2 3 2 8 -3 16 : giallo
+
+oggetto bocca
+  p 11 -15 -2 -8 -10 -2 -12 0 -10 2 -12 8 -10 15 -2 10 9 3 14 -3 14 -10 9 : rosso b3
+  p 7 -10.4 -2 -5 -6 5 -6 10.4 -2 6 7 0 9.4 -6 7 : inchiostro b0
+  p 6 -8 -4.4 -5 -6 5 -6 8 -4.4 6 -1.4 -6 -1.4 : bianco b0 netto
+  p 4 -5 6 0 3 5 6 0 9 : corallo b1 netto
+
+oggetto botte
+  e 0 0 16 15 : legno b5
+  l -10 -11 -11 11 0.9 : legno_scuro b0 netto
+  l -5 -12.5 -5.5 12.5 0.9 : legno_scuro b0 netto
+  l 0 -14 0 14 0.9 : legno_scuro b0 netto
+  l 5 -12.5 5.5 12.5 0.9 : legno_scuro b0 netto
+  l 10 -11 11 11 0.9 : legno_scuro b0 netto
+  e 0 0 11 10 : inchiostro b0
+  a 0 0 15 0 360 1.8 : acciaio netto
+
+oggetto bottiglia
+  p 8 -5 16 5 16 5 -2 2.4 -7 2.4 -14 -2.4 -14 -2.4 -7 -5 -2 : verde_scuro b3
+  r -2.8 -15 5.6 5 0 : oro
+  r -5 3 10 7 0 : formaggio b1
+  scritta 0 6.4 1 1 : #5a1c10
+
+oggetto bullone = acciaio
+  p 6 -12 -6 -6 -14 6 -14 12 -6 6 2 -6 2 : $ b3
+  e 0 -6 4.4 4.4 : ferro b1.4
+  r -4 2 8 14 0 : argento b2
+  l -4 5 4 3.4 1.1 : ferro b0 netto
+  l -4 8 4 6.4 1.1 : ferro b0 netto
+  l -4 11 4 9.4 1.1 : ferro b0 netto
+  l -4 14 4 12.4 1.1 : ferro b0 netto
+
+oggetto camino
+  r -9 -6 18 22 0 : rosso_scuro
+  r -12 -11 24 6 0 : rosso_scuro b1.6
+  r -7.4 -2 5 4 0 : rosso b1 t-0.6
+  r -1.4 -2 5 4 0 : rosso b1 t-0.6
+  r 4.6 -2 5 4 0 : rosso b1 t-0.6
+  r -9 3 5 4 0 : rosso b1 t-0.6
+  r -3 3 5 4 0 : rosso b1 t-0.6
+  r 3 3 5 4 0 : rosso b1 t-0.6
+  r -7.4 8 5 4 0 : rosso b1 t-0.6
+  r -1.4 8 5 4 0 : rosso b1 t-0.6
+  r 4.6 8 5 4 0 : rosso b1 t-0.6
+  r -9 13 5 4 0 : rosso b1 t-0.6
+  r -3 13 5 4 0 : rosso b1 t-0.6
+  r 3 13 5 4 0 : rosso b1 t-0.6
+  r -6 -12 12 2 0 : inchiostro b0
+
+oggetto candela
+  r -2 -17 4 4 0 : argento
+  p 4 -3 -13 3 -13 4 -3 -4 -3 : bianco
+  r -6 -3 12 5 1 : acciaio
+  r -4 2 8 8 0 : argento
+  r -4 3.4 8 0.9 0 : ferro b0
+  r -4 5.6 8 0.9 0 : ferro b0
+  r -4 7.8 8 0.9 0 : ferro b0
+  l 0 10 0 12 1.6 : acciaio
+  s 3 1.6 3.4 10 3.4 14.4 -1 14.4 : acciaio
+
+oggetto candela_cera
+  r -5 -4 10 20 1 : osso b2.4
+  p 5 -5 -4 -2 -4 -2 3 -3.6 5 -5 3 : bianco b1
+  r -9 14 18 3.6 1 : oro
+  l 0 -4 0 -7 1.2 : inchiostro
+  p 5 0 -19 4 -11 3 -7 -3 -7 -4 -11 : arancio
+  p 4 0 -14 2 -10 0 -7 -2 -10 : giallo b1 netto
+
+oggetto canguro
+  s 3 3 -4 12 -12 14 -17 9 : legno
+  e -2 5 7 8.6 : legno b5
+  p 4 -6 8 4 10 6 16 -4 16.4 : legno
+  s 2 5 3 -1 6 -9 : legno
+  e 8.6 -11 5 3.6 : legno b3
+  p 3 4.4 -13 3.4 -20 7 -14.6 : legno
+  p 3 7.6 -14 8.4 -20 10 -14 : legno
+  l 5 1 10 4 2.4 : legno
+  e 2 6 4 5 : sabbia b2
+  punto 9.4 -12 1 2 : #0c0c12
+
+oggetto carro = arancio
+  r -16 0 20 7 1 : $ b1.6
+  p 5 3 7 3 -8 10 -8 15 0 15 7 : $
+  p 4 5 -5.6 9 -5.6 12.4 0 5 0 : vetro b1
+  s 3 2.4 -3 0 -12 -14 -15 -12 : ferro
+  s 4 1.2 -15 -12 -15 -3 -13 -1 -11.4 -3 : argento
+  r 5 -11 4 3 0 : rosso
+  e -9 8 4.4 4.4 : nero b1.6
+  e -9 8 1.8 1.8 : argento
+  e 9 8 4.4 4.4 : nero b1.6
+  e 9 8 1.8 1.8 : argento
+
+oggetto cartello_p
+  l 0 8 0 20 2.6 : acciaio
+  r -11 -15 22 23 2 : blu b1.6
+  scritta 0 -3.4 3 P : #ffffff
+
+oggetto casco = rosso
+  e 0 -1 14 14 : $ b6
+  taglia r -99 9.4 198 89.6 0
+  r -11 7 19 5 2 : $ b2
+  p 4 -14 -6 3 -6 4 3 -13 3 : inchiostro b0
+  p 4 -14 -5 2 -5 3 2 -13 2 : vetro
+  l -11 -3.4 -6 -3.4 1 : bianco
+  p 4 -6 -14.4 2 -15 6 -7 -1 -7 : bianco b1
+
+oggetto catapulta
+  r -15 6 30 4 0 : legno
+  e -10 12 4 4 : legno_scuro b2
+  e 10 12 4 4 : legno_scuro b2
+  p 3 -3 6 0 -5 3 6 : legno
+  l -13 5 9 -13 2.8 : legno
+  e 11 -14 4.6 3.6 : ferro b2
+  e 11 -17 4 4 : grigio b3
+
+oggetto cavaliere_scacchi = bianco
+  r -10 11 20 5 1 : $ b2
+  p 9 -7 11 -3 2 -9 4 -12 0 -4 -10 -3 -16 2 -11 8 -5 8 11 : $ b4
+  punto -4 -6 2 2 : #14161c
+  s 3 1.2 3 -9 7 -2 6 6 : acciaio b0 netto
+
+oggetto cavalletta
+  p 5 -16 4 -4 -3 9 -4 9 3 -4 5 : lime b3
+  e 11 -2 4.6 4.6 : lime b3
+  s 3 2.2 -3 3 -9 -12 -15 12 : verde
+  l 3 3 5 12 1.6 : verde
+  l 7 3 11 11 1.6 : verde
+  s 2 1 12 -6 17 -13 : verde b0
+  punto 12 -3 2 2 : #0c0c12
+
+oggetto chiodi
+  p 3 -12.53 -6.48 -9.61 -7.79 -2.53 12.05 : argento b1.4
+  p 4 -15.9 -7.17 -7.86 -10.75 -6.8 -8.38 -14.84 -4.8 : acciaio b1
+  p 3 7.57 -12 10.61 -11.02 2.6 8.46 : argento b1.4
+  p 4 5.52 -14.77 13.89 -12.05 13.09 -9.58 4.72 -12.3 : acciaio b1
+  p 3 8.85 1.08 9.94 4.08 -10.34 9.76 : argento b1.4
+  p 4 9.77 -2.24 12.78 6.03 10.34 6.92 7.33 -1.35 : acciaio b1
+
+oggetto ciliegie
+  s 3 1.6 -6 6 -2 -6 6 -14 : verde
+  s 3 1.6 8 8 7 -4 6 -14 : verde
+  p 3 6 -14 15 -16 12 -9 : verde
+  e -7 9 7.4 7.4 : rosso b5
+  e 8 10 7 7 : rosso b5
+  punto -10 5 2 2 : #ffffff
+  punto 5 7 2 2 : #ffffff
+
+oggetto ciminiera
+  r -16 2 32 14 0 : rosso_scuro b1.6
+  p 4 -13 2 -11 -10 -5 -10 -4 2 : grigio
+  p 4 1 2 3 -13 9 -13 11 2 : grigio
+  r -11.4 -8 6.8 2 0 : rosso b0
+  r 2.6 -11 6.8 2 0 : rosso b0
+  r -12 7 4 5 0 : #ffb030 b0 piatto
+  r -5 7 4 5 0 : #ffb030 b0 piatto
+  r 2 7 4 5 0 : #ffb030 b0 piatto
+  r 9 7 4 5 0 : #ffb030 b0 piatto
+  e -8 -14 4 3 : grigio b3
+  e -3 -17 3 2.4 : grigio
+  e 8 -17 4 3 : grigio b3
+
+oggetto cinque = argento
+  r -15 -10 4.6 16 1 : $ b2
+  r -15 -7 4.6 1 0 : inchiostro b0
+  l -12.7 6 -12.7 12 2 : acciaio
+  r -8.6 -10 4.6 16 1 : $ b2
+  r -8.6 -7 4.6 1 0 : inchiostro b0
+  l -6.3 6 -6.3 12 2 : acciaio
+  r -2.2 -10 4.6 16 1 : $ b2
+  r -2.2 -7 4.6 1 0 : inchiostro b0
+  l 0.1 6 0.1 12 2 : acciaio
+  r 4.2 -10 4.6 16 1 : $ b2
+  r 4.2 -7 4.6 1 0 : inchiostro b0
+  l 6.5 6 6.5 12 2 : acciaio
+  r 10.6 -10 4.6 16 1 : $ b2
+  r 10.6 -7 4.6 1 0 : inchiostro b0
+  l 12.9 6 12.9 12 2 : acciaio
+  r -17 11 34 4 0 : ferro
+
+oggetto colla
+  p 4 -9 -2 9 -2 9 15 -9 15 : bianco b3
+  p 4 -6 -2 6 -2 2 -10 -2 -10 : arancio
+  r -1.4 -16 2.8 7 0 : arancio
+  r -9 2 18 8 0 : blu b0 netto
+  scritta 0 6 1 GP : #ffffff
+
+oggetto colonna_antica
+  r -12.6 -5 5.2 17 0 : osso b1.6
+  r -2.6 -5 5.2 17 0 : osso b1.6
+  r 7.4 -5 5.2 17 0 : osso b1.6
+  r -15 12 30 4 0 : osso
+  r -14 -9 28 4 0 : osso
+  p 3 -16 -9 16 -9 0 -17 : osso
+
+oggetto compasso
+  l 0 -10 -8 14 2.4 : argento
+  l 0 -10 8 14 2.4 : argento
+  e 0 -12 3.6 3.6 : oro b2
+  l 0 -15 0 -18 1.8 : acciaio
+  a 0 -10 12 68 112 1.4 : acciaio
+  punto 8 14 1 2 : #20242e
+
+oggetto cric = rosso
+  r -14 11 28 4 0 : ferro
+  l -9 11 8 -6 3.4 : $
+  l 9 11 -8 -6 3.4 : $
+  r -9 -10 18 3.6 0 : acciaio
+  l -16 3 16 3 1.8 : argento
+  e 0 2.6 2.6 2.6 : ferro
+
+oggetto croce_svizzera
+  r -12 -12 24 24 2 : rosso b2
+  r -3 -8.4 6 16.8 0 : bianco b0
+  r -8.4 -3 16.8 6 0 : bianco b0 netto
+
+oggetto cronometro
+  r -2 -17 4 4 0 : argento
+  r -4.4 -18 8.8 2.6 0 : rosso
+  l 9 -10 12 -13 2.6 : argento
+  e 0 2 13.4 13.4 : argento b3
+  e 0 2 10.4 10.4 : bianco b0
+  punto 8.5 1.5 1 1 : #20242e
+  punto 7.29 6 1 1 : #20242e
+  punto 4 9.29 1 1 : #20242e
+  punto -0.5 10.5 1 1 : #20242e
+  punto -5 9.29 1 1 : #20242e
+  punto -8.29 6 1 1 : #20242e
+  punto -9.5 1.5 1 1 : #20242e
+  punto -8.29 -3 1 1 : #20242e
+  punto -5 -6.29 1 1 : #20242e
+  punto -0.5 -7.5 1 1 : #20242e
+  punto 4 -6.29 1 1 : #20242e
+  punto 7.29 -3 1 1 : #20242e
+  l 0 2 5 -4.4 1.4 : rosso b0
+  e 0 2 1.6 1.6 : inchiostro b0
+
+oggetto curva_cartello
+  p 4 0 -16 16 0 0 16 -16 0 : giallo
+  p 4 0 -13.6 13.6 0 0 13.6 -13.6 0 : giallo b0
+  s 3 2.8 -2 8 -2 1 4 -3 : inchiostro b0
+  p 3 2 -8 8.4 -5 3.4 0 : inchiostro b0
+
+oggetto cuscino = corallo
+  p 8 -17 -6 0 -8 17 -6 15 0 17 7 0 9 -17 7 -15 0 : $ b6
+  l -6 1 6 1 1 : rosso_scuro b0
+  e 0 0.6 1.4 1.4 : oro
+
+oggetto deriva
+  s 25 2 -16 9.4 -14.75 8.12 -13.5 6.85 -12.25 5.6 -11 4.38 -9.75 3.21 -8.5 2.08 -7.25 1.02 -6 0.03 -4.75 -0.88 -3.5 -1.71 -2.25 -2.44 -1 -3.08 0.25 -3.61 1.5 -4.03 2.75 -4.33 4 -4.52 5.25 -4.6 6.5 -4.56 7.75 -4.4 9 -4.12 10.25 -3.73 11.5 -3.23 12.75 -2.63 14 -1.92 : inchiostro b0
+  s 25 2 -16 14.6 -14.75 13.32 -13.5 12.05 -12.25 10.8 -11 9.58 -9.75 8.41 -8.5 7.28 -7.25 6.22 -6 5.23 -4.75 4.32 -3.5 3.49 -2.25 2.76 -1 2.12 0.25 1.59 1.5 1.17 2.75 0.87 4 0.68 5.25 0.6 6.5 0.64 7.75 0.8 9 1.08 10.25 1.47 11.5 1.97 12.75 2.57 14 3.28 : inchiostro b0
+  s 25 1.4 -16 14.6 -14.75 14.97 -13.5 15.34 -12.25 15.7 -11 16.04 -9.75 16.36 -8.5 16.64 -7.25 16.9 -6 17.12 -4.75 17.31 -3.5 17.45 -2.25 17.54 -1 17.59 0.25 17.6 1.5 17.55 2.75 17.46 4 17.33 5.25 17.15 6.5 16.93 7.75 16.68 9 16.4 10.25 16.08 11.5 15.74 12.75 15.39 14 15.02 : bianco b0 netto
+
+oggetto domino_fila
+  p 4 -11.07 -11.24 -3.91 -10.49 -6.42 13.38 -13.58 12.62 : bianco b1.4
+  l -11.73 0.75 -5.76 1.38 1 : inchiostro b0 netto
+  punto -7.91 -6.89 2 2 : #14161c
+  punto -9.37 7.03 2 2 : #14161c
+  p 4 2.31 -11.16 9.3 -9.42 3.49 13.87 -3.49 12.13 : bianco b1.4
+  l -0.01 0.63 5.81 2.08 1 : inchiostro b0 netto
+  punto 4.84 -6.41 2 2 : #14161c
+  punto 4.11 -3.5 2 2 : #14161c
+  punto 1.45 7.18 2 2 : #14161c
+  p 4 17.29 -10.15 23.76 -6.99 13.24 14.58 6.76 11.42 : bianco b1.4
+  l 12.56 0.9 17.96 3.53 1 : inchiostro b0 netto
+  punto 18.77 -4.98 2 2 : #14161c
+  punto 17.45 -2.28 2 2 : #14161c
+  punto 16.14 0.42 2 2 : #14161c
+  punto 12.63 7.61 2 2 : #14161c
+
+oggetto drappo = rosso
+  l -11 -16 -11 17 2.4 : argento
+  p 8 -10 -15 -2 -16.4 6 -13 15 -15 15 2 6 5 -2 1.4 -10 3 : $ b2.6
+
+oggetto duna
+  p 5 -20 15 -10 3 -2 -2 8 5 20 15 : sabbia b4
+  p 5 -2 -2 8 5 20 15 4 15 0 7 : cuoio b3 netto
+
+oggetto elmo_romano
+  a 0 -3 14 190 350 5 : rosso b2
+  l -13.52 -6.62 -16.42 -7.4 1 : rosso_scuro b0 netto
+  l -12.24 -9.79 -14.87 -11.24 1 : rosso_scuro b0 netto
+  l -10.24 -12.55 -12.43 -14.59 1 : rosso_scuro b0 netto
+  l -7.62 -14.74 -9.26 -17.26 1 : rosso_scuro b0 netto
+  l -4.56 -16.24 -5.53 -19.07 1 : rosso_scuro b0 netto
+  l -1.22 -16.95 -1.48 -19.94 1 : rosso_scuro b0 netto
+  l 2.19 -16.83 2.66 -19.79 1 : rosso_scuro b0 netto
+  l 5.47 -15.89 6.64 -18.65 1 : rosso_scuro b0 netto
+  l 8.43 -14.18 10.23 -16.58 1 : rosso_scuro b0 netto
+  l 10.88 -11.81 13.21 -13.7 1 : rosso_scuro b0 netto
+  l 12.69 -8.92 15.41 -10.18 1 : rosso_scuro b0 netto
+  l 13.74 -5.67 16.69 -6.24 1 : rosso_scuro b0 netto
+  e 0 0 10.4 10.6 : oro b5
+  taglia r -5.6 3 11.2 14 0
+  r -11 -1.6 22 3.4 0 : oro
+  p 4 -10 2 -5.6 2 -4.6 14 -9 11 : oro b1.6
+  p 4 10 2 5.6 2 4.6 14 9 11 : oro b1.6
+  r -5.6 2 11.2 11 0 : inchiostro b0
+  punto -3.6 5 2 1 : #ffe0a0
+  punto 2 5 2 1 : #ffe0a0
+
+oggetto esplosione
+  p 16 2.54 -14.38 4.62 -7.25 14.25 -9.98 7.71 -1.71 16.45 2.9 6.07 3.87 9.18 13.11 2.16 9.76 -2.66 15.07 -5 7.84 -11.96 8.37 -8.4 1.86 -17.14 -3.02 -6.66 -4.24 -9.58 -13.68 -1.56 -7.03 : rosso b3
+  p 16 1.57 -8.91 2.86 -4.5 8.84 -6.19 4.78 -1.06 10.2 1.8 3.76 2.4 5.69 8.13 1.34 6.05 -1.65 9.34 -3.1 4.86 -7.41 5.19 -5.21 1.15 -10.62 -1.87 -4.13 -2.63 -5.94 -8.48 -0.97 -4.36 : arancio b3
+  e 0 0 4.4 4.4 : giallo b3 t1
+
+oggetto fantasma = ghiaccio
+  + e 0 -3 11 12 r -11 -3 22 16 0 : $ b5
+  p 3 -11 12 -7 17 -3.6 12 : $
+  p 3 -4 12 0 17 4 12 : $
+  p 3 3.6 12 7 17 11 12 : $
+  e -4 -4 2.4 3.4 : inchiostro b0
+  e 4 -4 2.4 3.4 : inchiostro b0
+  e 0 4 2 2.6 : inchiostro b0
+
+oggetto faro
+  e 0 0 14 14 : argento b2.4
+  e 0 0 11 11 : giallo b5 t1
+  e 0 0 4 4 : bianco b0 netto
+  l -7 -7 -7 7 0.9 : formaggio b0 netto
+  l 7 -7 7 7 0.9 : formaggio b0 netto
+  punto -7 -8 3 2 : #ffffff
+
+oggetto faro:rotto
+  e 0 0 14 14 : argento b2.4
+  e 0 0 11 11 : ferro b5
+  e 0 0 4 4 : inchiostro b0 netto
+  s 4 1.4 -10 -5 -3 -2 -5 4 2 10 : ghiaccio b0 netto
+  s 3 1.4 -3 -2 4 -5 10 -3 : ghiaccio b0 netto
+  s 3 1.2 -3 -2 1 3 8 6 : ghiaccio b0 netto
+
+oggetto fascio = formaggio
+  p 4 -6 -3 19 -12 19 12 -6 3 : $ b0
+  e -9 0 8 8 : argento b2
+  e -8 0 5 5 : giallo b3
+
+oggetto finestrino = rosso
+  p 4 -16 6 -9 -10 8 -12 15 6 : nero
+  p 4 -13 4 -7.6 -8 7 -9.6 12.4 4 : vetro b1.4
+  p 6 -13 4 -7.6 -8 1 -9 -3 -3 1 0 -3 4 : #0a0c14 b0 netto
+  r -17 6 33 8 0 : $ b2
+  r 6 9 6 1.8 0 : argento
+
+oggetto fionda
+  s 4 4 0 17 0 4 -8 -6 -9 -14 : legno
+  s 3 4 0 4 8 -6 9 -14 : legno
+  s 4 1.8 -9 -13 -2 -3 3 -3 9 -13 : rosso
+  e 0.4 -4 3.6 3.6 : grigio b3
+
+oggetto flash = bianco
+  p 12 0 -16 3 -4 14 -10 6 1 16 6 4 6 3 16 -3 6 -14 10 -6 1 -16 -5 -4 -4 : $ b3 t1
+
+oggetto forata
+  e 0 -1 14 14 : nero b3
+  p 4 -15 9 15 9 17 15 -17 15 : nero
+  e 0 -1 9 9 : argento b2
+  e 3.17 -5.37 2.4 2.4 : inchiostro b0
+  e 5.14 0.67 2.4 2.4 : inchiostro b0
+  e 0 4.4 2.4 2.4 : inchiostro b0
+  e -5.14 0.67 2.4 2.4 : inchiostro b0
+  e -3.17 -5.37 2.4 2.4 : inchiostro b0
+  e 0 -1 2 2 : acciaio b1.4
+  l 9 -13 14 -18 2 : acciaio
+  e 14.4 -18.4 2.4 1.8 : argento
+
+oggetto formica = rosso_scuro
+  s 3 1.4 -3 2 -9 7 -13.5 14 : inchiostro b0
+  s 3 1 -3 -2 -8.1 -5 -12.6 3 : inchiostro b0
+  s 3 1.4 0 2 0 7 0 14 : inchiostro b0
+  s 3 1 0 -2 0 -5 0 3 : inchiostro b0
+  s 3 1.4 3 2 9 7 13.5 14 : inchiostro b0
+  s 3 1 3 -2 8.1 -5 12.6 3 : inchiostro b0
+  e -10 -1 7 5.4 : $ b4
+  e 0 0 4.4 3.6 : $ b3
+  e 9 -2 5.4 4.6 : $ b3
+  s 3 1.2 11 -6 14 -12 18 -12 : inchiostro b0
+  punto 10 -4 2 2 : #ffffff
+
+oggetto foto
+  r -14 -15 28 30 0 : bianco
+  r -11.4 -12.4 22.8 19 0 : ciano b0
+  r -11.4 1 22.8 5.6 0 : sabbia b0 netto
+  r -11.4 -2 22.8 3 0 : blu b0 netto
+  e 6.6 -8 2.6 2.6 : giallo b0 netto
+  l -4 3 -3 -7 1.6 : marrone b0 netto
+  l -3 -7.6 -10 -7 1.8 : verde b0 netto
+  l -3 -7.6 -8 -10 1.8 : verde b0 netto
+  l -3 -7.6 3 -7 1.8 : verde b0 netto
+  l -3 -7.6 1 -10 1.8 : verde b0 netto
+
+oggetto frecce_strette
+  l -17 0 -6 0 3 : giallo
+  p 3 -7 -5 -1 0 -7 5 : giallo
+  l 17 0 6 0 3 : giallo
+  p 3 7 -5 1 0 7 5 : giallo
+
+oggetto freccia_arco
+  l -1 1 13 -13 2 : legno
+  p 3 -4 4 -2.6 -2 2 2.6 : argento
+  p 4 10 -10 11 -16 16 -18 14.6 -13 : rosso b1
+  p 4 10 -10 16 -11 18 -16 13 -14.6 : rosso b1
+
+oggetto freccia_giu = giallo
+  p 7 -4 -13 4 -13 4 2 11 2 0 14 -11 2 -4 2 : $ b3
+
+oggetto frecciona = verde
+  p 7 -15 -5 2 -5 2 -12 16 0 2 12 2 5 -15 5 : $ b3
+
+oggetto freno
+  e 0 0 14 14 : argento b1.6
+  e 0 0 14 14 : acciaio b1.6
+  punto 11 0 1 1 : #20242e
+  punto 9.53 5.5 1 1 : #20242e
+  punto 5.5 9.53 1 1 : #20242e
+  punto 0 11 1 1 : #20242e
+  punto -5.5 9.53 1 1 : #20242e
+  punto -9.53 5.5 1 1 : #20242e
+  punto -11 0 1 1 : #20242e
+  punto -9.53 -5.5 1 1 : #20242e
+  punto -5.5 -9.53 1 1 : #20242e
+  punto 0 -11 1 1 : #20242e
+  punto 5.5 -9.53 1 1 : #20242e
+  punto 9.53 -5.5 1 1 : #20242e
+  punto 8.11 2.17 1 1 : #20242e
+  punto 5.94 5.94 1 1 : #20242e
+  punto 2.17 8.11 1 1 : #20242e
+  punto -2.17 8.11 1 1 : #20242e
+  punto -5.94 5.94 1 1 : #20242e
+  punto -8.11 2.17 1 1 : #20242e
+  punto -8.11 -2.17 1 1 : #20242e
+  punto -5.94 -5.94 1 1 : #20242e
+  punto -2.17 -8.11 1 1 : #20242e
+  punto 2.17 -8.11 1 1 : #20242e
+  punto 5.94 -5.94 1 1 : #20242e
+  punto 8.11 -2.17 1 1 : #20242e
+  e 0 0 5.6 5.6 : ferro b2
+  punto 0 -3.4 1 1 : #e0e4ea
+  punto 3.23 -1.05 1 1 : #e0e4ea
+  punto 2 2.75 1 1 : #e0e4ea
+  punto -2 2.75 1 1 : #e0e4ea
+  punto -3.23 -1.05 1 1 : #e0e4ea
+  p 9 5 -14 13 -12 17 -4 17 4 13 11 8 8 10 3 10 -4 5 -8 : rosso
+  l 13 -5 13 4 1 : bianco
+
+oggetto freno:caldo
+  e 0 0 14 14 : arancio b1.6
+  e 0 0 14 14 : arancio b1.6
+  punto 11 0 1 1 : #7a1808
+  punto 9.53 5.5 1 1 : #7a1808
+  punto 5.5 9.53 1 1 : #7a1808
+  punto 0 11 1 1 : #7a1808
+  punto -5.5 9.53 1 1 : #7a1808
+  punto -9.53 5.5 1 1 : #7a1808
+  punto -11 0 1 1 : #7a1808
+  punto -9.53 -5.5 1 1 : #7a1808
+  punto -5.5 -9.53 1 1 : #7a1808
+  punto 0 -11 1 1 : #7a1808
+  punto 5.5 -9.53 1 1 : #7a1808
+  punto 9.53 -5.5 1 1 : #7a1808
+  punto 8.11 2.17 1 1 : #7a1808
+  punto 5.94 5.94 1 1 : #7a1808
+  punto 2.17 8.11 1 1 : #7a1808
+  punto -2.17 8.11 1 1 : #7a1808
+  punto -5.94 5.94 1 1 : #7a1808
+  punto -8.11 2.17 1 1 : #7a1808
+  punto -8.11 -2.17 1 1 : #7a1808
+  punto -5.94 -5.94 1 1 : #7a1808
+  punto -2.17 -8.11 1 1 : #7a1808
+  punto 2.17 -8.11 1 1 : #7a1808
+  punto 5.94 -5.94 1 1 : #7a1808
+  punto 8.11 -2.17 1 1 : #7a1808
+  e 0 0 5.6 5.6 : ferro b2
+  punto 0 -3.4 1 1 : #e0e4ea
+  punto 3.23 -1.05 1 1 : #e0e4ea
+  punto 2 2.75 1 1 : #e0e4ea
+  punto -2 2.75 1 1 : #e0e4ea
+  punto -3.23 -1.05 1 1 : #e0e4ea
+  p 9 5 -14 13 -12 17 -4 17 4 13 11 8 8 10 3 10 -4 5 -8 : rosso
+  l 13 -5 13 4 1 : bianco
+
+oggetto freno_a_mano = argento
+  p 4 -14 12 12 12 14 16 -16 16 : ferro
+  l -9 11 5 -7 3.6 : $
+  l 3 -4 11 -14 6 : nero
+  punto 12 -16 2 2 : #e83020
+  a -9 11 8 250 340 1.6 : acciaio
+
+oggetto fumo = grigio
+  e -6 9 5 5 : $
+  e 2 6 6 6 : $ b5
+  e -3 0 6.6 6.6 : $ b5
+  e 5 -3 6 6 : $ b5
+  e -4 -9 5.6 5.6 : $ b5
+  e 4 -12 4.6 4.6 : $
+
+oggetto fune
+  l -20 9 20 9 2 : formaggio
+  l -19 9 -19 20 2 : legno
+  l 19 9 19 20 2 : legno
+
+oggetto galleria
+  p 7 -18 15 -18 -4 -12 -13 0 -16 12 -13 18 -4 18 15 : marrone b4
+  a 0 3 11 180 360 3.6 : argento
+  r -12.8 3 3.6 12 0 : argento
+  r 9.2 3 3.6 12 0 : argento
+  + * e 0 3 9.2 9.2 r -99 -99 198 102 0 r -9.2 2.6 18.4 12.6 0 : #080a12 b0 netto
+  p 4 -7 15 7 15 1.4 4 -1.4 4 : ferro b0 netto
+  p 4 -0.7 14 0.7 14 0.2 6 -0.2 6 : #f8e8a0 b0 netto
+  punto -4 0 2 1 : #fff0a0
+  punto 3 0 2 1 : #fff0a0
+
+oggetto galleria:neve
+  p 7 -18 15 -18 -4 -12 -13 0 -16 12 -13 18 -4 18 15 : bianco b4
+  a 0 3 11 180 360 3.6 : argento
+  r -12.8 3 3.6 12 0 : argento
+  r 9.2 3 3.6 12 0 : argento
+  + * e 0 3 9.2 9.2 r -99 -99 198 102 0 r -9.2 2.6 18.4 12.6 0 : #080a12 b0 netto
+  p 4 -7 15 7 15 1.4 4 -1.4 4 : ferro b0 netto
+  p 4 -0.7 14 0.7 14 0.2 6 -0.2 6 : #f8e8a0 b0 netto
+  punto -4 0 2 1 : #fff0a0
+  punto 3 0 2 1 : #fff0a0
+
+oggetto gambero = arancio
+  e -9 -6 6.4 5.5 : $ b3
+  e -4 2 6 5.16 : $ b3
+  e 2 7 5.4 4.64 : $ b3
+  e 8 7 4.4 3.78 : $ b3
+  e 12 3 3.4 2.92 : $ b3
+  p 4 12 1 19 -5 17 2 20 4 : $
+  s 3 1.2 -13 -9 -17 -16 -10 -18 : rosso b0
+  s 3 1.2 -11 -11 -8 -17 2 -17 : rosso b0
+  punto -12 -8 2 2 : #0c0c12
+  l -6 8 -8 14 1.4 : rosso
+  l -1 8 -3 14 1.4 : rosso
+  l 4 8 2 14 1.4 : rosso
+
+oggetto gatto_nero
+  p 6 -9 16 -7 3 -3 -2 4 -2 8 4 9 16 : nero b4
+  e 0 -7 8 7 : nero b4
+  p 3 -7 -10 -7 -18 -1 -13 : nero
+  p 3 7 -10 7 -18 1 -13 : nero
+  s 3 2.6 8 14 15 12 15 3 : nero
+  punto -4 -8 2 3 : #c8f060
+  punto 2 -8 2 3 : #c8f060
+  punto -1 -4 2 1 : #f08a94
+
+oggetto giaguaro
+  p 10 -14 -10 -9 -13 -6 -9 6 -9 9 -13 14 -10 13 2 7 12 -7 12 -13 2 : oro b5
+  p 5 -7 3 0 0 7 3 5 10 -5 10 : osso b3
+  e -6 -3 3 2.2 : lime b1
+  r -6.5 -5 1.2 4 0 : inchiostro b0
+  e 6 -3 3 2.2 : lime b1
+  r 5.5 -5 1.2 4 0 : inchiostro b0
+  p 3 -2.6 2 2.6 2 0 5 : rosso_scuro
+  s 3 1.2 -4 8 0 6 4 8 : inchiostro b0
+  p 3 -3.4 8 -2 8 -2.6 11.6 : bianco b0
+  p 3 3.4 8 2 8 2.6 11.6 : bianco b0
+  punto -9 0 2 1 : #5a2c10
+  punto 9 0 2 1 : #5a2c10
+  punto -4 -8 2 1 : #5a2c10
+  punto 4 -8 2 1 : #5a2c10
+  punto 0 -6 2 1 : #5a2c10
+  punto -10 -6 2 1 : #5a2c10
+  punto 10 -6 2 1 : #5a2c10
+
+oggetto giostra
+  p 3 -16 -5 16 -5 0 -17 : rosso b3
+  p 3 -8 -5 -2 -5 0 -17 : bianco b0 netto
+  p 3 2 -5 8 -5 0 -17 : bianco b0 netto
+  r -16 -5 32 3 0 : oro
+  r -1.4 -2 2.8 15 0 : oro
+  r -15 13 30 4 0 : oro
+  l -10 -2 -10 13 1.2 : argento
+  e -10 4 5 2.6 : bianco b2
+  p 3 -14 4 -17 -1 -13 1 : bianco
+  l 9 -2 9 13 1.2 : argento
+  e 9 6 5 2.6 : bianco b2
+  p 3 5 6 2 1 6 3 : bianco
+
+oggetto goccia = ciano
+  p 5 0 -17 7 -3 9 4 -9 4 -7 -3 : $ b4
+  e 0 4 9.4 9.4 : $ b6
+  punto -5 2 2 4 : #ffffff
+
+oggetto gomme_segni
+  a -4 14 16 200 330 3 : inchiostro b0
+  a -4 14 10 200 330 3 : inchiostro b0
+
+oggetto gradone
+  r -17 6 12 9 0 : argento b1.6
+  r -6 -3 12 18 0 : oro b1.6
+  r 5 9 12 6 0 : rame b1.6
+  scritta 0 3 1.6 1 : #5a2c10
+  scritta -11 11 1 2 : #20242e
+  scritta 11 12.4 0.9 3 : #401808
+
+oggetto graffi
+  l -14 -7 12 -11 1.8 : rosso b0
+  l -11 0 14 -4 1.8 : rosso b0
+  l -8 7 16 3 1.8 : rosso b0
+  l -10 0 9 -3 1 : bianco b0 netto
+
+oggetto grattacieli
+  r -15 -3 9 19 0 : navy
+  punto -13.4 -0.6 1 2 : #6a88b0
+  punto -13.4 3.4 1 2 : #ffe080
+  punto -10.2 3.4 1 2 : #ffe080
+  punto -13.4 7.4 1 2 : #ffe080
+  punto -10.2 7.4 1 2 : #6a88b0
+  punto -10.2 11.4 1 2 : #ffe080
+  r 5 -8 10 24 0 : ardesia
+  punto 6.6 -5.6 1 2 : #6a88b0
+  punto 6.6 -1.6 1 2 : #ffe080
+  punto 9.8 -1.6 1 2 : #ffe080
+  punto 6.6 2.4 1 2 : #ffe080
+  punto 9.8 2.4 1 2 : #6a88b0
+  punto 9.8 6.4 1 2 : #ffe080
+  punto 6.6 10.4 1 2 : #ffe080
+  r -7 -16 12 32 0 : acciaio
+  punto -5.4 -13.6 1 2 : #6a88b0
+  punto 1 -13.6 1 2 : #ffe080
+  punto -5.4 -9.6 1 2 : #ffe080
+  punto -2.2 -9.6 1 2 : #ffe080
+  punto -5.4 -5.6 1 2 : #ffe080
+  punto -2.2 -5.6 1 2 : #6a88b0
+  punto 1 -5.6 1 2 : #ffe080
+  punto -2.2 -1.6 1 2 : #ffe080
+  punto 1 -1.6 1 2 : #ffe080
+  punto -5.4 2.4 1 2 : #ffe080
+  punto 1 2.4 1 2 : #6a88b0
+  punto -5.4 6.4 1 2 : #ffe080
+  punto -2.2 6.4 1 2 : #6a88b0
+  punto -5.4 10.4 1 2 : #6a88b0
+  punto -2.2 10.4 1 2 : #ffe080
+  punto 1 10.4 1 2 : #ffe080
+  l -1 -16 -1 -20 1 : rosso
+
+oggetto griglia
+  r -13 -13 26 26 4 : ferro b2
+  l -7 -7.5 -7 7.5 2.2 : inchiostro b0
+  l 0 -7.5 0 7.5 2.2 : inchiostro b0
+  l 7 -7.5 7 7.5 2.2 : inchiostro b0
+  l -7 0 7 0 2.2 : inchiostro b0 netto
+  e -7 -7.5 3.6 3.6 : rosso b2.4
+  punto -8 -9.5 1 1 : #ffffff
+
+oggetto griglia:4
+  r -13 -13 26 26 4 : ferro b2
+  l -7 -7.5 -7 7.5 2.2 : inchiostro b0
+  l 0 -7.5 0 7.5 2.2 : inchiostro b0
+  l 7 -7.5 7 7.5 2.2 : inchiostro b0
+  l -7 0 7 0 2.2 : inchiostro b0 netto
+  e 0 7.5 3.6 3.6 : rosso b2.4
+  punto -1 5.5 1 1 : #ffffff
+
+oggetto griglia:5
+  r -13 -13 26 26 4 : ferro b2
+  l -7 -7.5 -7 7.5 2.2 : inchiostro b0
+  l 0 -7.5 0 7.5 2.2 : inchiostro b0
+  l 7 -7.5 7 7.5 2.2 : inchiostro b0
+  l -7 0 7 0 2.2 : inchiostro b0 netto
+  e 7 -7.5 3.6 3.6 : rosso b2.4
+  punto 6 -9.5 1 1 : #ffffff
+
+oggetto guardrail
+  r -12.6 -2 3.2 16 0 : ferro
+  r -1.6 -2 3.2 16 0 : ferro
+  r 9.4 -2 3.2 16 0 : ferro
+  r -18 -9 36 5 1 : argento b2.4
+  r -18 -3 36 5 1 : argento b2.4
+  punto -11 -7 2 2 : #e83020
+  punto 0 -7 2 2 : #e83020
+  punto 11 -7 2 2 : #e83020
+
+oggetto ingranaggi
+  e 3.6 -4 2 2 : oro b1
+  e 1.35 2.17 2 2 : oro b1
+  e -4.33 5.45 2 2 : oro b1
+  e -10.8 4.31 2 2 : oro b1
+  e -15.02 -0.72 2 2 : oro b1
+  e -15.02 -7.28 2 2 : oro b1
+  e -10.8 -12.31 2 2 : oro b1
+  e -4.33 -13.45 2 2 : oro b1
+  e 1.35 -10.17 2 2 : oro b1
+  e -6 -4 8 8 : oro b3
+  e -6 -4 2.8 2.8 : inchiostro b0
+  e 16.6 6 2 2 : acciaio b1
+  e 14.37 11.37 2 2 : acciaio b1
+  e 9 13.6 2 2 : acciaio b1
+  e 3.63 11.37 2 2 : acciaio b1
+  e 1.4 6 2 2 : acciaio b1
+  e 3.63 0.63 2 2 : acciaio b1
+  e 9 -1.6 2 2 : acciaio b1
+  e 14.37 0.63 2 2 : acciaio b1
+  e 9 6 6 6 : acciaio b3
+  e 9 6 2.1 2.1 : inchiostro b0
+
+oggetto lapide_tempo
+  + e 0 -6 13 11 r -13 -6 26 21 0 : grigio b3
+  scritta 0 -5 1.4 1:23 : #20242e
+  l -8 2 8 2 1 : ferro b0 netto
+  l -6 6 6 6 1 : ferro b0 netto
+  l 5 17 13 7 2 : acciaio
+
+oggetto latte
+  p 8 -6 16 6 16 6 -1 3 -6 3 -12 -3 -12 -3 -6 -6 -1 : ghiaccio b1.6
+  p 4 -5 15 5 15 5 1 -5 1 : bianco netto
+  r -3.8 -15 7.6 4 1 : rosso
+  r -4 5 8 5 0 : blu b0 netto
+
+oggetto lavatrice
+  r -13 -16 26 32 2 : bianco b2
+  r -11 -14 22 5 0 : argento b1
+  e 7 -11.6 1.8 1.8 : acciaio
+  punto -9 -13 2 2 : #40c860
+  punto -5 -13 2 2 : #e83020
+  e 0 3 9.6 9.6 : argento b2
+  e 0 3 7.2 7.2 : blu b3
+  s 25 1.5 1.5 3 1.62 3.49 1.57 4.04 1.33 4.59 0.89 5.08 0.28 5.44 -0.47 5.61 -1.29 5.53 -2.1 5.19 -2.8 4.59 -3.33 3.76 -3.6 2.76 -3.56 1.67 -3.18 0.58 -2.46 -0.38 -1.45 -1.13 -0.21 -1.56 1.16 -1.62 2.53 -1.25 3.79 -0.47 4.8 0.68 5.46 2.13 5.67 3.76 5.38 5.44 4.6 7.01 : ghiaccio b0 netto
+
+oggetto leva = nero
+  p 4 -11 14 -8 5 8 5 11 14 : nero
+  e 0 7 7 2.6 : ferro b1.4
+  l 0 7 3 -7 2.6 : argento
+  e 3.4 -9 5.6 5.6 : $ b4
+  punto 1.4 -11.6 2 1 : #ffffff
+
+oggetto lima = rosso
+  p 5 -16 -3 6 -3 6 3 -16 3 -18 0 : acciaio b1.6
+  r 6 -3.6 11 7.2 2 : $ b2.4
+  l -15 -2.6 -13 2.6 0.7 : ferro b0 netto
+  l -13 -2.6 -11 2.6 0.7 : ferro b0 netto
+  l -11 -2.6 -9 2.6 0.7 : ferro b0 netto
+  l -9 -2.6 -7 2.6 0.7 : ferro b0 netto
+  l -7 -2.6 -5 2.6 0.7 : ferro b0 netto
+  l -5 -2.6 -3 2.6 0.7 : ferro b0 netto
+  l -3 -2.6 -1 2.6 0.7 : ferro b0 netto
+  l -1 -2.6 1 2.6 0.7 : ferro b0 netto
+  l 1 -2.6 3 2.6 0.7 : ferro b0 netto
+  l 3 -2.6 5 2.6 0.7 : ferro b0 netto
+  l 5 -2.6 7 2.6 0.7 : ferro b0 netto
+
+oggetto limite
+  e 0 0 15 15 : rosso b2
+  e 0 0 11.4 11.4 : bianco b0
+  scritta 0 0.4 2 90 : #14161c
+
+oggetto limite:200
+  e 0 0 15 15 : rosso b2
+  e 0 0 11.4 11.4 : bianco b0
+  scritta 0 0.4 2 200 : #14161c
+
+oggetto loop = grigio
+  s 3 5 -18 14 -6 14 2 13 : $ b1.4
+  a 0 -1 12.4 0 360 5.4 : $ b1.6
+  a 0 -1 12.4 0 360 1 : #f8f0c8 b0 netto
+  s 3 5 -3 13 6 14.4 18 14 : $ b1.4
+  l -17 14 -5 14 0.8 : #f8f0c8 b0 netto
+  l 7 14.2 17 14 0.8 : #f8f0c8 b0 netto
+  a 0 -1 15.4 0 360 1.2 : rosso netto
+
+oggetto lumaca
+  s 4 5 -15 13 10 13 14 6 15 -1 : sabbia
+  e -3 3 10 10 : arancio b5
+  a -3 3 6 20 330 1.6 : marrone b0 netto
+  a -3 3 2.6 150 440 1.4 : marrone b0 netto
+  l 14 -2 11 -9 1.4 : sabbia
+  l 16 -2 18 -9 1.4 : sabbia
+  punto 10 -11 2 2 : #14161c
+  punto 17 -11 2 2 : #14161c
+
+oggetto macchia = inchiostro
+  e 0 0 7 7 : $ b3
+  e -7 3 3.6 3.6 : $ b3
+  e 6 5 4 4 : $ b3
+  e 3 -7 3 3 : $
+  e -6 -6 2.4 2.4 : $
+  e 10 -3 2 2 : $
+
+oggetto manichino
+  p 4 -13 17 -10 7 10 7 13 17 : giallo b3
+  r -3 3 6 6 0 : nero
+  e 0 -5 10 11 : giallo b5
+  e -5 -6 2 2 : inchiostro b0
+  e 5 -6 2 2 : inchiostro b0
+  l -4 1 4 1 1.2 : inchiostro b0
+  e 0 -12 2.8 2.8 : bianco b0
+  * e 0 -12 2.8 2.8 + * r -99 -99 99 198 0 r -99 -99 198 87 0 * r 0 -99 99 198 0 r -99 -12 198 111 0 : #101218 b0 netto
+  e 0 12.6 3 3 : bianco b0
+  * e 0 12.6 3 3 + * r -99 -99 99 198 0 r -99 -99 198 111.6 0 * r 0 -99 99 198 0 r -99 12.6 198 86.4 0 : #101218 b0 netto
+
+oggetto mano_guanto
+  p 15 -9 16 -9 4 -13 -3 -10 -5 -6 1 -7 -12 -3 -13 -1 -3 0 -15 4 -15 4 -3 7 -12 11 -11 9 5 8 16 : formaggio b3
+  r -10 11 19 5 0 : rosso_scuro
+
+oggetto marchio
+  e 0 0 12 14 : oro b2
+  e 0 0 9.6 11.6 : rosso_scuro b3
+  scritta 0 0 2.4 V : #fff6c8
+
+oggetto mattoncini
+  r -15 5 14 9 0 : rosso b1.6
+  r -13 2 4 3 0 : rosso b1
+  r -7 2 4 3 0 : rosso b1
+  r 1 5 14 9 0 : blu b1.6
+  r 3 2 4 3 0 : blu b1
+  r 9 2 4 3 0 : blu b1
+  r -7 -5 14 9 0 : giallo b1.6
+  r -5 -8 4 3 0 : giallo b1
+  r 1 -8 4 3 0 : giallo b1
+
+oggetto mattone_pista
+  p 4 -16 4 0 -4 16 4 0 12 : verde b1
+  p 4 -16 4 0 12 0 16 -16 8 : marrone b1
+  p 4 16 4 0 12 0 16 16 8 : legno_scuro b1
+  p 4 -10 1 -5 -1.6 11 6.4 6 9 : ferro b0
+  l -7 0 8 7.4 0.9 : #f4f0dc b0 netto
+
+oggetto mattoni_soffitto
+  r -99 -99 198 90 0 : marrone
+  r -22 -17 7 3.4 0 : rosso b1
+  r -26 -13 7 3.4 0 : rosso b1
+  r -14 -17 7 3.4 0 : rosso b1
+  r -18 -13 7 3.4 0 : rosso b1
+  r -6 -17 7 3.4 0 : rosso b1
+  r -10 -13 7 3.4 0 : rosso b1
+  r 2 -17 7 3.4 0 : rosso b1
+  r -2 -13 7 3.4 0 : rosso b1
+  r 10 -17 7 3.4 0 : rosso b1
+  r 6 -13 7 3.4 0 : rosso b1
+  r 18 -17 7 3.4 0 : rosso b1
+  r 14 -13 7 3.4 0 : rosso b1
+
+oggetto medaglie_fila
+  p 4 -14 -10 -6 -10 -8.4 2 -11.6 2 : rosso b1.4
+  e -10 6 5.4 5.4 : oro b2
+  scritta -10 6 0.9 1 : #5a2c10
+  p 4 -4 -16 4 -16 1.6 -4 -1.6 -4 : rosso b1.4
+  e 0 0 5.4 5.4 : oro b2
+  scritta 0 0 0.9 1 : #5a2c10
+  p 4 6 -10 14 -10 11.6 2 8.4 2 : rosso b1.4
+  e 10 6 5.4 5.4 : oro b2
+  scritta 10 6 0.9 1 : #5a2c10
+
+oggetto mensola
+  r -17 6 34 4 0 : legno b1.6
+  p 3 -12 10 -8 10 -12 16 : legno_scuro
+  p 3 12 10 8 10 12 16 : legno_scuro
+
+oggetto meteorite
+  p 5 -2 -2 8 -19 19 -18 18 -8 4 4 : arancio b4
+  p 5 0 0 9 -13 16 -13 13 -5 4 4 : giallo b3 netto
+  e -4 5 10 10 : marrone b5
+  e -7 3 2.4 2 : legno_scuro b0 netto
+  e -1 9 3 2.4 : legno_scuro b0 netto
+  e 0 2 1.6 1.4 : legno_scuro b0 netto
+
+oggetto metro
+  r -14 -9 18 18 4 : giallo b3
+  e -5 0 5 5 : nero b2
+  r -6 5 23 5 0 : formaggio b1
+  l -4 5 -4 7 0.8 : inchiostro b0 netto
+  l -1 5 -1 8 0.8 : inchiostro b0 netto
+  l 2 5 2 7 0.8 : inchiostro b0 netto
+  l 5 5 5 8 0.8 : inchiostro b0 netto
+  l 8 5 8 7 0.8 : inchiostro b0 netto
+  l 11 5 11 8 0.8 : inchiostro b0 netto
+  l 14 5 14 7 0.8 : inchiostro b0 netto
+  r 16 4 2 8 0 : acciaio
+
+oggetto metronomo
+  p 4 -11 16 -5 -16 5 -16 11 16 : legno b3
+  p 4 -6.4 9 -3 -11 3 -11 6.4 9 : formaggio b0
+  l 0 8 7 -13 1.6 : acciaio
+  r 2.4 -7 5 5 0 : oro
+  r -10 10 20 6 0 : legno_scuro
+
+oggetto molla = rosso
+  l 0 -15 0 15 3 : acciaio
+  r -7 -14 14 3 0 : ferro
+  r -7 9 14 3 0 : ferro
+  e 0 -15.4 2.6 2.6 : argento b1.4
+  e 0 15 2.8 2.8 : argento b1.4
+  l -7 -8 7 -7.6 2.6 : $
+  l -7 -4 7 -3.6 2.6 : $
+  l -7 0 7 0.4 2.6 : $
+  l -7 4 7 4.4 2.6 : $
+  l -7 8 7 8.4 2.6 : $
+
+oggetto mosca
+  e 0 2 6 8 : nero b4
+  e -7 -1 7 4 : ghiaccio b1
+  e 7 -1 7 4 : ghiaccio b1
+  e 0 -8 5 4 : nero b3
+  e -3 -9 2.4 2.4 : rosso b2
+  e 3 -9 2.4 2.4 : rosso b2
+
+oggetto motore = rosso
+  p 4 -13 2 13 2 10 14 -10 14 : ferro
+  p 4 -15 -8 -5 -13 -1 1 -11 4 : $
+  p 4 15 -8 5 -13 1 1 11 4 : $
+  l -12.6 -7 -9.6 1.6 1.2 : rosso_scuro
+  l 12.6 -7 9.6 1.6 1.2 : rosso_scuro
+  l -9.2 -8.6 -6.2 0.6 1.2 : rosso_scuro
+  l 9.2 -8.6 6.2 0.6 1.2 : rosso_scuro
+  l -5.8 -10.2 -2.8 -0.4 1.2 : rosso_scuro
+  l 5.8 -10.2 2.8 -0.4 1.2 : rosso_scuro
+  r -5 -17 10 6 2 : argento b2
+  e 0 8 4.4 4.4 : acciaio b2
+  e 0 8 1.8 1.8 : inchiostro b0
+
+oggetto moviola = verde
+  p 3 -9 -13 -9 13 12 0 : $ b3
+
+oggetto mulino
+  p 4 -6 16 6 16 4 -5 -4 -5 : bianco b3
+  p 3 -5 -4 5 -4 0 -11 : rosso
+  r -1.8 8 3.6 8 0 : legno_scuro
+  p 4 0 -6 13.24 1.04 15.15 4.1 1.7 -3.29 : sabbia b1
+  l 0 -6 13.24 1.04 1.4 : legno_scuro
+  p 4 0 -6 -7.04 7.24 -10.1 9.15 -2.71 -4.3 : sabbia b1
+  l 0 -6 -7.04 7.24 1.4 : legno_scuro
+  p 4 0 -6 -13.24 -13.04 -15.15 -16.1 -1.7 -8.71 : sabbia b1
+  l 0 -6 -13.24 -13.04 1.4 : legno_scuro
+  p 4 0 -6 7.04 -19.24 10.1 -21.15 2.71 -7.7 : sabbia b1
+  l 0 -6 7.04 -19.24 1.4 : legno_scuro
+  e 0 -6 1.8 1.8 : ferro
+
+oggetto mulo
+  p 6 -6 16 -8 2 -4 -4 6 -4 10 2 10 16 : grigio b4
+  p 6 -3 -3 -9 4 -12 11 -7 14 -1 9 5 0 : grigio b4
+  p 3 0 -5 -6 -19 2 -12 : grigio
+  p 3 5 -5 8 -19 9 -8 : grigio
+  p 4 3 -6 8 -6 12 4 9 6 : inchiostro b1
+  e -9.4 11 3.6 3.4 : osso b2
+  punto -3 1 2 2 : #0c0c12
+  punto -11 10 1 1 : #20242e
+  l -13 15 -6 16 1.2 : rosso_scuro b0
+
+oggetto muraglia
+  p 10 -20 14 -14 2 -4 6 6 -6 20 2 20 9 7 1 -4 13 -13 9 -17 16 : osso
+  r -18 -6 8 12 0 : osso b1.6
+  r 2 -15 9 13 0 : osso b1.6
+  r -18 -9 2 3 0 : osso b0
+  r -15 -9 2 3 0 : osso b0
+  r -12 -9 2 3 0 : osso b0
+  r 2 -18 2 3 0 : osso b0
+  r 5.4 -18 2 3 0 : osso b0
+  r 8.8 -18 2 3 0 : osso b0
+  r -15.4 -2 2.4 4 0 : inchiostro b0
+  r 5.4 -10 2.6 4 0 : inchiostro b0
+
+oggetto nebbia = grigio
+  l -10 -9 14 -9 3.2 : $
+  l -18 -3 12 -3 3.2 : $
+  l -12 3 18 3 3.2 : $
+  l -18 9 8 9 3.2 : $
+
+oggetto neve_suolo
+  r -99 8 198 91 0 : bianco b3
+
+oggetto officina
+  l -10 12 8 -6 4 : argento
+  a 11 -9 5.4 -20 250 4 : argento
+  a -13 15 4 150 60 3.4 : argento
+
+oggetto oliatore
+  p 4 -13 14 -10 2 4 2 7 14 : acciaio b4
+  p 3 -7 2 -3 -6 0 2 : acciaio
+  s 3 1.8 -3 -5 6 -12 16 -14 : argento
+  s 3 2 -10 4 -17 6 -14 12 : acciaio
+  e 17 -7 2 3 : formaggio b2
+
+oggetto ombra
+  e 0 0 14 2.6 : inchiostro b0
+
+oggetto ombrellone
+  r -99 9 198 90 0 : sabbia b3
+  l -2 -10 5 13 1.8 : legno
+  p 7 -19 -2 -12 -13 -3 -16 8 -14 17 -4 5 -6 -7 -4 : rosso b3
+  p 4 -7 -4 -8 -15 -3 -16 5 -6 : bianco netto
+  e 12 12 4 2 : blu b1
+
+oggetto onda_segnale = giallo
+  a 0 8 5 215 325 2.2 : $ b0
+  a 0 8 10 215 325 2.2 : $ b0
+  a 0 8 15 215 325 2.2 : $ b0
+
+oggetto onda_urto
+  a 12 0 14 120 240 1.6 : ghiaccio b0
+  a 5 0 14 120 240 1.6 : ghiaccio b0
+  a -2 0 14 120 240 1.6 : ghiaccio b0
+
+oggetto pad = nero
+  p 10 -15 -6 -9 -9 9 -9 15 -6 18 9 14 13 8 6 -8 6 -14 13 -18 9 : $ b4
+  e -6 2.4 3.4 3.4 : ferro b1.6
+  e 6 2.4 3.4 3.4 : ferro b1.6
+  r -13 -4 6 2 0 : argento b0
+  r -11 -6 2 6 0 : argento b0
+  punto 9 -7 2 2 : #ffd040
+  punto 12 -4 2 2 : #e83020
+  punto 9 -1 2 2 : #40c860
+  punto 6 -4 2 2 : #4c92f0
+
+oggetto palla = argento
+  e 0 0 9 9 : $ b7
+  punto -4 -5 2 2 : #ffffff
+
+oggetto palla8
+  e 0 0 14 14 : nero b10
+  e 0 -1 6.4 6.4 : bianco b0 netto
+  scritta 0.4 -1 1.6 8 : #101218
+  punto -8 -9 3 2 : #ffffff
+
+oggetto palla_demolizione
+  s 2 1.6 12 -18 4 -4 : argento
+  e 0 5 10.6 10.6 : ferro b7
+  r 1 -7 5 4 0 : acciaio
+  punto -5 0 2 2 : #ffffff
+  p 3 -18 16 -10 11 -6 16 : rosso_scuro b1
+  p 3 6 16 12 10 18 16 : rosso_scuro b1
+
+oggetto palombaro
+  p 4 -14 17 -10 8 10 8 14 17 : rame b3
+  e 0 -2 12 12 : rame b6
+  e 0 -2 7 7 : oro b2
+  e 0 -2 5.2 5.2 : vetro b2
+  punto 5.7 -2.5 1 1 : #4a2008
+  punto 3.88 1.88 1 1 : #4a2008
+  punto -0.5 3.7 1 1 : #4a2008
+  punto -4.88 1.88 1 1 : #4a2008
+  punto -6.7 -2.5 1 1 : #4a2008
+  punto -4.88 -6.88 1 1 : #4a2008
+  punto -0.5 -8.7 1 1 : #4a2008
+  punto 3.88 -6.88 1 1 : #4a2008
+  r -15 -5 4 6 0 : oro
+  r 11 -5 4 6 0 : oro
+  punto 8 -15 2 2 : #bce6ff
+  punto 12 -18 1 1 : #bce6ff
+
+oggetto papera
+  p 9 -16 2 -19 -3 -9 0 4 -1 9 3 8 9 1 13 -9 12 -15 8 : giallo b5
+  e 8 -7 7.4 7 : giallo b5
+  p 4 14 -8 20 -6 19 -3 13 -3 : arancio b1.4
+  punto 9 -10 2 3 : #181820
+  a -3 3 6 10 150 1.6 : arancio b0 netto
+
+oggetto parabolica
+  a 0 16 20 186 354 9 : ferro b1.4
+  a 0 16 24.6 186 354 1.6 : rosso
+  a 0 16 20 186 354 1 : #f8f0c8 b0 netto
+  a 0 16 15.4 186 354 1.4 : bianco
+
+oggetto paracadute = rosso
+  * e 0 -4 15 12 r -99 -99 198 96 0 : $ b5
+  * e -5.4 -4 2.6 11.6 r -99 -99 198 96 0 : bianco
+  * e 0 -4 2.6 11.6 r -99 -99 198 96 0 : bianco
+  * e 5.4 -4 2.6 11.6 r -99 -99 198 96 0 : bianco
+  l -14 -3.4 0 11 0.9 : argento b0
+  l -5 -3.4 0 11 0.9 : argento b0
+  l 5 -3.4 0 11 0.9 : argento b0
+  l 14 -3.4 0 11 0.9 : argento b0
+  r -4 9 8 7 0 : legno
+
+oggetto parafango = rosso
+  p 11 -17 2 -12 -8 6 -9 17 -3 17 8 11 8 9 1 2 -2 -5 1 -8 8 -17 8 : $ b3
+  l -12 -4 5 -6 1.2 : bianco b0 netto
+  p 4 12 -1 16 1 16 4 12 3 : giallo b1
+
+oggetto pedaliera
+  l -10 -14 -9 -3 2 : ferro
+  r -13.4 -4 7.4 12 1.4 : acciaio
+  r -12 -1.6 4.6 1.2 0 : nero b0
+  r -12 1.8 4.6 1.2 0 : nero b0
+  r -12 5.2 4.6 1.2 0 : nero b0
+  l 0 -14 1 -3 2 : ferro
+  r -3.4 -4 7.4 12 1.4 : acciaio
+  r -2 -1.6 4.6 1.2 0 : nero b0
+  r -2 1.8 4.6 1.2 0 : nero b0
+  r -2 5.2 4.6 1.2 0 : nero b0
+  l 9 -14 10 -3 2 : ferro
+  r 5.6 -4 7.4 17 1.4 : argento
+  r 7 -1.6 4.6 1.2 0 : nero b0
+  r 7 1.8 4.6 1.2 0 : nero b0
+  r 7 5.2 4.6 1.2 0 : nero b0
+
+oggetto pendolo
+  p 3 -10 -12 0 -18 10 -12 : legno
+  r -10 -12 20 29 0 : legno b1.8
+  e 0 -6 6.4 6.4 : bianco b1
+  l 0 -6 0 -10 1.2 : inchiostro b0
+  l 0 -6 3 -5 1.2 : inchiostro b0
+  r -6 3 12 12 0 : inchiostro b0
+  l 0 2 3 10 1.4 : oro
+  e 3.4 11 3 3 : oro b2
+
+oggetto pennello = rosso
+  l 3 -3 13 -14 3.4 : legno
+  p 4 -1 -1 4 -6 7 -3 2 3 : argento b1.6
+  p 5 -1 -1 2 3 -4 10 -13 13 -8 4 : $ b3
+
+oggetto pesce = arancio
+  p 4 7 0 18 -9 16 0 18 9 : $
+  p 3 -4 -7 3 -14 7 -5 : rosso b1.6
+  e -3 0 13.4 8.6 : $ b5
+  a -8 0 6 -50 50 1.2 : rosso b0 netto
+  a -3 0 6 -50 50 1.2 : rosso b0 netto
+  a 2 0 6 -50 50 1.2 : rosso b0 netto
+  e -10 -2 2.6 2.6 : bianco b1
+  punto -11 -3 2 2 : #181820
+  l -15 3 -11 4 1 : rosso b0 netto
+
+oggetto peso
+  a 0 -9 4.6 0 360 2.6 : ferro
+  p 4 -9 -6 9 -6 14 13 -14 13 : ferro b4
+  scritta 0 4 1.6 KG : #e0e4ea
+
+oggetto pila_gomme = rosso
+  r -12 7.8 24 7 3 : $ b2.4
+  r -9 10.6 18 1.2 0 : ferro b0 netto
+  r -11 0.8 24 7 3 : nero b2.4
+  r -9 3.6 18 1.2 0 : ferro b0 netto
+  r -12 -6.2 24 7 3 : $ b2.4
+  r -9 -3.4 18 1.2 0 : ferro b0 netto
+  r -11 -13.2 24 7 3 : nero b2.4
+  r -9 -10.4 18 1.2 0 : ferro b0 netto
+
+oggetto pistone = argento
+  r -9 -14 18 13 1.4 : $ b3
+  r -9 -11 18 1 0 : inchiostro b0
+  r -9 -8.4 18 1 0 : inchiostro b0
+  l 0 -3 0 10 4.6 : acciaio
+  e 0 -4 2.4 2.4 : ferro b1.4
+  e 0 12 5 5 : acciaio b2
+  e 0 12 2.2 2.2 : inchiostro b0
+
+oggetto polvere = sabbia
+  e -8 4 6 4.8 : $ b5
+  e 0 0 7 5.6 : $ b5
+  e 8 4 6 4.8 : $ b5
+  e -2 7 6 4.8 : $ b5
+
+oggetto ponte_rotto
+  p 5 -18 2 -6 2 -7 6 -10 14 -18 14 : grigio
+  p 5 18 2 6 2 7 6 10 14 18 14 : grigio
+  r -18 0 12.6 2.6 0 : argento
+  r 5.4 0 12.6 2.6 0 : argento
+
+oggetto portale
+  e 0 0 12 16 : viola b2
+  e 0 0 9 12.6 : magenta b5
+  a 0 0 6 20 280 1.6 : bianco b0 netto
+  a 0 0 3 200 460 1.4 : bianco b0 netto
+  punto -15 -9 2 2 : #ffe4d0
+  punto 14 -12 2 2 : #ffe4d0
+  punto 16 6 2 2 : #ffe4d0
+  punto -14 10 2 2 : #ffe4d0
+
+oggetto pozzanghera
+  p 9 -18 9 -12 4 -2 6 6 3 16 6 18 11 9 15 -3 14 -12 16 : blu
+  s 19 1.2 -11 10 -9.89 10.58 -8.78 11.01 -7.67 11.2 -6.56 11.09 -5.44 10.72 -4.33 10.17 -3.22 9.58 -2.11 9.09 -1 8.83 0.11 8.85 1.22 9.15 2.33 9.66 3.44 10.26 4.56 10.79 5.67 11.13 6.78 11.19 7.89 10.96 9 10.49 : ghiaccio b0 netto
+  l -10 2 -15 -7 1.8 : ciano
+  e -15 -8.6 2 2.6 : ghiaccio b1.6
+  l -4 1 -6 -11 1.8 : ciano
+  e -6 -12.6 2 2.6 : ghiaccio b1.6
+  l 4 1 6 -11 1.8 : ciano
+  e 6 -12.6 2 2.6 : ghiaccio b1.6
+  l 10 2 15 -7 1.8 : ciano
+  e 15 -8.6 2 2.6 : ghiaccio b1.6
+
+oggetto prato
+  r -99 8 198 91 0 : verde b3
+  p 3 -21.6 9 -18.4 9 -19.4 3 : verde b1
+  p 3 -17.6 9 -14.4 9 -15.4 2 : verde b1
+  p 3 -13.6 9 -10.4 9 -11.4 4 : verde b1
+  p 3 -9.6 9 -6.4 9 -7.4 3 : verde b1
+  p 3 -5.6 9 -2.4 9 -3.4 2 : verde b1
+  p 3 -1.6 9 1.6 9 0.6 4 : verde b1
+  p 3 2.4 9 5.6 9 4.6 3 : verde b1
+  p 3 6.4 9 9.6 9 8.6 2 : verde b1
+  p 3 10.4 9 13.6 9 12.6 4 : verde b1
+  p 3 14.4 9 17.6 9 16.6 3 : verde b1
+  p 3 18.4 9 21.6 9 20.6 2 : verde b1
+
+oggetto progetto
+  r -16 -12 32 24 1 : blu b1.2
+  s 6 1.6 -11 7 -11 -6 -3 -6 0 0 6 0 10 -6 : bianco b0
+  s 3 1.6 -11 7 8 7 12 2 : bianco b0
+  p 3 12 -7 8 -3 7 -8 : bianco b0
+
+oggetto pullman
+  r -17 -6 10.6 18 1.6 : rosso b1.8
+  r -16 -3.4 8.6 6 0 : vetro b1
+  punto -15.6 6 2 2 : #fff0a0
+  punto -9.6 6 2 2 : #fff0a0
+  r -16 11.6 2.4 2.6 0 : inchiostro b0
+  r -10.2 11.6 2.4 2.6 0 : inchiostro b0
+  r -5 -6 10.6 18 1.6 : giallo b1.8
+  r -4 -3.4 8.6 6 0 : vetro b1
+  punto -3.6 6 2 2 : #fff0a0
+  punto 2.4 6 2 2 : #fff0a0
+  r -4 11.6 2.4 2.6 0 : inchiostro b0
+  r 1.8 11.6 2.4 2.6 0 : inchiostro b0
+  r 7 -6 10.6 18 1.6 : blu b1.8
+  r 8 -3.4 8.6 6 0 : vetro b1
+  punto 8.4 6 2 2 : #fff0a0
+  punto 14.4 6 2 2 : #fff0a0
+  r 8 11.6 2.4 2.6 0 : inchiostro b0
+  r 13.8 11.6 2.4 2.6 0 : inchiostro b0
+
+oggetto puntina = rosso
+  e 0 0 8 8 : $ b6
+  punto -3 -4 2 2 : #ffffff
+
+oggetto punto_esclamativo = bianco
+  p 4 -4 -14 4 -14 2.4 4 -2.4 4 : $
+  e 0 10 3.4 3.4 : $ b2
+
+oggetto pupazzo
+  e 0 9 11 9 : bianco b6
+  e 0 -6 7.4 7.2 : bianco b5
+  r -6 -18 12 6 0 : nero
+  r -9 -13 18 2.4 0 : nero b1
+  p 3 0 -6 8 -4 0 -3 : arancio b1
+  punto -3 -8 2 2 : #181820
+  punto 2 -8 2 2 : #181820
+  r -7 -0.6 14 3 0 : rosso b1.2
+  punto -1 7 2 2 : #181820
+  punto -1 12 2 2 : #181820
+  l -10 5 -18 -2 1.6 : marrone
+  l 10 5 18 -2 1.6 : marrone
+
+oggetto puzzle_pezzo = verde
+  r -12 -10 20 20 0 : $ b2.6
+  e -2 -12 4.4 4.4 : $ b2
+  e 10 0 4.4 4.4 : $ b2
+  taglia + e -12 0 4 4 e -2 11 4 4
+
+oggetto quadrante
+  e 0 0 15 15 : argento b2
+  e 0 0 12.8 12.8 : inchiostro b0
+  l -9.87 5.7 -7.62 4.4 1.2 : #f0f0e8 b0 netto
+  l -11.4 0 -8.8 0 1.2 : #f0f0e8 b0 netto
+  l -9.87 -5.7 -7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l -5.7 -9.87 -4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 0 -11.4 0 -8.8 1.2 : #f0f0e8 b0 netto
+  l 5.7 -9.87 4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 9.87 -5.7 7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l 11.4 0 8.8 0 1.2 : #f04030 b0 netto
+  l 9.87 5.7 7.62 4.4 1.2 : #f04030 b0 netto
+  l 0 0 7.43 -6.69 1.8 : arancio
+  e 0 0 2.4 2.4 : acciaio b1.4
+
+oggetto quadrante:0.35
+  e 0 0 15 15 : argento b2
+  e 0 0 12.8 12.8 : inchiostro b0
+  l -9.87 5.7 -7.62 4.4 1.2 : #f0f0e8 b0 netto
+  l -11.4 0 -8.8 0 1.2 : #f0f0e8 b0 netto
+  l -9.87 -5.7 -7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l -5.7 -9.87 -4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 0 -11.4 0 -8.8 1.2 : #f0f0e8 b0 netto
+  l 5.7 -9.87 4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 9.87 -5.7 7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l 11.4 0 8.8 0 1.2 : #f04030 b0 netto
+  l 9.87 5.7 7.62 4.4 1.2 : #f04030 b0 netto
+  l 0 0 -5.88 -8.09 1.8 : arancio
+  e 0 0 2.4 2.4 : acciaio b1.4
+
+oggetto quadrante:0.8
+  e 0 0 15 15 : argento b2
+  e 0 0 12.8 12.8 : inchiostro b0
+  l -9.87 5.7 -7.62 4.4 1.2 : #f0f0e8 b0 netto
+  l -11.4 0 -8.8 0 1.2 : #f0f0e8 b0 netto
+  l -9.87 -5.7 -7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l -5.7 -9.87 -4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 0 -11.4 0 -8.8 1.2 : #f0f0e8 b0 netto
+  l 5.7 -9.87 4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 9.87 -5.7 7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l 11.4 0 8.8 0 1.2 : #f04030 b0 netto
+  l 9.87 5.7 7.62 4.4 1.2 : #f04030 b0 netto
+  l 0 0 9.51 -3.09 1.8 : arancio
+  e 0 0 2.4 2.4 : acciaio b1.4
+
+oggetto quadrante:0.95
+  e 0 0 15 15 : argento b2
+  e 0 0 12.8 12.8 : inchiostro b0
+  l -9.87 5.7 -7.62 4.4 1.2 : #f0f0e8 b0 netto
+  l -11.4 0 -8.8 0 1.2 : #f0f0e8 b0 netto
+  l -9.87 -5.7 -7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l -5.7 -9.87 -4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 0 -11.4 0 -8.8 1.2 : #f0f0e8 b0 netto
+  l 5.7 -9.87 4.4 -7.62 1.2 : #f0f0e8 b0 netto
+  l 9.87 -5.7 7.62 -4.4 1.2 : #f0f0e8 b0 netto
+  l 11.4 0 8.8 0 1.2 : #f04030 b0 netto
+  l 9.87 5.7 7.62 4.4 1.2 : #f04030 b0 netto
+  l 0 0 9.51 3.09 1.8 : arancio
+  e 0 0 2.4 2.4 : acciaio b1.4
+
+oggetto radiatore
+  r -14 -10 28 20 1.6 : nero
+  r -14 -13 28 5 1.6 : acciaio b1.6
+  r -14 8 28 5 1.6 : acciaio b1.6
+  e 8 -14 3 2.4 : argento
+  r -12 -7.4 1.4 15 0 : argento b0 netto
+  r -8.8 -7.4 1.4 15 0 : argento b0 netto
+  r -5.6 -7.4 1.4 15 0 : argento b0 netto
+  r -2.4 -7.4 1.4 15 0 : argento b0 netto
+  r 0.8 -7.4 1.4 15 0 : argento b0 netto
+  r 4 -7.4 1.4 15 0 : argento b0 netto
+  r 7.2 -7.4 1.4 15 0 : argento b0 netto
+  r 10.4 -7.4 1.4 15 0 : argento b0 netto
+
+oggetto rampa
+  p 3 -17 14 9 14 9 -6 : grigio
+  p 4 -17 14 9 -6 9 -9 -18 12 : argento b1
+  l -6 14 -6 9 1.6 : ferro b0
+  l 1 14 1 4 1.6 : ferro b0
+  l 6.6 14 6.6 0 1.6 : ferro b0
+  l -15 12 8 -6 0.9 : #f8f0c8 b0 netto
+  r 6 -9 3 3 0 : rosso
+
+oggetto rana
+  e 0 6 15 9.6 : verde b5
+  e -8 -5 5.4 5.4 : verde b3
+  e 8 -5 5.4 5.4 : verde b3
+  e -8 -5.6 3.4 3.4 : bianco b1.4
+  e 8 -5.6 3.4 3.4 : bianco b1.4
+  punto -8 -7 2 3 : #181820
+  punto 7 -7 2 3 : #181820
+  a 0 1 9 30 150 1.4 : verde_scuro b0 netto
+  e -14 13 5 3 : verde_scuro b1.6
+  e 14 13 5 3 : verde_scuro b1.6
+  e 0 11 8 3.6 : lime b1.6 netto
+
+oggetto re_scacchi = nero
+  r -9 11 18 5 1 : $ b2
+  p 4 -7 11 -4 -3 4 -3 7 11 : $ b3
+  p 4 -8 -10 8 -10 5 -2 -5 -2 : $
+  r -1.2 -18 2.4 8 0 : oro
+  r -3.6 -15.6 7.2 2.4 0 : oro
+
+oggetto registra
+  e 0 0 9 9 : rosso b5
+  a 0 0 13 0 360 2 : bianco
+
+oggetto rete
+  r -18 -12 3.4 28 0 : argento
+  r 14.6 -12 3.4 28 0 : argento
+  s 15 0.9 -15 -7 -12.86 -6.39 -10.71 -5.81 -8.57 -5.29 -6.43 -4.85 -4.29 -4.52 -2.14 -4.32 0 -4.25 2.14 -4.32 4.29 -4.52 6.43 -4.85 8.57 -5.29 10.71 -5.81 12.86 -6.39 15 -7 : bianco b0 netto
+  s 15 0.9 -15 -5 -12.86 -4.27 -10.71 -3.57 -8.57 -2.94 -6.43 -2.42 -4.29 -2.03 -2.14 -1.78 0 -1.7 2.14 -1.78 4.29 -2.03 6.43 -2.42 8.57 -2.94 10.71 -3.57 12.86 -4.27 15 -5 : bianco b0 netto
+  s 15 0.9 -15 -3 -12.86 -2.14 -10.71 -1.33 -8.57 -0.6 -6.43 0.01 -4.29 0.47 -2.14 0.75 0 0.85 2.14 0.75 4.29 0.47 6.43 0.01 8.57 -0.6 10.71 -1.33 12.86 -2.14 15 -3 : bianco b0 netto
+  s 15 0.9 -15 -1 -12.86 -0.02 -10.71 0.91 -8.57 1.74 -6.43 2.44 -4.29 2.96 -2.14 3.29 0 3.4 2.14 3.29 4.29 2.96 6.43 2.44 8.57 1.74 10.71 0.91 12.86 -0.02 15 -1 : bianco b0 netto
+  s 15 0.9 -15 1 -12.86 2.1 -10.71 3.15 -8.57 4.09 -6.43 4.87 -4.29 5.46 -2.14 5.83 0 5.95 2.14 5.83 4.29 5.46 6.43 4.87 8.57 4.09 10.71 3.15 12.86 2.1 15 1 : bianco b0 netto
+  s 15 0.9 -15 3 -12.86 4.22 -10.71 5.39 -8.57 6.43 -6.43 7.3 -4.29 7.96 -2.14 8.36 0 8.5 2.14 8.36 4.29 7.96 6.43 7.3 8.57 6.43 10.71 5.39 12.86 4.22 15 3 : bianco b0 netto
+  s 15 0.9 -15 5 -12.86 6.35 -10.71 7.62 -8.57 8.77 -6.43 9.73 -4.29 10.45 -2.14 10.9 0 11.05 2.14 10.9 4.29 10.45 6.43 9.73 8.57 8.77 10.71 7.62 12.86 6.35 15 5 : bianco b0 netto
+  l -11.6 -5.97 -11.6 7.05 0.9 : bianco b0 netto
+  l -8.2 -5.07 -8.2 8.86 0.9 : bianco b0 netto
+  l -4.8 -4.4 -4.8 10.2 0.9 : bianco b0 netto
+  l -1.4 -4.05 -1.4 10.91 0.9 : bianco b0 netto
+  l 2 -4.05 2 10.91 0.9 : bianco b0 netto
+  l 5.4 -4.4 5.4 10.2 0.9 : bianco b0 netto
+  l 8.8 -5.07 8.8 8.86 0.9 : bianco b0 netto
+  l 12.2 -5.97 12.2 7.05 0.9 : bianco b0 netto
+  p 5 -3 -2 5 -1 6 7 -1 8 -5 3 : #160c14 b0
+
+oggetto riavvolgi = arancio
+  p 3 0 -11 0 11 -14 0 : $ b3
+  p 3 14 -11 14 11 0 0 : $ b3
+
+oggetto ricomincia = arancio
+  a 0 0 14 -50 240 3 : $
+  p 3 4 -16 14 -17 12 -6 : $
+
+oggetto rinoceronte
+  e -4 0 13 9 : acciaio b5
+  p 6 5 -7 12 -5 18 3 16 7 8 7 4 3 : acciaio b3
+  p 3 15 2 20 -9 18.6 4 : osso
+  p 3 11 -3 13 -9 14 -2 : osso
+  p 3 5 -6 4 -12 8 -8 : acciaio
+  r -15 5 4.6 10 0 : acciaio b2
+  r -9 5 4.6 10 0 : acciaio b2
+  r 0 5 4.6 10 0 : acciaio b2
+  r 4 5 4.6 10 0 : acciaio b2
+  punto 12 -1 2 2 : #0c0c12
+  s 2 1.4 -16 -3 -19 3 : acciaio
+
+oggetto rullo
+  r -3 -13 14 16 1 : giallo b1.6
+  r 0 -10.4 8 8 0 : vetro b1
+  r -11 -2 24 7 0 : giallo b1.6
+  e -10 8 7.6 7.6 : acciaio b3
+  e -10 8 2.4 2.4 : ferro
+  e 10 9 6 6 : nero b2
+  e 10 9 2.4 2.4 : argento
+
+oggetto ruota = argento
+  e 0 0 15 15 : nero b3
+  a 0 0 13 0 360 1 : ferro netto
+  e 0 0 9.6 9.6 : $ b2
+  e 3.41 -4.69 2.6 2.6 : inchiostro b0
+  e 5.52 1.79 2.6 2.6 : inchiostro b0
+  e 0 5.8 2.6 2.6 : inchiostro b0
+  e -5.52 1.79 2.6 2.6 : inchiostro b0
+  e -3.41 -4.69 2.6 2.6 : inchiostro b0
+  e 0 0 2 2 : acciaio b1.4
+
+oggetto ruota_panoramica
+  l 0 -3 -10 16 2.4 : acciaio
+  l 0 -3 10 16 2.4 : acciaio
+  a 0 -3 13 0 360 2 : argento
+  l 0 -3 12.8 -0.74 1 : argento b0
+  r 10.2 -1.74 5.2 4.6 1 : rosso
+  l 0 -3 7.46 7.65 1 : argento b0
+  r 4.86 6.65 5.2 4.6 1 : giallo
+  l 0 -3 -2.26 9.8 1 : argento b0
+  r -4.86 8.8 5.2 4.6 1 : blu
+  l 0 -3 -10.65 4.46 1 : argento b0
+  r -13.25 3.46 5.2 4.6 1 : verde
+  l 0 -3 -12.8 -5.26 1 : argento b0
+  r -15.4 -6.26 5.2 4.6 1 : rosso
+  l 0 -3 -7.46 -13.65 1 : argento b0
+  r -10.06 -14.65 5.2 4.6 1 : giallo
+  l 0 -3 2.26 -15.8 1 : argento b0
+  r -0.34 -16.8 5.2 4.6 1 : blu
+  l 0 -3 10.65 -10.46 1 : argento b0
+  r 8.05 -11.46 5.2 4.6 1 : verde
+  e 0 -3 2.4 2.4 : oro
+
+oggetto saetta_doppia
+  p 6 -15 -14 -10.5 -2 -13.5 -2 -9 12 -10.8 1 -8.25 1 : giallo b1
+  p 6 15 -14 10.5 -2 13.5 -2 9 12 10.8 1 8.25 1 : giallo b1
+
+oggetto salsiccia
+  a 0 -10 14 30 150 6 : corallo
+  l -7 0.4 -5 3.8 1 : rosso_scuro b0 netto
+  l -1 1.6 1 5 1 : rosso_scuro b0 netto
+  l 5 0.4 7 3.8 1 : rosso_scuro b0 netto
+  l 3 4 12 -14 1.8 : argento
+
+oggetto scacchi
+  l -11 -16 -11 17 2.4 : argento
+  p 6 -10 -15 2 -13 15 -16 15 3 2 6 -10 3 : bianco
+  p 4 -10 -15 -5 -15 -5 -10.4 -10 -10.4 : #14161c b0 netto
+  p 4 -10 -5.8 -5 -5.8 -5 -1.2 -10 -1.2 : #14161c b0 netto
+  p 4 -5 -10.4 0 -10.4 0 -5.8 -5 -5.8 : #14161c b0 netto
+  p 4 -5 -1.2 0 -1.2 0 3.4 -5 3.4 : #14161c b0 netto
+  p 4 0 -15 5 -15 5 -10.4 0 -10.4 : #14161c b0 netto
+  p 4 0 -5.8 5 -5.8 5 -1.2 0 -1.2 : #14161c b0 netto
+  p 4 5 -10.4 10 -10.4 10 -5.8 5 -5.8 : #14161c b0 netto
+  p 4 5 -1.2 10 -1.2 10 3.4 5 3.4 : #14161c b0 netto
+  p 4 10 -15 15 -15 15 -10.4 10 -10.4 : #14161c b0 netto
+  p 4 10 -5.8 15 -5.8 15 -1.2 10 -1.2 : #14161c b0 netto
+  taglia ! p 8 -12.4 -17 2 -13 15 -16 15 3 2 6 -9.6 3.4 -9.6 18 -12.4 18
+
+oggetto scarpetta
+  p 7 -13 4 -5 3 2 8 13 13 12 16 -2 15 -13 12 : rosa b3
+  s 3 1.8 -11 4 -7 -5 -12 -14 : corallo
+  s 3 1.8 -6 4 -11 -5 -6 -14 : corallo
+  e 12 14 3 2.4 : rosa b2
+
+oggetto scatola_attrezzi = rosso
+  s 4 2.4 -6 -6 -6 -11 6 -11 6 -6 : acciaio
+  r -15 -6 30 8 1 : $ b1.6
+  r -14 2 28 11 1 : $ b1.8
+  r -3 -1 6 5 0 : argento
+  r -12 6 24 1.2 0 : rosso_scuro b0 netto
+
+oggetto schermo_replay
+  r -16 -13 32 23 2 : nero b2
+  r -13.6 -10.6 27.2 18 0 : schermo b0
+  p 3 -4 -8 -4 5 8 -1.6 : verde
+  r -6 10 12 3 0 : ferro
+  r -10 13 20 2.6 0 : ferro
+  l -11 6 4 6 1 : rosso b0 netto
+
+oggetto scintilla = giallo
+  p 8 0 -14 2.6 -2.6 14 0 2.6 2.6 0 14 -2.6 2.6 -14 0 -2.6 -2.6 : $ t1.4
+
+oggetto scintille
+  l 0.87 -4.92 1.91 -10.83 1.4 : giallo b0 netto
+  l 3.83 -3.21 11.49 -9.64 1.4 : giallo b0 netto
+  l 5 0 11 0 1.4 : giallo b0 netto
+  l 3.83 3.21 11.49 9.64 1.4 : giallo b0 netto
+  l 0.87 4.92 1.91 10.83 1.4 : giallo b0 netto
+  l -2.5 4.33 -7.5 12.99 1.4 : giallo b0 netto
+  l -4.7 1.71 -10.34 3.76 1.4 : giallo b0 netto
+  l -4.7 -1.71 -14.1 -5.13 1.4 : giallo b0 netto
+  l -2.5 -4.33 -5.5 -9.53 1.4 : giallo b0 netto
+  e 0 0 4 4 : giallo b3 t1.4
+
+oggetto scocca_nuda
+  p 8 -17 6 -15 0 -7 -2 -2 -8 8 -8 12 -2 17 0 17 6 : acciaio
+  p 4 -5 -2 -1 -6 7 -6 9.4 -2 : inchiostro b0
+  e -10 7 4.4 4.4 : inchiostro b0
+  e 10 7 4.4 4.4 : inchiostro b0
+  l -15 3 -7 2 1 : marrone b0 netto
+  l 2 2 9 3 1 : marrone b0 netto
+
+oggetto scudo66
+  l 0 8 0 20 2.6 : acciaio
+  p 10 -13 -13 -8 -15 0 -12.6 8 -15 13 -13 12 -2 8 6 0 11 -8 6 -12 -2 : nero b1.4
+  p 10 -10.6 -11 -7.6 -12.4 0 -10.4 7.6 -12.4 10.6 -11 9.8 -2.4 6.4 4 0 8 -6.4 4 -9.8 -2.4 : bianco b1 netto
+  scritta 0 -2 2 66 : #14161c
+
+oggetto scudo_oro
+  p 7 -14 -14 14 -14 14 1 9 10 0 17 -9 10 -14 1 : oro b3
+  p 7 -10.6 -10.6 10.6 -10.6 10.6 0 7 7.6 0 12.6 -7 7.6 -10.6 0 : rosso_scuro b3
+
+oggetto semaforo
+  r -7 -17 14 31 3 : nero b2
+  r -1.6 14 3.2 4 0 : ferro
+  e 0 -11 4 4 : ferro b2.4 t-2
+  e 0 -1.6 4 4 : ferro b2.4 t-2
+  e 0 7.8 4 4 : verde b2.4 t1
+  punto -1.6 5.4 1 1 : #ffffff
+
+oggetto semaforo:rosso
+  r -7 -17 14 31 3 : nero b2
+  r -1.6 14 3.2 4 0 : ferro
+  e 0 -11 4 4 : rosso b2.4 t1
+  punto -1.6 -13.4 1 1 : #ffffff
+  e 0 -1.6 4 4 : ferro b2.4 t-2
+  e 0 7.8 4 4 : ferro b2.4 t-2
+
+oggetto semaforo:verde
+  r -7 -17 14 31 3 : nero b2
+  r -1.6 14 3.2 4 0 : ferro
+  e 0 -11 4 4 : ferro b2.4 t-2
+  e 0 -1.6 4 4 : ferro b2.4 t-2
+  e 0 7.8 4 4 : verde b2.4 t1
+  punto -1.6 5.4 1 1 : #ffffff
+
+oggetto serto = verde
+  s 25 1.2 -6.31 17.28 -7.97 16.58 -9.55 15.73 -11.04 14.72 -12.43 13.57 -13.7 12.29 -14.83 10.89 -15.83 9.39 -16.67 7.8 -17.35 6.13 -17.87 4.4 -18.21 2.64 -18.38 0.84 -18.38 -0.96 -18.19 -2.75 -17.84 -4.52 -17.31 -6.24 -16.62 -7.9 -15.77 -9.49 -14.76 -10.98 -13.62 -12.37 -12.34 -13.65 -10.95 -14.79 -9.45 -15.79 -7.86 -16.63 : verde_scuro b0
+  e -8.97 14.66 2.3 1.7 : $ b1.6
+  e -10.08 17.14 2.3 1.7 : $ b1.6
+  e -13.02 11.22 2.3 1.7 : $ b1.6
+  e -14.83 13.25 2.3 1.7 : $ b1.6
+  e -15.82 6.71 2.3 1.7 : $ b1.6
+  e -18.16 8.09 2.3 1.7 : $ b1.6
+  e -17.11 1.57 2.3 1.7 : $ b1.6
+  e -19.77 2.17 2.3 1.7 : $ b1.6
+  e -16.78 -3.73 2.3 1.7 : $ b1.6
+  e -19.48 -3.97 2.3 1.7 : $ b1.6
+  e -14.84 -8.67 2.3 1.7 : $ b1.6
+  e -17.35 -9.72 2.3 1.7 : $ b1.6
+  e -11.49 -12.78 2.3 1.7 : $ b1.6
+  e -13.55 -14.55 2.3 1.7 : $ b1.6
+  e -7.04 -15.68 2.3 1.7 : $ b1.6
+  e -8.47 -17.99 2.3 1.7 : $ b1.6
+  s 25 1.2 6.31 17.28 7.97 16.58 9.55 15.73 11.04 14.72 12.43 13.57 13.7 12.29 14.83 10.89 15.83 9.39 16.67 7.8 17.35 6.13 17.87 4.4 18.21 2.64 18.38 0.84 18.38 -0.96 18.19 -2.75 17.84 -4.52 17.31 -6.24 16.62 -7.9 15.77 -9.49 14.76 -10.98 13.62 -12.37 12.34 -13.65 10.95 -14.79 9.45 -15.79 7.86 -16.63 : verde_scuro b0
+  e 8.97 14.66 2.3 1.7 : $ b1.6
+  e 10.08 17.14 2.3 1.7 : $ b1.6
+  e 13.02 11.22 2.3 1.7 : $ b1.6
+  e 14.83 13.25 2.3 1.7 : $ b1.6
+  e 15.82 6.71 2.3 1.7 : $ b1.6
+  e 18.16 8.09 2.3 1.7 : $ b1.6
+  e 17.11 1.57 2.3 1.7 : $ b1.6
+  e 19.77 2.17 2.3 1.7 : $ b1.6
+  e 16.78 -3.73 2.3 1.7 : $ b1.6
+  e 19.48 -3.97 2.3 1.7 : $ b1.6
+  e 14.84 -8.67 2.3 1.7 : $ b1.6
+  e 17.35 -9.72 2.3 1.7 : $ b1.6
+  e 11.49 -12.78 2.3 1.7 : $ b1.6
+  e 13.55 -14.55 2.3 1.7 : $ b1.6
+  e 7.04 -15.68 2.3 1.7 : $ b1.6
+  e 8.47 -17.99 2.3 1.7 : $ b1.6
+  p 4 -5 15.6 5 15.6 3 20 -3 20 : rosso b1.4
+
+oggetto spazzola
+  l 0 18 0 -4 1.8 : legno
+  l 0 -6 9 -6 1.2 : inchiostro b0
+  l 0 -6 8.22 -2.34 1.2 : inchiostro b0
+  l 0 -6 6.02 0.69 1.2 : inchiostro b0
+  l 0 -6 2.78 2.56 1.2 : inchiostro b0
+  l 0 -6 -0.94 2.95 1.2 : inchiostro b0
+  l 0 -6 -4.5 1.79 1.2 : inchiostro b0
+  l 0 -6 -7.28 -0.71 1.2 : inchiostro b0
+  l 0 -6 -8.8 -4.13 1.2 : inchiostro b0
+  l 0 -6 -8.8 -7.87 1.2 : inchiostro b0
+  l 0 -6 -7.28 -11.29 1.2 : inchiostro b0
+  l 0 -6 -4.5 -13.79 1.2 : inchiostro b0
+  l 0 -6 -0.94 -14.95 1.2 : inchiostro b0
+  l 0 -6 2.78 -14.56 1.2 : inchiostro b0
+  l 0 -6 6.02 -12.69 1.2 : inchiostro b0
+  l 0 -6 8.22 -9.66 1.2 : inchiostro b0
+  e 0 -6 2 2 : ferro
+
+oggetto specchietto
+  p 8 -15 -6 -11 -10 9 -11 14 -7 14 6 10 9 -11 9 -15 5 : nero b2.4
+  p 8 -12 -5 -10 -7 9 -8 11 -6 11 4.6 9 6 -10 6 -12 4 : vetro b1.2
+  l 12 4 17 13 3.6 : nero
+  l -8 3 -3 -5 1.2 : bianco
+
+oggetto spirale = grigio
+  e 0 13 15 4.6 : $ b1.6
+  e 0 12.4 11.6 2.4 : ferro b0
+  e 0 7 13.4 4.6 : $ b1.6
+  e 0 6.4 10 2.4 : ferro b0
+  e 0 1 11.8 4.6 : $ b1.6
+  e 0 0.4 8.4 2.4 : ferro b0
+  e 0 -5 10.2 4.6 : $ b1.6
+  e 0 -5.6 6.8 2.4 : ferro b0
+  e 0 -11 8.6 4.6 : $ b1.6
+  e 0 -11.6 5.2 2.4 : ferro b0
+  r -1.6 -16 3.2 4 0 : rosso
+
+oggetto spirale_nera
+  e 0 0 17 17 : viola b6
+  s 25 1.8 3 0 3.47 0.73 3.73 1.65 3.75 2.71 3.47 3.82 2.88 4.93 1.97 5.93 0.76 6.75 -0.7 7.3 -2.36 7.51 -4.13 7.34 -5.91 6.73 -7.61 5.69 -9.11 4.22 -10.32 2.36 -11.12 0.18 -11.45 -2.22 -11.24 -4.75 -10.46 -7.29 -9.1 -9.69 -7.18 -11.82 -4.76 -13.56 -1.92 -14.79 1.22 -15.41 4.54 -15.34 : magenta b0 netto
+  s 25 1.8 -1.51 2.59 -2.38 2.62 -3.31 2.39 -4.23 1.87 -5.06 1.07 -5.71 0 -6.11 -1.29 -6.21 -2.75 -5.95 -4.29 -5.29 -5.83 -4.25 -7.27 -2.82 -8.5 -1.07 -9.44 0.96 -10 3.17 -10.1 5.46 -9.7 7.7 -8.76 9.78 -7.31 11.57 -5.35 12.96 -2.96 13.83 -0.23 14.11 2.74 13.74 5.81 12.68 8.84 10.95 11.66 : magenta b0 netto
+  s 25 1.8 -1.47 -2.61 -1.06 -3.38 -0.39 -4.06 0.52 -4.6 1.63 -4.9 2.88 -4.93 4.2 -4.63 5.51 -3.97 6.71 -2.97 7.7 -1.63 8.42 0 8.76 1.85 8.69 3.85 8.14 5.88 7.12 7.83 5.61 9.6 3.68 11.07 1.37 12.13 -1.22 12.69 -3.98 12.68 -6.79 12.05 -9.49 10.8 -11.95 8.93 -14.03 6.49 -15.6 3.57 : magenta b0 netto
+  e 0 0 5.4 5.4 : #05040a b0
+
+oggetto squadra
+  p 3 -13 14 -13 -14 15 14 : formaggio
+  taglia p 3 -7 8.4 -7 -1 2.6 8.4
+  l -13 -8 -10.6 -8 0.8 : inchiostro b0 netto
+  l -13 -5 -10.6 -5 0.8 : inchiostro b0 netto
+  l -13 -2 -10.6 -2 0.8 : inchiostro b0 netto
+  l -13 1 -10.6 1 0.8 : inchiostro b0 netto
+  l -13 4 -10.6 4 0.8 : inchiostro b0 netto
+  l -13 7 -10.6 7 0.8 : inchiostro b0 netto
+  l -13 10 -10.6 10 0.8 : inchiostro b0 netto
+
+oggetto stivale = giallo
+  p 6 -8 -16 4 -16 4 2 13 6 15 12 -8 12 : $ b3.4
+  r -9 -17 14 4 1 : arancio
+  r -9 11 25 3.6 1 : marrone b1.2
+  punto -5 -10 2 6 : #ffffff
+
+oggetto strada
+  p 4 -4 -14 4 -14 17 15 -17 15 : ferro b1.4
+  p 4 -0.5 -12 0.5 -12 0.9 -7 -0.9 -7 : #f4f0dc b0 netto
+  p 4 -1.1 -4 1.1 -4 1.6 2 -1.6 2 : #f4f0dc b0 netto
+  p 4 -1.9 6 1.9 6 2.6 14.6 -2.6 14.6 : #f4f0dc b0 netto
+  l -3.6 -14 -15.6 15 1 : #f4f0dc b0 netto
+  l 3.6 -14 15.6 15 1 : #f4f0dc b0 netto
+
+oggetto suola
+  p 10 -5 -16 3 -16 6 -8 4 2 5 12 1 17 -5 16 -7 9 -5 1 -8 -8 : nero b3
+  l -5 -13 3.4 -13 1.2 : ferro b0 netto
+  l -5 -10 3.4 -10 1.2 : ferro b0 netto
+  l -5 -7 3.4 -7 1.2 : ferro b0 netto
+  l -5 -4 3.4 -4 1.2 : ferro b0 netto
+  l -4 8 2.6 8 1.2 : ferro b0 netto
+  l -4 11 2.6 11 1.2 : ferro b0 netto
+  e -1 -7 3.6 4 : pelle b2
+
+oggetto tabellone
+  r -16 -12 32 20 1.6 : nero b1.6
+  r -14 -10 28 16 0 : inchiostro b0
+  scritta 0 -2 1.6 1:23 : #ffb428
+  l -9 8 -9 17 2 : ferro
+  l 9 8 9 17 2 : ferro
+
+oggetto tabellone:.00
+  r -16 -12 32 20 1.6 : nero b1.6
+  r -14 -10 28 16 0 : inchiostro b0
+  scritta 0 -2 1.6 .00 : #ffb428
+  l -9 8 -9 17 2 : ferro
+  l 9 8 9 17 2 : ferro
+
+oggetto tabellone:0:59
+  r -16 -12 32 20 1.6 : nero b1.6
+  r -14 -10 28 16 0 : inchiostro b0
+  scritta 0 -2 1.6 0:59 : #ffb428
+  l -9 8 -9 17 2 : ferro
+  l 9 8 9 17 2 : ferro
+
+oggetto tanica = rosso
+  p 5 -11 -7 -6 -12 11 -12 11 14 -11 14 : $ b2.6
+  s 4 2.4 -3 -12 -3 -16 7 -16 7 -12 : $
+  l -8 -8 -13 -13 3 : nero
+  l -6 -4 7 10 1.8 : rosso_scuro
+  l 7 -4 -6 10 1.8 : rosso_scuro
+
+oggetto targa
+  r -16 -7 32 14 2 : bianco
+  r -14.6 -5.6 29.2 11.2 1 : bianco b0
+  r -14.6 -5.6 4 11.2 0 : blu b0 netto
+  scritta 2 0 1.5 GO : #14161c
+
+oggetto tenda_mercato
+  l -14 -6 -14 16 2 : legno
+  l 14 -6 14 16 2 : legno
+  r -15 6 30 5 0 : legno
+  p 4 -15 -6 -10 -6 -8.4 -15 -12 -15 : bianco b1
+  e -12.5 -5.4 2.5 2.4 : bianco b1
+  p 4 -10 -6 -5 -6 -4 -15 -7.6 -15 : rosso b1
+  e -7.5 -5.4 2.5 2.4 : rosso b1
+  p 4 -5 -6 0 -6 0.4 -15 -3.2 -15 : bianco b1
+  e -2.5 -5.4 2.5 2.4 : bianco b1
+  p 4 0 -6 5 -6 4.8 -15 1.2 -15 : rosso b1
+  e 2.5 -5.4 2.5 2.4 : rosso b1
+  p 4 5 -6 10 -6 9.2 -15 5.6 -15 : bianco b1
+  e 7.5 -5.4 2.5 2.4 : bianco b1
+  p 4 10 -6 15 -6 13.6 -15 10 -15 : rosso b1
+  e 12.5 -5.4 2.5 2.4 : rosso b1
+
+oggetto tergicristallo = rosso
+  p 6 -18 13 -13 -9 -6 -13 6 -13 13 -9 18 13 : vetro
+  e -10 -3 1.5 2 : ghiaccio b1.4
+  e -13 6 1.5 2 : ghiaccio b1.4
+  e 12 1 1.5 2 : ghiaccio b1.4
+  e 9 -7 1.5 2 : ghiaccio b1.4
+  e 14 9 1.5 2 : ghiaccio b1.4
+  a 0 15 16 205 300 8 : navy b0 netto
+  l 0 15 9 -7 2 : nero
+  l 2 -2 13 -10 2.4 : ferro
+  l -18 13.6 18 13.6 3 : $
+
+oggetto terra
+  r -99 8 198 91 0 : marrone b3
+  punto -18 12 2 1 : #c8945c
+  punto -13 14 2 1 : #c8945c
+  punto -8 13 2 1 : #c8945c
+  punto -3 12 2 1 : #c8945c
+  punto 2 14 2 1 : #c8945c
+  punto 7 13 2 1 : #c8945c
+  punto 12 12 2 1 : #c8945c
+  punto 17 14 2 1 : #c8945c
+
+oggetto testa_indietro
+  e 0 0 9 10 : pelle b5
+  * e 0 -3 10 9 r -99 -99 198 96 0 : marrone b3
+  punto 3 0 2 2 : #14161c
+  punto -2 0 2 2 : #14161c
+  s 2 2.4 10 9 18 9 : giallo
+  p 3 17 5 22 9 17 13 : giallo
+
+oggetto tocco
+  p 4 -9 1 9 1 8 9 -8 9 : inchiostro
+  p 4 0 -8 18 -1 0 6 -18 -1 : nero b1.8
+  s 3 1.4 0 -1 13 2 13 10 : oro
+  e 13 11 1.8 3 : oro
+
+oggetto torna_indietro = verde
+  s 4 5 10 13 10 0 5 -6 -4 -6 : $ b2.4
+  p 3 -3 -15 -3 3 -15 -6 : $ b3
+
+oggetto tornante = verde
+  s 7 8.6 -12 15 -12 2 -9 -6 -2 -9 6 -6 8 1 8 15 : ferro b1.2
+  s 7 1 -12 15 -12 2 -9 -6 -2 -9 6 -6 8 1 8 15 : #f4f0dc b0 netto
+  p 5 -3 15 3 15 2 2 -1 0 -5 3 : $
+
+oggetto toro = oro
+  e -2 1 12 8 : $ b5
+  p 5 5 -6 12 -8 16 -2 13 5 6 6 : $ b3
+  s 3 2 9 -7 8 -12 12 -14 : bianco
+  s 3 2 13 -6 16 -10 19 -9 : bianco
+  l -10 6 -11 14 3 : $
+  l -5 6 -6 14 3 : $
+  l 4 6 3 14 3 : $
+  l 8 6 7 14 3 : $
+  s 3 1.8 -13 -2 -18 -8 -16 -13 : $
+  punto 12 -2 2 2 : #200808
+
+oggetto torre_controllo
+  p 4 -5 16 5 16 3 -4 -3 -4 : osso
+  p 4 -10 -4 10 -4 12 -12 -12 -12 : vetro b1.6
+  r -13 -15 26 3 0 : rosso
+  l 0 -15 0 -20 1.2 : argento
+  l -5 -12 -4.5 -4 1 : ferro b0 netto
+  l 0 -12 0 -4 1 : ferro b0 netto
+  l 5 -12 4.5 -4 1 : ferro b0 netto
+
+oggetto torre_scacchi = nero
+  r -10 11 20 5 1 : $ b2
+  p 4 -7 11 -5 -5 5 -5 7 11 : $ b3
+  r -8 -11 16 6 0 : $ b1.6
+  r -8 -15 4 5 0 : $ b1
+  r -2 -15 4 5 0 : $ b1
+  r 4 -15 4 5 0 : $ b1
+
+oggetto torta
+  r -15 1 30 13 2 : marrone b2.4
+  r -15 -2 30 6 2 : rosa b2
+  e -12 4.6 2.4 3 : rosa b1.6
+  e -5 4.6 2.4 3 : rosa b1.6
+  e 3 4.6 2.4 3 : rosa b1.6
+  e 10 4.6 2.4 3 : rosa b1.6
+  e -9 -4.6 3 3 : rosso b2.4
+  e 0 -4.6 3 3 : rosso b2.4
+  e 9 -4.6 3 3 : rosso b2.4
+  r -18 14 36 2.6 0 : argento
+
+oggetto trattore = verde
+  r -15 -3 17 9 1.4 : $ b2.4
+  r 0 -13 11 17 1.6 : $ b1.6
+  r 2 -10.6 7 8 0 : vetro b1
+  l -9 -3 -9 -11 2 : ferro
+  e 6 8 8.6 8.6 : nero b2
+  e 6 8 4 4 : giallo b2
+  e -11 11 5.4 5.4 : nero b2
+  e -11 11 2.4 2.4 : giallo b1.4
+
+oggetto trofeo = oro
+  s 4 2.2 -8 -11 -14 -11 -13 -2 -7 1 : $
+  s 4 2.2 8 -11 14 -11 13 -2 7 1 : $
+  p 6 -9 -15 9 -15 8 -3 3 4 -3 4 -8 -3 : $ b4
+  r -2 3 4 6 0 : $
+  r -8 8.6 16 6 1 : legno_scuro b1.6
+  r -4 10.4 8 2.4 0 : $ b0
+  l -5 -12 -4 -4 1.2 : bianco
+
+oggetto trottola
+  l 0 -16 0 -8 2.6 : legno
+  p 7 -14 -5 -9 -9 9 -9 14 -5 3 11 0 16 -3 11 : rosso b4
+  p 4 -13 -4 13 -4 10 0 -10 0 : giallo b1 netto
+  a 0 13 10 160 220 1.2 : bianco b0
+  a 0 13 10 -40 20 1.2 : bianco b0
+
+oggetto tubo_strada
+  r -4 -13 20 26 2 : acciaio b9
+  e -4 0 10 13.4 : argento b2
+  e -4 0 7.6 11 : inchiostro b0
+  p 4 -10.4 6 2.4 6 0 10 -8 10 : ferro b1
+  l -4 6.6 -4 9.6 0.8 : #f8f0c8 b0 netto
+  a 0 0 13 -62 62 1.4 : ferro netto
+  a 5 0 13 -62 62 1.4 : ferro netto
+
+oggetto turbina
+  e -1 1 13 13 : acciaio b4
+  r -2 -15.5 17 8 2 : acciaio b2.4
+  r 12.4 -16.5 3.6 10 0 : ferro
+  e -1 1 8 8 : inchiostro b0
+  l 0.53 2.29 6 1 1.8 : argento
+  l -0.83 2.99 3.95 5.95 1.8 : argento
+  l -2.29 2.53 -1 8 1.8 : argento
+  l -2.99 1.17 -5.95 5.95 1.8 : argento
+  l -2.53 -0.29 -8 1 1.8 : argento
+  l -1.17 -0.99 -5.95 -3.95 1.8 : argento
+  l 0.29 -0.53 -1 -6 1.8 : argento
+  l 0.99 0.83 3.95 -3.95 1.8 : argento
+  e -1 1 2.4 2.4 : oro b1.4
+
+oggetto unghiate = rosso
+  p 4 -10 -14 -7 -15 -7.6 2 -11 14 : $ b1.4
+  p 4 -3.4 -13 -0.4 -14 -2 2 -6 14 : $ b1.4
+  p 4 3.2 -12 6.2 -13 3.6 2 -1 14 : $ b1.4
+  p 4 9.8 -11 12.8 -12 9.2 2 4 14 : $ b1.4
+
+oggetto uovo_fritto
+  l 9 6 19 16 4 : legno_scuro
+  e -1 -1 14.6 12.6 : ferro b2
+  p 7 -10 -4 -3 -10 6 -8 10 0 5 7 -3 6 -9 5 : bianco
+  e 0 -1.6 4.4 4 : arancio b3
+  punto -2 -4 2 1 : #ffffff
+
+oggetto velo_acqua
+  s 27 1.4 -19 -9 -17.54 -8.18 -16.08 -7.59 -14.62 -7.4 -13.15 -7.66 -11.69 -8.31 -10.23 -9.14 -8.77 -9.94 -7.31 -10.47 -5.85 -10.59 -4.38 -10.25 -2.92 -9.56 -1.46 -8.72 0 -7.95 1.46 -7.48 2.92 -7.44 4.38 -7.84 5.85 -8.57 7.31 -9.42 8.77 -10.15 10.23 -10.56 11.69 -10.52 13.15 -10.06 14.62 -9.29 16.08 -8.44 17.54 -7.75 19 -7.42 : blu b0 netto
+  s 27 1.4 -19 1.45 -17.54 0.91 -16.08 0.1 -14.62 -0.73 -13.15 -1.36 -11.69 -1.6 -10.23 -1.39 -8.77 -0.79 -7.31 0.04 -5.85 0.85 -4.38 1.43 -2.92 1.6 -1.46 1.31 0 0.66 1.46 -0.18 2.92 -0.97 4.38 -1.49 5.85 -1.58 7.31 -1.23 8.77 -0.53 10.23 0.32 11.69 1.08 13.15 1.53 14.62 1.55 16.08 1.13 17.54 0.39 19 -0.46 : blu b0 netto
+  s 27 1.4 -19 7.79 -17.54 7.42 -16.08 7.51 -14.62 8.01 -13.15 8.79 -11.69 9.64 -10.23 10.3 -8.77 10.59 -7.31 10.44 -5.85 9.87 -4.38 9.06 -2.92 8.24 -1.46 7.62 0 7.4 1.46 7.63 2.92 8.25 4.38 9.08 5.85 9.89 7.31 10.44 8.77 10.59 10.23 10.29 11.69 9.62 13.15 8.78 14.62 8 16.08 7.5 17.54 7.43 19 7.8 : blu b0 netto
+
+oggetto vento = bianco
+  l -16 -8 0 -8 1.6 : $ b0
+  l -19 -1 1 -1 1.6 : $ b0
+  l -15 6 -1 6 1.6 : $ b0
+
+oggetto vetro_rotto
+  p 4 -16 -11 14 -13 16 10 -13 13 : vetro
+  l 1 0 -14 -9 1 : bianco b0 netto
+  l 1 0 -2 -12 1 : bianco b0 netto
+  l 1 0 13 -11 1 : bianco b0 netto
+  l 1 0 15 3 1 : bianco b0 netto
+  l 1 0 9 11 1 : bianco b0 netto
+  l 1 0 -4 12 1 : bianco b0 netto
+  l 1 0 -13 6 1 : bianco b0 netto
+  a 1 0 5 0 360 0.9 : bianco b0 netto
+  a 1 0 9 20 300 0.9 : bianco b0 netto
+  p 5 -1 -3 3 -2 4 2 0 3 -2 1 : inchiostro b0
+
+oggetto vite = grigio
+  p 4 -15 9 -10.6 -10 -6.6 -10 -11 9 : $ b1.6
+  l -13 8 -8.6 -9 0.9 : #f8f0c8 b0 netto
+  p 4 -9.6 -10 -6 -10 -4 9 -7.4 9 : ferro b1
+  p 4 -6.4 9 -2 -10 2 -10 -2.4 9 : $ b1.6
+  l -4.4 8 0 -9 0.9 : #f8f0c8 b0 netto
+  p 4 -1 -10 2.6 -10 4.6 9 1.2 9 : ferro b1
+  p 4 2.2 9 6.6 -10 10.6 -10 6.2 9 : $ b1.6
+  l 4.2 8 8.6 -9 0.9 : #f8f0c8 b0 netto
+  p 4 7.6 -10 11.2 -10 13.2 9 9.8 9 : ferro b1
+  p 4 10.8 9 15.2 -10 19.2 -10 14.8 9 : $ b1.6
+  l 12.8 8 17.2 -9 0.9 : #f8f0c8 b0 netto
+  l -18 0 18 0 0.8 : rosso netto
+
+oggetto volante = rosso
+  a 0 0 12.5 0 360 4.2 : nero
+  a 0 0 12.5 200 250 4.2 : $ netto
+  a 0 0 12.5 290 340 4.2 : $ netto
+  p 8 -11 -2 11 -2 9 2.4 3 3 2 12 -2 12 -3 3 -9 2.4 : ferro
+  e 0 0.4 4 4 : acciaio b2
+  e 0 0.4 2.2 2.2 : $ b1.4

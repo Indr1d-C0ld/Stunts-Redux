@@ -1,0 +1,10 @@
+# Case, un distributore, un ristorante: da appoggiare accanto alla strada.
+stampo Paesino
+misure 4 3
+pezzo 9f 0 0
+pezzo a3 2 0
+pezzo 99 1 0
+pezzo 9b 3 1
+pezzo af 0 2
+pezzo 99 2 2
+pezzo 9a 3 2

@@ -1,0 +1,221 @@
+# Porsche 911 Carrera 4, tipo 964, cambio manuale a 5 marce
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+
+[identita]
+id = "PC04"                       # codice dell'auto in Stunts
+nome = "Porsche 911 Carrera 4 (964)"
+breve = "Carrera 4"
+anno = 1989                       # [F56]
+categoria = "stradale"            # stradale | rally | fuoristrada | endurance | monoposto
+motore = "6 cilindri boxer 3.6 aspirato, raffreddato ad aria"
+scheda = "Motore posteriore a sbalzo, trazione integrale permanente"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 5.7                  # s, 0-100 km/h [F57]; Motor Sport 5,9 [F56], C&D 0-60 mph in 5,1 [F65]
+velocita_massima = 260.0          # km/h [F57]; 161 mph anche per ams [F65]
+quattrocento_metri = 13.8         # s, 0-400 m da fermo [C] dallo 0-100 mph in 13,0 s [F65]
+frenata_100 = 39.2                # m, da 100 km/h a 0 [C] dalla 60-0 mph in 120 ft di una 964 del 1992 [F62]
+laterale = 0.89                   # g, circa quello misurato da C&D su una 964 del 1992 (0,90) [F62]
+
+[massa]
+totale = 1502.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 1450 kg in ordine di marcia [F56]
+anteriore = 0.40                  # frazione del peso sull'asse anteriore [S]: due 964 pesate dai proprietari danno 0,38 e 0,395 [F63], qui c'è in più il ponte anteriore
+baricentro = 0.48                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.25                  # [F59]
+larghezza = 1.652                 # [F59]
+altezza = 1.32                    # [F59]
+passo = 2.272                     # [F57]
+carreggiata_ant = 1.380           # [F57]
+carreggiata_post = 1.374          # [F57]
+luce = 0.120                      # m, altezza da terra [S]
+
+[aerodinamica]
+cx = 0.32                         # [F56], [F57]
+area = 1.79                       # m2, area frontale [F61]
+cz_ant = 0.03                     # portanza quasi nulla in velocità [F65], valore [S]
+cz_post = 0.02                    # con lo spoiler mobile alzato, da 80 km/h [F56], valore [S]
+
+[motore]
+cilindrata = 3600                 # cm3 [F57]
+sovralimentato = false
+minimo = 880                      # giri/min [S]
+limitatore = 6900                 # giri/min [S]; zona rossa da 6800 [F56], 6700 secondo [F58]
+inerzia = 0.18                    # kg m2, volano e albero [S]
+coppia = [[880, 185], [2000, 238], [3000, 268], [4000, 294], [4800, 310], [5500, 304], [6100, 288], [6500, 266], [6900, 236]]   # giri/min, Nm: 310 Nm a 4800 e 184 kW a 6100 [F56], [F57], forma [S]
+
+[trasmissione]
+trazione = "integrale"            # posteriore | integrale
+marce = [3.500, 2.118, 1.444, 1.086, 0.868]   # cambio G64/00: seconda e terza [F60]; prima, quarta e quinta [S] prese dalla Carrera 2 [F59]
+retromarcia = 2.86                # [S] presa dalla Carrera 2 [F59]
+finale = 3.444                    # [F57]
+rendimento = 0.86                 # [S]
+cambiata = 0.35                   # s, coppia interrotta durante la cambiata [S]
+quota_ant = 0.31                  # frazione di coppia all'anteriore (integrali) [F56], [F64]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato [S]
+blocco_centro = 0.45              # frizione a lamelle a comando elettronico [F56], entità media [S]
+blocco_post = 0.40                # anche il posteriore a comando elettronico [F56], entità media [S]
+
+[luci]                            # i fari [S]
+portata = 46                      # m a cui la luce si dimezza
+apertura = 0.34                   # tangente di mezzo fascio
+quota = 0.66                      # m da terra
+
+[gomme]
+ant = "205/55 ZR 16"              # [F57]
+post = "225/50 ZR 16"             # [F57]
+raggio_ant = 0.307                # m, sotto carico [C]
+raggio_post = 0.306               # [C]
+mu = 1.00                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.09                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 7.5                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.11          # rapporto di scorrimento al picco [S]
+pressione = [2.5, 3.0]            # bar a freddo [A16]
+sterrato = 0.66                   # fattore di aderenza su terra [S]
+ghiaccio = 0.18                   # [S]
+erba = 0.49                       # [S]
+bagnato = 0.77                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 2.5                        # mm d'acqua che il battistrada manda via a 85 km/h [S]
+
+[sospensioni]
+frequenza_ant = 1.55              # Hz, oscillazione della massa sospesa [S]
+frequenza_post = 1.80             # [S]
+smorzamento = 0.42                # rapporto di smorzamento [S]
+corsa = 0.17                      # m, totale [S]
+antirollio = 0.40                 # frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.65             # quota delle barre sull'avantreno: sottosterzo voluto [F56], valore [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Bracci obliqui dietro e motore a sbalzo: sotto carico la coda si pianta, il muso scivola via.
+schema = ["mcpherson", "bracci_obliqui"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [0.0, -0.67]        # gradi da ferma, negativa se la ruota pende verso l'interno [T46]
+recupero = [11, 24]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.20, 0.17]        # gradi per ruota, positiva se le punte si chiudono [T46]
+sterzo_corsa = [-2.5, 1.0]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.06, 0.12]      # m da terra [S]
+anti = [0.10, 0.30]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.10, 0.03]        # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S] il sottosterzo che tutti le rimproverano [T45]
+incidenza = 4.4                   # gradi [T46]
+non_sospese = [34, 42]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S]
+gomma = [205, 225]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 9000                   # Nm per grado fra avantreno e retrotreno [S]
+
+[freni]
+coppia_massima = 5200.0           # Nm sulle quattro ruote [C] 1,15 volte la coppia di bloccaggio
+ripartizione = 0.56               # frazione all'anteriore [S]
+abs = true                        # Bosch [F56]
+capacita_termica = 15.0           # kJ/K dei quattro dischi ventilati [F57], misure e spessori [S]
+
+[sterzo]
+angolo_massimo = 25.0             # gradi alla ruota, media fra le due [C] dal diametro di volta di 12 m [F57]
+rapporto = 18.0                   # giri di volante per giro di ruota [S]
+servo = 0.5                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T49] servoassistito, entità [S]
+
+[aspetto]
+colore = "argento"                # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "coupe"                   # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Motore a sbalzo dietro e benzina davanti: teme i tamponamenti e le testate, i fianchi sono quasi vuoti; radiatore dell'olio nel parafango anteriore destro [D9].
+
+[struttura]
+telaio = "scocca portante d'acciaio zincato"   # [D9]
+muso = 0.93                       # m, sbalzo anteriore
+cabina = [1.30, 1.72, 2.80, 3.40]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [54.0, 380.0]
+fianco = [32.0, 400.0]
+post   = [70.0, 420.0]
+tetto  = [34.0, 340.0]
+fondo  = [175.0, 1050.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["plastica", 3.5]
+cofano         = ["acciaio", 0.8]
+parafanghi_ant = ["acciaio", 0.8]
+porte          = ["acciaio", 0.8]
+fiancate       = ["acciaio", 0.8]
+cofano_post    = ["alluminio", 1.0]
+coda           = ["plastica", 3.5]
+tetto          = ["acciaio", 0.8]
+fondo          = ["acciaio", 1.0]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+ala_post       = ["plastica", 3.0]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.45, 3.65], regge = 22.0, strappo = 18.0 }
+raffreddamento = { dove = [[0.62, 0.35, 0.45], [0.00, 0.60, 3.85]], regge = 8.0, strappo = 13.0 }
+lubrificazione = { dove = [0.60, 0.42, 2.95], regge = 9.0, strappo = 15.0 }
+scarico        = { dove = [0.30, 0.30, 3.95], regge = 11.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.35, 3.28], regge = 14.0, strappo = 17.0 }
+cambio         = { dove = [0.00, 0.35, 2.80], regge = 16.0, strappo = 18.0 }
+trasmissione   = { dove = [[0.00, 0.30, 0.93], [0.00, 0.30, 3.20]], regge = 14.0, strappo = 18.0 }
+sterzo         = { dove = [0.00, 0.30, 0.90], regge = 14.0, strappo = 14.0 }
+serbatoio      = { dove = [0.00, 0.50, 0.55], regge = 15.0, strappo = 16.0 }
+impianto       = { dove = [-0.40, 0.60, 0.35], regge = 16.0, strappo = 13.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 18.0, strappo = 17.0, botta = 7.4 }
+freni = { regge = 22.0, strappo = 18.0, limite = 700.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 17.0, strappo = 17.0, botta = 8.0 }
+gomme = { regge = 20.0, strappo = 18.0, botta = 8.6, a_terra = 1.00, usura = 58.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+aria = true                       # raffreddata ad aria: a portare via il calore è l'olio
+olio = 11.5
+benzina = 77.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.05                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Il motore dietro non si sposta: si lavora sulle barre e sulle pressioni, e si lascia fare alla centralina. Il tasto sul tunnel blocca tutto, ma solo a passo d'uomo.
+[assetto]
+campanatura_ant = [-1.75, 0.75]
+campanatura_post = [-1.75, 0.75]
+barra_ant = [-60, 120]
+barra_post = [-80, 80]
+ala_post = false
+
+[[assetto.scelta]]
+id = "pdas"
+nome = "Blocchi PDAS"
+nota = "La centralina decide quanto stringere. Col tasto i due differenziali si bloccano per ripartire dal ghiaccio, e sopra i quaranta all'ora si staccano da soli."
+posizioni = ["automatici", "tasto inserito"]
+effetti = [{}, { blocco_centro = 2, blocco_post = 1, fino_a = 40 }]
+
+[[assetto.scelta]]
+id = "spoiler"
+nome = "Spoiler posteriore"
+nota = "Esce da solo quando si va forte. Fermo in basso, il cofano è più bello e il retro più leggero."
+posizioni = ["automatico", "sempre chiuso"]
+effetti = [{}, { cz_post = 0.09, cx = -0.004 }]
+
+[[assetto.scelta]]
+id = "allestimento"
+nome = "Allestimento"
+nota = "Via sedili dietro, insonorizzante e servosterzo: come le auto da corsa per la coppa."
+posizioni = ["Carrera 4", "da coppa"]
+effetti = [{}, { massa = -150, ammortizzatori = 1.3, cambiata = 0.9 }]
+
+[[assetto.pronto]]
+nome = "Coppa Carrera"
+nota = "Bassa, dura, inclinata: il retro segue e non comanda più."
+voci = { allestimento = 1, altezza = -25, molle = 40, barra_ant = 40, barra_post = 20, campanatura = -1.25, estensione = 20 }
+
+[[assetto.pronto]]
+nome = "Passo Rolle a gennaio"
+nota = "Tasto inserito, gomme sgonfie e molle morbide: riparte da dove le altre restano."
+voci = { pdas = 1, pressione = -0.4, molle = -15, barra = -40, altezza = 10 }
+
+[[assetto.pronto]]
+nome = "Non si gira più"
+nota = "Barra dura davanti, morbida dietro, più freno sul muso: per chi alza il piede a metà curva."
+voci = { barra_ant = 60, barra_post = -50, ripartizione = 4, convergenza_post = 0.2, campanatura_post = -1, pressione_post = 0.2 }

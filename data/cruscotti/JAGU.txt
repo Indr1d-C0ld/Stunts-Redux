@@ -1,0 +1,48 @@
+# XJR-9: vasca di carbonio a vista, pannelli d'alluminio, un filo di verde. Ricostruita: descrizioni precise non se ne trovano
+curve 0.85
+gemello solido carbonio GRIGIO 2.6 9 0 -30 -30 246 -30 246 14 226 14 176 14 156 58 20 372 8 400 36 406 -30 406
+gemello tubo alluminio GRIGIO 6 11 196 -20 28 400
+gemello tubo tessuto GRIGIO 3 14 140 110 92 236
+solido carbonio GRIGIO 3 6 0 -30 -30 990 -30 990 14 -30 14
+specchio 664 42 120 30
+solido carbonio GRIGIO 3.4 20 0 -30 430 130 416 236 396 330 374 480 368 630 374 724 396 830 416 990 430 990 590 -30 590
+filo VERDE 9 2 -30 431 130 417 236 397 330 375 480 369 630 375 724 397 830 417 990 431
+solido alluminio GRIGIO 7.4 4 10 -20 452 212 440 222 590 -20 590
+solido alluminio GRIGIO 7.4 4 10 980 452 748 440 738 590 980 590
+solido alluminio GRIGIO 5.4 7 0 236 590 248 430 276 394 380 385 480 383 580 385 684 394 712 430 724 590
+incavo crespo GRIGIO 1.2 7 0 248 590 260 434 286 404 384 395 480 393 576 395 674 404 700 434 712 590
+vite 16 462 200 450 760 450 944 462 268 402 692 402
+bottone ROSSO 8 30 474 22 22
+nastro ROSSO 7 41 502 FUOCO
+levetta 80 486 1
+nastro GRIGIO 2 80 502 ACC
+levetta 112 486 1
+nastro GRIGIO 2 112 502 POMPA
+levetta 146 486 0
+nastro GRIGIO 2 146 502 LUCI
+bottone VERDE 8 172 474 22 22
+nastro VERDE 6 183 502 AVVIO
+interruttori 40 526 7 24
+targhetta GRIGIO 8 880 470 66 18 TWR 288
+strumenti avvitata
+quadrante giri 480 446 50 0 9000 1000 7200 -150 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 x1000
+strumenti nera
+quadrante olio_p 372 430 24 0 8 2 99 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 OLIO
+quadrante olio_t 306 438 24 40 160 40 140 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 T.O
+quadrante acqua 588 430 24 40 130 30 110 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 H2O
+quadrante benzina 654 438 24 0 1 0.5 99 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 F
+quadrante kmh 812 492 32 0 400 100 999 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 km/h
+spia olio 410 474 ROSSO
+spia batteria 410 486 ROSSO
+spia acqua 550 474 ARANCIO
+spia riserva 550 486 ARANCIO
+tubo tessuto ROSSO 6 4 868 590 880 540 930 512 990 506
+volante 480 532 158 13 3 GRIGIO 2.6 camoscio VERDE 7
+mozzo nudo 38 GRIGIO 7
+razze forate 17 90 -90 180
+bordo 366
+pilota corsa VERDE 5 CEMENTO 11 CEMENTO 10.5 VERDE 5.5
+fianco corsa GRIGIO 5 VERDE 5 -0.20 0.13 0.88 -0.20 0
+interno carbonio alluminio carbonio GRIGIO 3 GRIGIO 8 corsa
+luce ROSSO 10
+tergi 1

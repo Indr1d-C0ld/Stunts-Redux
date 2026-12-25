@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>it.melchior.stunts</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Stunts Redux</name>
+  <summary>Stunt driving simulator in pixel art</summary>
+  <summary xml:lang="it">Simulatore di guida acrobatica in pixel art</summary>
+  <description>
+    <p>Eleven cars simulated part by part, six rivals who obey the same physics, championships, a track editor, replays, setups, paint shop, weather and 668 achievements. Offline. The interface is in Italian, with a complete English translation included as a mod.</p>
+    <p xml:lang="it">Undici auto simulate pezzo per pezzo, sei avversari con la stessa fisica di chi gioca, campionati, un cantiere delle piste, replay, assetti, carrozzeria, meteo e 668 obiettivi. Senza rete.</p>
+  </description>
+  <launchable type="desktop-id">it.melchior.stunts.desktop</launchable>
+  <url type="homepage">https://github.com/Indr1d-C0ld/Stunts-Redux</url>
+  <url type="bugtracker">https://github.com/Indr1d-C0ld/Stunts-Redux/issues</url>
+  <developer id="io.github.indr1d_c0ld"><name>Indr1d-C0ld</name></developer>
+  <content_rating type="oars-1.1"/>
+  <screenshots><screenshot type="default"><image>https://raw.githubusercontent.com/Indr1d-C0ld/Stunts-Redux/v@VERSIONE@/docs/immagini/giro_della_morte.png</image></screenshot></screenshots>
+  <releases><release version="@VERSIONE@" date="@DATA@"/></releases>
+</component>

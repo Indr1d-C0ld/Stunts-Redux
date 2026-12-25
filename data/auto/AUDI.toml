@@ -1,0 +1,238 @@
+# Audi Sport quattro stradale (serie di omologazione per il Gruppo B)
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+
+[identita]
+id = "AUDI"                       # codice dell'auto in Stunts
+nome = "Audi Sport quattro"
+breve = "Sport quattro"
+anno = 1984                       # [F7]
+categoria = "rally"               # stradale | rally | fuoristrada | endurance | monoposto
+motore = "5 cilindri in linea 2.1 turbo, 20 valvole"
+scheda = "Motore anteriore longitudinale, trazione integrale permanente"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 4.9                  # s, 0-100 km/h, misurato; la casa dichiarava 5,1 [F4]
+velocita_massima = 250.0          # km/h [F4]
+quattrocento_metri = 13.6         # s, 0-400 m da fermo [F6]
+frenata_100 = 40.4                # m, da 100 km/h a 0, misurata [F4]
+laterale = 0.85                   # g, accelerazione laterale stabile [S]
+
+[massa]
+totale = 1346.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 1298 kg in ordine di marcia [F7], [F6]
+anteriore = 0.56                  # frazione del peso sull'asse anteriore [F4]
+baricentro = 0.51                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.16                  # [F5]
+larghezza = 1.78                  # [F5]
+altezza = 1.345                   # [F5]
+passo = 2.204                     # [F5]: 32 cm meno della quattro normale
+carreggiata_ant = 1.516           # [F5]
+carreggiata_post = 1.492          # [F5]
+luce = 0.098                      # m, altezza da terra [F6]
+
+[aerodinamica]
+cx = 0.42                         # [F6]
+area = 1.93                       # m2, area frontale con i passaruota allargati [S]
+cz_ant = 0.09                     # portanza sull'asse anteriore, positiva verso l'alto [S]
+cz_post = 0.08                    # [S]
+
+[motore]
+cilindrata = 2133                 # cm3 [F5]
+sovralimentato = true
+minimo = 900                      # giri/min [S]
+limitatore = 7400                 # giri/min [S]: a 250 km/h in quinta il motore è già a 7170; contagiri fino a 8000 [F8]
+inerzia = 0.17                    # kg m2, volano e albero [S]
+coppia = [[900, 140], [2000, 212], [3000, 300], [3700, 350], [4700, 347], [5700, 338], [6700, 321], [7400, 278]]   # giri/min, Nm a pressione piena: 350 Nm a 3700, 225 kW a 6700 [F7], [F6], forma [S]
+
+[turbo]
+pressione = 1.03                   # bar [A4]
+soglia = 2700                     # giri/min da cui la sovralimentazione diventa sensibile [S]
+piena = 3700                      # giri/min a cui è piena [C] regime di coppia massima; 1,2 bar col KKK K27 [F8]
+ritardo = 0.75                    # s, costante di tempo della risposta a pieno gas [S]
+base = 0.48                       # frazione della coppia massima disponibile senza sovralimentazione (compressione 8,0:1) [S]
+
+[trasmissione]
+trazione = "integrale"            # posteriore | integrale
+marce = [3.50, 2.08, 1.37, 0.96, 0.82]   # [F5], [F10]
+retromarcia = 3.46                # [F5]
+finale = 3.875                    # [F7], [F6]
+rendimento = 0.84                 # tre differenziali [S]
+cambiata = 0.38                   # s, coppia interrotta durante la cambiata [S]
+quota_ant = 0.50                  # frazione di coppia all'anteriore (integrali) [F8]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato [S]
+blocco_centro = 0.50              # bloccabile [F8], valore medio d'uso [S]
+blocco_post = 0.30                # bloccabile, valore medio d'uso [S]
+
+[luci]                            # i fari: quattro proiettori [S]
+portata = 52                      # m a cui la luce si dimezza
+apertura = 0.34                   # tangente di mezzo fascio
+quota = 0.68                      # m da terra
+
+[gomme]
+ant = "225/50 VR 15"              # [F5], [F9]; altre schede: 235/45 VR 15
+post = "225/50 VR 15"             # [F5], [F9]
+raggio_ant = 0.294                # m, sotto carico [C]
+raggio_post = 0.294               # [C]
+mu = 0.97                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.10                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 7.5                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.12          # rapporto di scorrimento al picco [S]
+pressione = [2.2, 2.2]            # bar a freddo [S]
+sterrato = 0.70                   # fattore di aderenza su terra [S]
+ghiaccio = 0.19                   # [S]
+erba = 0.53                       # [S]
+bagnato = 0.78                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 2.6                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; strette per la potenza che hanno
+
+[sospensioni]
+frequenza_ant = 1.65              # Hz, oscillazione della massa sospesa [S]
+frequenza_post = 1.75             # [S]
+smorzamento = 0.40                # rapporto di smorzamento [S]
+corsa = 0.18                      # m, totale [S]
+antirollio = 0.35                 # frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.52             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Montanti telescopici davanti e dietro, passo cortissimo: piega le ruote in rollio e si muove a scatti.
+schema = ["mcpherson", "mcpherson"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-0.83, -0.50]      # gradi da ferma, negativa se la ruota pende verso l'interno [T9] quattro a passo lungo
+recupero = [12, 13]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.0, -0.08]        # gradi per ruota, positiva se le punte si chiudono [T9] quattro a passo lungo
+sterzo_corsa = [-2.5, 0.5]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.06, 0.08]      # m da terra [S]
+anti = [0.10, 0.20]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.10, 0.02]        # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 1.5                   # gradi [T9]
+non_sospese = [42, 40]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S]
+gomma = [215, 215]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 7000                   # Nm per grado fra avantreno e retrotreno [S]
+
+[freni]
+coppia_massima = 4300.0           # Nm sulle quattro ruote [C] 1,15 volte la coppia di bloccaggio
+ripartizione = 0.68               # frazione all'anteriore [S]
+abs = true                        # disinseribile dal posto di guida [F8], [F9]
+capacita_termica = 13.5           # kJ/K dei quattro dischi [C] dischi anteriori da 295 mm [F8], spessori [S]
+
+[sterzo]
+angolo_massimo = 28.5             # gradi alla ruota, media fra le due [C] dal diametro di volta di 10,3-11,0 m [F5]
+rapporto = 20.5                   # giri di volante per giro di ruota [C] da 3,25 giri [T7]
+servo = 0.5                       # quanto della fatica toglie il servosterzo, da 0 a 1 [S]
+
+[aspetto]
+colore = "bianco"                 # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "coupe"                   # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Il cinque cilindri sta davanti all'asse: una testata arriva subito al motore; assetto da rally, regge i salti.
+
+[struttura]
+telaio = "scocca d'acciaio, pannelli in kevlar e vetroresina, porte d'acciaio"   # [D2]
+muso = 0.94                       # m, sbalzo anteriore
+cabina = [1.30, 1.88, 2.90, 3.55]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [56.0, 430.0]
+fianco = [28.0, 360.0]
+post   = [62.0, 290.0]
+tetto  = [30.0, 300.0]
+fondo  = [180.0, 1050.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["kevlar", 2.5]
+cofano         = ["kevlar", 2.2]
+parafanghi_ant = ["kevlar", 2.2]
+porte          = ["acciaio", 0.8]
+fiancate       = ["kevlar", 2.2]
+cofano_post    = ["vetroresina", 2.5]
+coda           = ["kevlar", 2.5]
+tetto          = ["kevlar", 2.2]
+fondo          = ["acciaio", 1.0]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+ala_post       = ["plastica", 3.0]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.50, 0.52], regge = 24.0, strappo = 17.0 }
+raffreddamento = { dove = [-0.42, 0.50, 0.24], regge = 7.0, strappo = 12.0 }
+lubrificazione = { dove = [0.00, 0.20, 0.55], regge = 8.0, strappo = 14.0 }
+turbo          = { dove = [0.32, 0.50, 0.55], regge = 10.0, strappo = 15.0 }
+scarico        = { dove = [0.20, 0.22, 2.60], regge = 9.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.35, 0.95], regge = 14.0, strappo = 17.0 }
+cambio         = { dove = [0.00, 0.35, 1.20], regge = 16.0, strappo = 17.0 }
+trasmissione   = { dove = [[0.00, 0.30, 1.00], [0.00, 0.30, 3.16]], regge = 14.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.40, 0.95], regge = 14.0, strappo = 15.0 }
+serbatoio      = { dove = [0.00, 0.35, 3.55], regge = 14.0, strappo = 17.0 }
+impianto       = { dove = [0.40, 0.50, 3.70], regge = 14.0, strappo = 14.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 22.0, strappo = 17.0, botta = 8.0 }
+freni = { regge = 24.0, strappo = 18.0, limite = 720.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 20.0, strappo = 17.0, botta = 8.4 }
+gomme = { regge = 22.0, strappo = 18.0, botta = 9.0, a_terra = 0.95, usura = 55.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 9.0
+olio = 6.0
+benzina = 90.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.05                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Corta, con cinque cilindri a sbalzo davanti alle ruote: l'assetto serve a farla girare. I blocchi si inseriscono da una manopola, e l'ABS si esclude.
+[assetto]
+altezza = [-30, 60]
+campanatura_ant = [-2.5, 0.75]      # col montante si arriva fin qui
+campanatura_post = [-2.0, 1.0]
+turbo = [-0.3, 0.3]
+barra_ant = [-100, 100]
+barra_post = [-100, 200]            # la più dura dietro è il modo classico di farla girare
+ala_post = { gradi = [-6, 8], cz = -0.007, cx = 0.0015 }      # il labbro sul portellone [S]
+
+[[assetto.scelta]]
+id = "blocchi"
+nome = "Differenziali"
+nota = "I due comandi sul tunnel. Inseriti tengono insieme gli assi anche sul ghiaccio, ma sull'asfalto l'auto punta i piedi; e l'ABS si esclude da solo."
+posizioni = ["liberi", "centrale bloccato", "centrale e posteriore"]
+effetti = [{}, { blocco_centro = 2, abs = 0 }, { blocco_centro = 2, blocco_post = 1, abs = 0 }]
+
+[[assetto.scelta]]
+id = "abs_motore"
+nome = "ABS"
+nota = "Un tasto sul cruscotto lo esclude: sulla neve e sulla ghiaia si frena meglio facendo il mucchietto davanti alle ruote."
+posizioni = ["inserito", "escluso"]
+effetti = [{}, { abs = 0 }]
+
+[[assetto.scelta]]
+id = "gomme_montate"
+nome = "Gomme"
+nota = "Le gomme da rally: scolpite per la terra, coi chiodi per il ghiaccio. Sull'asfalto ne pagano il prezzo, e i chiodi più di tutte."
+posizioni = ["stradali", "da terra", "chiodate"]
+effetti = [{}, { presa = 0.93, terra = 1.17, neve = 1.5, erba = 1.14, usura = 0.8, drena = 1.4 }, { presa = 0.82, terra = 1.12, neve = 2.3, erba = 1.18, usura = 0.6, bagnato = 0.93, drena = 1.2, da_neve = 1 }]
+
+[[assetto.scelta]]
+id = "piastra"
+nome = "Protezione del motore"
+nota = "Una piastra d'alluminio sotto coppa e radiatore: regge gli atterraggi, e pesa tutta davanti."
+posizioni = ["nessuna", "piastra"]
+effetti = [{}, { massa = 16, fondo = 1.8, cx = 0.004 }]
+
+[[assetto.pronto]]
+nome = "Pikes Peak"
+nota = "Per la salita di terra: alta, morbida, gomme scolpite e centrale bloccato. Il retro fa il lavoro del volante."
+voci = { gomme_montate = 1, blocchi = 1, altezza = 40, molle = -10, barra_ant = -60, barra_post = 60, pressione = -0.2, ripartizione = -5 }
+
+[[assetto.pronto]]
+nome = "Montecarlo di notte"
+nota = "Chiodi, tutto bloccato e corsa lunga: sul ghiaccio non ce n'è per nessuno, sull'asfalto asciutto si vede."
+voci = { gomme_montate = 2, blocchi = 2, altezza = 20, molle = -20, barra = -50, pressione = -0.3 }
+
+[[assetto.pronto]]
+nome = "Contro il sottosterzo"
+nota = "L'asfalto: davanti morbida e inclinata, dietro dura, freno spostato indietro."
+voci = { campanatura_ant = -1.5, barra_ant = -60, barra_post = 150, molle_post = 25, altezza = -15, ripartizione = -4 }

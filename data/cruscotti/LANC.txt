@@ -1,0 +1,48 @@
+# Delta integrale: quadro rettangolare fitto di strumenti gialli, spie in fila, Alcantara grigia, volante a tre razze nere
+curve 0.35
+gemello solido tessuto GRIGIO 7 7 0 -30 -30 104 -30 104 20 84 20 54 20 51 48 18 385 18 402 34 408 -30 408
+gemello filo GRIGIO 3 3 104 20 84 20 54 20 51 48 18 385 18 402 34 408
+solido tessuto GRIGIO 8 6 0 -30 -30 990 -30 990 20 -30 20
+gemello solido plastica GRIGIO 5.4 8 16 130 -20 372 -20 368 30 138 30
+specchio 396 24 168 32
+solido plastica GRIGIO 4 16 0 -30 402 160 396 480 393 800 396 990 402 990 590 -30 590
+gemello incavo plastica GRIGIO 1 2 1 24 402 210 402 210 407 24 407
+solido plastica GRIGIO 4.4 15 20 212 590 226 386 252 362 480 359 708 362 734 386 748 590
+incavo plastica GRIGIO 0.9 7 14 236 590 247 390 264 376 480 374 696 376 713 390 724 590
+filo GRIGIO 7 1 247 390 264 376 480 374 696 376 713 390
+gemello solido camoscio CEMENTO 6 13 16 -30 474 110 470 212 469 206 590 -30 590
+gemello cucitura CEMENTO 10 -10 479 206 479
+bocchetta GRIGIO 3 26 424 78 28 1
+bocchetta GRIGIO 3 122 424 78 28 1
+bocchetta GRIGIO 3 756 418 78 28 1
+bocchetta GRIGIO 3 852 418 78 28 1
+autoradio cassetta 26 488
+bottone GRIGIO 4 190 488 16 22
+bottone ARANCIO 7 190 514 16 22
+strumenti nera
+quadrante kmh 410 444 50 0 240 20 999 -140 140 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 km/h
+quadrante giri 550 444 50 0 8000 1000 6500 -140 140 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 x1000
+quadrante turbo 480 408 18 0 1 0.25 0.9 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 BAR
+quadrante acqua 480 466 18 40 130 45 115 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 H2O
+quadrante olio_p 278 406 20 0 8 4 99 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 OLIO
+quadrante volt 272 462 20 10 16 3 99 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 V
+quadrante olio_t 682 406 20 40 160 40 140 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 T.O
+quadrante benzina 688 462 20 0 1 0.5 99 -120 120 GRIGIO 0.8 ARANCIO 12 ARANCIO 13 F
+spia olio 451 489 ROSSO
+spia batteria 509 489 ROSSO
+spia freno 467 437 ROSSO
+spia abs 480 437 ARANCIO
+spia riserva 493 437 ARANCIO
+spia turbo 310 388 VERDE
+cambio cuffia GRIGIO 3
+leva 860 506 0 GRIGIO GRIGIO
+volante 480 530 168 13 3 GRIGIO 2.8 forato ROSSO 9
+mozzo pulsante 40 GRIGIO 2.6
+razze nere 17 90 -90 180
+bordo 362
+pilota corsa BLU 5 ROSSO 8 CEMENTO 10.5 BLU 6
+fianco stradale GRIGIO 4 CEMENTO 6 -0.31 0.21 0.66 -0.20 1
+interno plastica camoscio tessuto GRIGIO 7.4 ROSSO 7.5 corsa
+portiera manovella altoparlante maniglione
+luce ARANCIO 12
+tergi 2

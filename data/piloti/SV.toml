@@ -1,0 +1,44 @@
+# Skid Vicious, avversario numero 6 di Stunts. Carattere e testi sono nostri; le velocità sono la tabella dell'originale.
+
+[identita]
+id = "SV"
+numero = 6
+nome = "Skid Vicious"
+soprannome = "Il fuoriclasse"
+eta = 34
+esperienza = "20 anni"
+forte = "tutto"
+debole = "nessuno, dice lui"
+profilo = ["Ha imparato seminando la polizia di New York.", "Il più veloce del circuito su ogni fondo. Non parlargli."]
+colori = ["nero", "bianco"]          # il secondo si usa se il giocatore ha già il primo
+
+[originale]                        # velocità bersaglio in miglia orarie, dalla risorsa "sped" del file OPP6.PRE
+rettilineo = [200, 150, 100]     # asfalto, terra, ghiaccio
+curva_stretta = [50, 30, 20]
+curva_larga = [100, 80, 40]
+parabolica = 175
+rampa = 115
+slalom = 60
+chiocciola = 50
+chicane = 150
+giro_della_morte = 140
+tubo = 50                          # anche l'avvitamento
+
+[guida]                            # la parte nuova: come usa la stessa fisica del giocatore
+margine = 0.92                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.96                    # 1: ogni curva uguale alla precedente; più bassa: stime sbagliate e linee sporche
+reazione = 0.14                    # s, dal verde al gas
+corpo_a_corpo = 0.55               # 0 gira al largo, 1 si appoggia
+difesa = 0.60                      # quanto copre la linea a chi lo insegue
+
+[veste]                            # la sua livrea, su qualunque auto corra: le stesse voci del garage (docs/MOD.md, "Le vesti")
+voci = "livrea=filetti seconda=rosso terza=perla numero=6 tabella=nessuna carattere=corsivo numero_colore=rosso vetri=neri casco=nero casco_fascia=rosso tuta=nero"
+
+[voci]
+via = ["Cerca di starmi dietro.", "Finiamola in fretta."]
+sorpassa = ["Fine della lezione.", "Levati."]
+superato = ["Goditela finché dura.", "Un errore. L'ultimo."]
+contatto = ["Togliti dalla mia linea.", "Hai finito?"]
+incidente = ["Non è finita qui.", "Non hai visto niente."]
+vince = ["Il tempo dice tutto.", "Prova con Bernie."]
+perde = ["Fortuna. Rifacciamola.", "Non raccontarlo in giro."]

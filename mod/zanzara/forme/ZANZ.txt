@@ -1,0 +1,56 @@
+# Zanzara 700: micro-berlina a motore posteriore, cofano dietro tenuto socchiuso per respirare.
+# Le quote sono in metri. La prima è sempre la distanza dal muso, la seconda l'altezza da terra o la distanza dalla mezzeria.
+sbalzo 0.54
+occhi 1.42 1.06 -0.28
+gomme 0.165 0.185
+cerchio fori 8 11 0.150 0.150
+spigolo 34
+# il profilo visto di lato: due valori alla stessa distanza fanno uno spigolo
+alto 0:0.50 0.05:0.60 0.18:0.70 0.50:0.80 0.86:0.85 0.86:0.85 1.00:1.04 1.18:1.235 1.45:1.31 1.90:1.32 2.34:1.24 2.34:1.24 2.66:0.95 2.66:0.95 2.84:0.86 2.96:0.72 3.02:0.56
+cintura 0:0.44 0.05:0.52 0.18:0.60 0.50:0.72 0.90:0.80 1.90:0.82 2.40:0.82 2.70:0.78 2.92:0.66 3.02:0.50
+fianco 0:0.36 0.54:0.46 1.45:0.44 2.38:0.46 3.02:0.40
+fondo 0:0.26 0.20:0.18 2.70:0.18 3.02:0.28
+# mezza larghezza in basso, alla cintura e sul tetto
+largo 0:0.42 0.05:0.52 0.18:0.62 0.40:0.675 0.54:0.69 0.72:0.68 1.00:0.65 2.00:0.655 2.20:0.685 2.38:0.69 2.60:0.675 2.88:0.60 3.02:0.46
+largo_cintura 0:0.36 0.05:0.46 0.18:0.55 0.54:0.60 1.00:0.60 2.00:0.60 2.50:0.58 2.88:0.50 3.02:0.38
+largo_tetto 0:0.30 0.18:0.42 0.86:0.50 1.18:0.455 1.45:0.46 2.34:0.43 2.66:0.50 2.88:0.44 3.02:0.32
+# vetri
+sopra VETRO 0.90 0 0.90 0.47 1.16 0.415 1.16 0
+riga_sopra NERO 0.020 0.88 0 0.88 0.50 1.18 0.45 1.18 0
+sopra VETRO 2.38 0 2.38 0.37 2.60 0.43 2.60 0
+riga_sopra NERO 0.020 2.36 0 2.36 0.40 2.62 0.46 2.62 0
+lato VETRO 1.02 0.86 1.24 1.17 1.68 1.235 1.72 0.865
+lato VETRO 1.78 0.865 1.75 1.235 2.12 1.20 2.34 0.90 2.30 0.87
+riga_lato NERO 0.012 0.94 0.82 0.98 0.30 1.72 0.29 1.75 0.84
+# striscia nera e tondo bianco da gara
+sopra NERO 0.02 0.10 0.86 0.20
+sopra NERO 1.20 0.10 2.32 0.20
+lato BIANCO 1.20 0.42 1.28 0.36 1.42 0.36 1.50 0.42 1.50 0.62 1.42 0.70 1.28 0.70 1.20 0.62
+lato NERO 1.33 0.41 1.38 0.65
+lato NERO 0 0.0 3.02 0.235
+riga_lato CROMO 0.012 0.10 0.60 0.50 0.70 0.95 0.76
+lato FRECCIA 0.10 0.50 0.17 0.55
+# muso: un baffo cromato; i due occhi tondi sono più sotto, fra i pezzi aggiunti
+riga_muso CROMO 0.018 0 0.52 0.22 0.55
+muso FRECCIA 0.30 0.40 0.42 0.44
+muso NERO 0 0.18 0.50 0.30
+riga_muso CROMO 0.028 0 0.36 0.46 0.36
+targa_muso 0.30 0.26
+# coda: feritoie, due fanalini, lo scarico al centro
+coda LAMELLE 0 0.56 0.30 0.70
+riga_coda CROMO 0.028 0 0.38 0.46 0.38
+coda NERO 0 0.18 0.46 0.32
+coda CROMO 0.06 0.24 0.13 0.31
+targa_coda 0.46 0.40
+# pezzi aggiunti: colore, da x a x, poi il profilo visto di lato
+prisma VERNICE -0.42 0.42 2.66 0.955 2.66 0.975 3.04 1.06 3.05 1.035
+prisma NERO -0.36 0.36 2.70 0.80 2.70 0.94 2.96 0.98 2.94 0.72
+prisma GRIGIO -0.30 -0.27 2.90 0.76 2.90 1.02 2.93 1.02 2.93 0.76
+prisma GRIGIO 0.27 0.30 2.90 0.76 2.90 1.02 2.93 1.02 2.93 0.76
+prisma VERNICE 0.60 0.72 0.98 0.86 0.98 0.95 1.05 0.95 1.05 0.86
+prisma VETRO 0.61 0.71 1.05 0.87 1.05 0.94 1.055 0.94 1.055 0.87
+prisma STOP 0.36 0.47 2.90 0.50 2.88 0.66 2.985 0.655 3.01 0.50
+prisma FRECCIA 0.36 0.47 2.88 0.665 2.86 0.71 2.95 0.70 2.98 0.665
+# sfere: colore, distanza dal muso, altezza, distanza dalla mezzeria, poi i tre raggi (lungo, alto, largo)
+sfera CROMO 0.155 0.605 0.435 0.085 0.112 0.112
+sfera FARO 0.125 0.605 0.435 0.085 0.092 0.092

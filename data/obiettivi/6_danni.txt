@@ -1,0 +1,86 @@
+categoria danni | Danni | ottagono | griglia | rosa
+
+serie incidenti
+conta incidenti
+gradi 1 25 100 400
+nomi Capita | Recidivo | Manichino | Prova d'urto
+dice Fai {n} incidenti.
+uno Fai un incidente.
+icone esplosione *0.8 ; punto_esclamativo 0 0 *0.7 | calendario:X ; teschio 7 6 *0.5 | manichino | muro 7 0 *0.8 ; auto:LANC_lato -7 5 *0.7 ; esplosione 2 -4 *0.45
+
+serie rotti
+conta rotti
+gradi 10 100 500 2000
+nomi Che cos'è questo rumore? | Sfasciacarrozze | Demolitore | Buco nero
+dice Rompi {n} pezzi dell'auto.
+icone orecchio ; bullone 9 7 *0.45 | scocca_nuda ; carro 0 -8 *0.5 | palla_demolizione | spirale_nera ; ruota 7 -5 *0.35 ; bullone -8 6 *0.35
+
+serie staccati
+conta staccati
+gradi 5 60 300 1200
+nomi Hai perso qualcosa | Briciole di Pollicino | Mercatino dell'usato | Dieta drastica
+dice Perdi {n} pezzi per strada.
+icone parafango 0 0 ; punto_domanda 8 -7 *0.5 | strada ; bullone -3 9 *0.45 ; specchietto 2 1 *0.35 ; faro -1 -6 *0.25 | tenda_mercato ; ruota -7 7 *0.4 ; faro 6 8 *0.4 | bilancia ; scocca_nuda 0 -5 *0.7
+
+serie forate
+conta forate
+gradi 1 15 60 200
+nomi Pssss | Gommista | Chiodi ovunque | Montagna di gomme
+dice Distruggi {n} gomme.
+uno Distruggi una gomma.
+icone forata | cric 0 4 *0.85 ; ruota 0 -6 *0.55 | chiodi | pila_gomme
+
+serie vetri
+conta vetri
+gradi 5 50 250 1000
+nomi Spiffero | Sette anni di guai | Vetraio | Mille pezzi
+dice Rompi {n} fra vetri, fari e specchi.
+icone finestrino ; vento 0 0 *0.6 | specchietto ; gatto_nero 0 5 *0.5 | vetro_rotto ; mano_guanto 8 6 *0.5 | puzzle
+
+serie motori
+conta rotti/pezzo:motore
+gradi 1 5 20 60
+nomi Fumo bianco | Biella in libertà | Colata | Fonderia
+dice Rompi {n} motori.
+uno Rompi un motore.
+icone auto:PC04_lato 0 7 *0.8 ; fumo:bianco 5 -5 *0.6 | biella_rotta | secchio ; fuoco 0 -6 *0.6 | ciminiera
+
+serie capovolte
+conta capovolte
+gradi 1 10 40 150
+nomi Tartaruga | Frittata | Pancia al sole | Scarabeo
+dice Finisci {n} volte ruote all'aria.
+uno Finisci ruote all'aria.
+icone tartaruga @180 | uovo_fritto | sole 0 -4 *0.8 ; auto:VETT_lato 0 9 *0.75 @180 | scarabeo @180
+
+serie ammollo
+conta ammollo
+gradi 1 10 40 120
+nomi Splash | Pesce fuor d'acqua | Palombaro | Atlantide
+dice Finisci {n} volte in acqua.
+uno Finisci in acqua.
+icone ^acqua ; auto:FGTO_lato 0 0 *0.75 @18 ; goccia -8 -9 *0.4 ; goccia 6 -11 *0.35 | ^acqua ; squalo 0 -1 *0.85 | palombaro | ^colonna 0 -2 ; velo_acqua ; squalo 5 -6 *0.4
+
+serie officina
+conta officina
+gradi 1 10 45 180
+unita minuti
+nomi Un attimo e ho fatto | Mani unte | Straordinari | Catena di montaggio
+dice Fai lavorare i meccanici per {n} minuti.
+uno Fai lavorare i meccanici per un minuto.
+icone chiave_inglese | mano:pelle ; macchia 2 4 *0.6 | scatola_attrezzi 0 5 *0.8 ; luna 8 -9 *0.45 | ingranaggi ; auto:LANC_lato 0 9 *0.6
+
+serie botta
+conta max/botta
+gradi 5 15 30 50
+unita m/s
+nomi Toc toc | Airbag? Nel 1990? | Muro contro muro | Meteorite
+dice Prendi un colpo da {n} metri al secondo.
+icone pugno 3 0 *0.9 ; porta -9 0 *0.6 | palloncino ; volante 0 8 *0.55 | muro ; esplosione 0 0 *0.55 | meteorite
+
+serie rimesse
+conta rimesse
+gradi 5 50 200 800
+nomi Riprovo | Carro attrezzi | Abbonato al soccorso | Non mollo
+dice Fatti rimettere in pista {n} volte.
+icone torna_indietro | carro | telefono ; carro 7 8 *0.45 | cane ; ruota 7 6 *0.35

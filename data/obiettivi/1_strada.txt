@@ -1,0 +1,116 @@
+categoria strada | Strada | quadrato | diagonali | blu
+
+serie km
+conta km
+gradi 10 200 1600 3940
+unita km
+nomi Rodaggio | Gita fuori porta | Da Trieste a Trapani | Route 66
+dice Percorri {n} km in tutto.
+icone strada ; ruota 7 6 *0.55 | strada ; sole 9 -9 *0.5 ; auto:PC04_muso 0 6 *0.8 | globo ; frecciona:rosso 0 2 *0.6 @35 | ^asfalto ; duna 0 -4 ; cactus -12 -3 *0.7 ; scudo66 5 -2 *0.9
+
+serie ore
+conta ore
+gradi 1 5 24 100
+unita ore
+nomi Patente fresca | Autista della domenica | Ventiquattr'ore | Il sedile ha preso la forma
+dice Guida per {n} ore in tutto.
+uno Guida per un'ora in tutto.
+icone tesserino ; ruota 8 8 *0.4 | volante *0.9 ; cappello 0 -8 *0.6 | orologio ; luna 9 -9 *0.45 | poltrona ; volante:oro 0 -2 *0.55
+
+serie corse
+conta corse
+gradi 5 50 200 600
+nomi Semaforo verde | Abbonamento | Cliente fisso | Vivo qui
+dice Parti per {n} corse.
+icone semaforo:verde | biglietto @-12 ; spunta 8 8 *0.55 | caffe -5 3 *0.8 ; casco:blu 7 -4 *0.6 | tenda 0 2 ; pila_gomme 10 7 *0.45
+
+serie mondi
+conta arrivi/scenario:*
+gradi 2 3 4 5
+nomi Cartolina | Valigia pronta | Cambio di stagione | Cinque mondi
+dice Arriva al traguardo in {n} scenari diversi.
+icone foto | valigia ; stella 8 -6 *0.4 | albero -6 0 *0.8 ; fiocco 8 -3 *0.7 | globo 0 -1 *0.85 ; serto
+
+serie piste
+conta arrivi/pista:*
+gradi 3 12 25 41
+nomi Turista | Esploratore | Cartografo | Non ne manca nessuna
+dice Arriva al traguardo su {n} piste diverse.
+icone macchina_foto ; occhiali_sole 0 -9 *0.6 | bussola | progetto ; compasso 6 -2 *0.7 | scaffale 0 0 ; corona 0 -10 *0.55
+
+serie terra
+conta km_terra
+gradi 1 8 30 100
+unita km
+nomi Scarpe sporche | Polverone | Mille curve bianche | Signore della polvere
+dice Percorri {n} km sullo sterrato.
+uno Percorri un chilometro sullo sterrato.
+icone scarpa ; goccia:marrone 9 8 *0.4 | ^terra ; fumo:sabbia -9 2 *0.75 ; auto:AUDI_coda 5 5 *0.62 | tornante:oliva ; polvere 9 8 *0.5 | ^terra ; auto:LANC_muso 0 2 *0.85 ; corona 0 -11 *0.5
+
+serie gelo
+conta km_gelo
+gradi 1 10 40 120
+unita km
+nomi Attenti al gradino | Pattinatore | Notte di Montecarlo | Zero assoluto
+dice Percorri {n} km su neve e ghiaccio.
+uno Percorri un chilometro su neve e ghiaccio.
+icone fiocco ; avviso 8 8 *0.5 | ghiaccio 0 2 ; ruota 4 -4 *0.55 | ^neve_suolo ; luna 10 -10 *0.4 ; abete:neve -11 -1 *0.7 ; auto:LANC_lato 3 5 *0.7 | termometro -4 0 ; fiocco 7 -4 *0.6
+
+serie erba
+conta km_erba
+gradi 1 10 50 150
+unita km
+nomi Ho visto un coniglio | Scampagnata | Tosaerba | Il contadino mi conosce
+dice Percorri {n} km fuori strada.
+uno Percorri un chilometro fuori strada.
+icone ^prato ; coniglio 0 0 *0.85 | ^prato ; panino 0 0 *0.7 ; fiore 11 -2 *0.5 | tosaerba | ^prato ; trattore 1 0 *0.85 ; mano:pelle -11 -8 *0.4
+
+serie giorni
+conta giorni/*
+gradi 2 7 30 100
+nomi Rieccoti | Una settimana di pista | Un mese al volante | Cento giorni
+dice Corri in {n} giorni diversi.
+icone porta:open ; mano:pelle 6 2 *0.5 | calendario:7 | calendario:30 ; volante 11 10 *0.38 | calendario:100 0 0 *0.85 ; serto
+
+serie litri
+conta litri
+gradi 20 200 1000 3000
+unita litri
+nomi Un pieno | Il benzinaio ringrazia | Autobotte | Petroliera
+dice Consuma {n} litri di carburante.
+icone tanica | benzina ; cuore 9 -8 *0.4 | camion ; goccia 7 -6 *0.45 | ^acqua ; nave 0 -1 *0.95
+
+serie deserto
+conta arrivi/scenario:0
+gradi 2 10 30 80
+nomi Sabbia nelle scarpe | Miraggio | Carovana | Re del deserto
+dice Finisci {n} corse nel deserto.
+icone duna ; scarpa 0 -5 *0.65 | duna 0 3 ; palma 0 -3 *0.65 ; onda 0 9 *0.6 | duna 0 5 ; cammello 0 -2 *0.85 | duna 0 6 ; cactus -9 -1 *0.7 ; corona 5 -5 *0.75
+
+serie tropici
+conta arrivi/scenario:1
+gradi 2 10 30 80
+nomi Crema solare | Palma pettinata | Naufrago per scelta | Monsone
+dice Finisci {n} corse ai tropici.
+icone sole ; occhiali_sole 0 1 *0.7 | palma ; vento 0 -8 *0.6 | ^acqua ; palma 4 -4 *0.75 ; salvagente -9 6 *0.4 | nuvola:ardesia 0 -5 ; fulmine 5 6 *0.6 ; goccia -8 8 *0.35 ; goccia -1 11 *0.35
+
+serie alpi
+conta arrivi/scenario:2
+gradi 2 10 30 80
+nomi Aria fina | Stella alpina | Passo aperto | Sopra le nuvole
+dice Finisci {n} corse sulle Alpi.
+icone montagna | montagna 0 2 *0.9 ; fiore:bianco 7 6 *0.6 | montagna 0 -2 ; galleria:neve 0 6 *0.6 | montagna 0 -3 *0.9 ; nuvola -7 9 *0.55 ; nuvola 8 7 *0.6 ; aquila 0 -9 *0.45
+
+serie citta
+conta arrivi/scenario:3
+gradi 2 10 30 80
+nomi Ora di punta | Tangenziale | Quale semaforo? | Luci della città
+dice Finisci {n} corse in città.
+icone grattacieli ; orologio 8 7 *0.45 | grattacieli 0 -3 ; strada 0 9 *0.6 | semaforo:rosso -5 0 *0.9 ; vento 9 3 *0.6 | grattacieli 0 2 ; luna 9 -11 *0.45 ; stella -11 -11 *0.3
+
+serie campagna
+conta arrivi/scenario:4
+gradi 2 10 30 80
+nomi Chilometro zero | Trattore in vista | Pale al vento | Don Chisciotte
+dice Finisci {n} corse in campagna.
+icone mela -3 -1 *0.9 ; formaggio 7 7 *0.55 | trattore ; avviso 9 -9 *0.45 | mulino | mulino 5 -1 *0.85 ; cavallo -8 6 *0.65

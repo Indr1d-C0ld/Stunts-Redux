@@ -1,0 +1,212 @@
+# Jaguar XJR-9 IMSA GTP (TWR, Castrol), assetto Daytona 1988
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+# Configurazione dichiarata: V12 6.0 a due valvole, carico aerodinamico "Daytona", rapporti lunghi per il catino.
+
+[identita]
+id = "JAGU"                       # codice dell'auto in Stunts
+nome = "Jaguar XJR-9 IMSA"
+breve = "XJR-9"
+anno = 1988                       # [F30]
+categoria = "endurance"           # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V12 60° 6.0 aspirato, 24 valvole"
+scheda = "Prototipo IMSA GTP, motore centrale, effetto suolo"
+
+[attese]                          # nessuna prova di accelerazione pubblicata trovata: valori calcolati con un modello longitudinale semplice, senza fonte
+zero_cento = 3.1                  # s, 0-100 km/h [C]
+velocita_massima = 316.0          # km/h [C] da potenza e resistenza misurata; a Daytona perdeva terreno dalle 962, sul catino da 210 mph [F29]
+quattrocento_metri = 10.3         # s, 0-400 m da fermo [C]
+frenata_100 = 26.0                # m, da 100 km/h a 0 [C] al 95% di mu, con deportanza e resistenza dell'aria
+laterale = 1.50                   # g, stabile a circa 100 km/h, quasi solo gomma; a 250 km/h si va oltre 2,5 [S]
+
+[massa]
+totale = 1030.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 881 kg [F32] + 30 di liquidi + 44 di benzina; peso IMSA non trovato
+anteriore = 0.40                  # frazione del peso sull'asse anteriore [F31]
+baricentro = 0.39                 # m, altezza dal suolo, alta per un prototipo per via del V12 [F34], valore [S]
+
+[dimensioni]
+lunghezza = 4.78                  # [F32]
+larghezza = 2.00                  # [F32]
+altezza = 1.10                    # [F32]
+passo = 2.78                      # [F32]
+carreggiata_ant = 1.50            # [F32]
+carreggiata_post = 1.50           # [F32]
+luce = 0.110   # assetto da acrobazie; in gara 0.050: m, altezza da terra [S]
+
+[aerodinamica]
+cx = 0.555                        # [C] cx per area = 1,00 m2: 1100 lb a 200 mph in assetto Daytona [F30]
+area = 1.80                       # m2, area frontale [S]
+cz_ant = -0.82                    # deportanza [C] 4290 lb a 200 mph [F30], 38% davanti come nell'assetto sprint
+cz_post = -1.34                   # deportanza [C] come sopra
+
+[motore]
+cilindrata = 5996                 # cm3 [F33]
+sovralimentato = false
+minimo = 1200                     # giri/min [S]
+limitatore = 7600                 # giri/min [S]
+inerzia = 0.18                    # kg m2, volano e albero [S]
+coppia = [[1200, 400], [2500, 520], [3500, 600], [4500, 660], [5500, 685], [6300, 660], [7200, 613], [7600, 555]]   # giri/min, Nm: 620 bhp [F29] a 7200; coppia in scala dal 7 litri, 828 Nm a 5500 [F32] [C]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [2.72, 1.95, 1.48, 1.15, 0.90]   # assetto Daytona plausibile [S]; cinque marce March/TWR [F33]
+retromarcia = 2.80                # [S]
+finale = 3.333                    # [S]
+rendimento = 0.91                 # [S]
+cambiata = 0.18                   # s, coppia interrotta durante la cambiata, innesti frontali [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 0.80                # a Le Mans il differenziale era solidale [F31]; per l'IMSA valore [S]
+
+[luci]                            # i fari: da ventiquattr'ore: di notte a Le Mans si va a trecento [S]
+portata = 74                      # m a cui la luce si dimezza
+apertura = 0.24                   # tangente di mezzo fascio
+quota = 0.50                      # m da terra
+
+[gomme]
+ant = "300/640 R 17 slick"        # larghezza e diametro in mm [S]
+post = "350/710 R 17 slick"       # [S]
+raggio_ant = 0.310                # m, sotto carico [C]
+raggio_post = 0.344               # [C]
+mu = 1.45                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.13                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 5.5                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.09          # rapporto di scorrimento al picco [S]
+pressione = [1.8, 1.8]            # bar a freddo, slick [S]
+sterrato = 0.36                   # fattore di aderenza su terra [S]
+ghiaccio = 0.06                   # [S]
+erba = 0.22                       # [S]
+bagnato = 0.38                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 0.1                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; slick: nessun intaglio
+
+[sospensioni]
+frequenza_ant = 2.0   # assetto da acrobazie; in gara 3.8: Hz, oscillazione della massa sospesa: telaio rigido, molle dure [S]
+frequenza_post = 1.95   # assetto da acrobazie; in gara 3.6: [S]
+smorzamento = 0.60                # rapporto di smorzamento [S]
+corsa = 0.200   # assetto da acrobazie; in gara 0.07: m, totale [S]
+antirollio = 0.10   # assetto da acrobazie; in gara 0.35: frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.62             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Scocca di carbonio che non si torce: le barre lavorano davvero. Sul veloce la coda si siede e il carico arretra.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-2.0, -1.2]        # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [28, 20]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [-0.05, 0.15]       # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [0.0, 0.3]         # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.03, 0.05]      # m da terra [S]
+anti = [0.20, 0.25]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.008, 0.004]      # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 6.0                   # gradi [S]
+non_sospese = [28, 38]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S] portamozzi di magnesio, molle di titanio [T50]
+gomma = [260, 330]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 35000                  # Nm per grado fra avantreno e retrotreno [S] vasca di carbonio, rigidissima [T51]
+
+[freni]
+coppia_massima = 8000.0           # Nm sulle quattro ruote [C] 1,65 volte il bloccaggio da fermo: serve al carico aerodinamico
+ripartizione = 0.58               # frazione all'anteriore [S]
+abs = false                       # [S]
+capacita_termica = 23.0           # kJ/K dei quattro dischi, non in carbonio [F31]; ghisa, misure e spessori [S]
+
+[sterzo]
+angolo_massimo = 19.0             # gradi alla ruota [S]
+rapporto = 12.0                   # giri di volante per giro di ruota [S]
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T51] durissimo sul veloce
+
+[aspetto]
+colore = "verde"                  # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "prototipo"               # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# La cellula è durissima, ciò che sta fuori è leggero: il muso col radiatore si rompe presto; il cambio March è il punto debole noto [F31].
+
+[struttura]
+telaio = "monoscocca di carbonio e kevlar, carrozzeria in kevlar, carbonio e vetroresina"   # [D5]
+muso = 1.02                       # m, sbalzo anteriore
+cabina = [1.40, 1.92, 2.60, 2.65]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [34.0, 330.0]
+fianco = [48.0, 700.0]
+post   = [52.0, 420.0]
+tetto  = [60.0, 700.0]
+fondo  = [185.0, 1200.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["kevlar", 1.8]
+cofano         = ["kevlar", 1.8]
+parafanghi_ant = ["kevlar", 1.8]
+porte          = ["carbonio", 1.6]
+fiancate       = ["kevlar", 1.8]
+cofano_post    = ["vetroresina", 2.0]
+coda           = ["kevlar", 1.8]
+tetto          = ["carbonio", 2.5]
+fondo          = ["carbonio", 4.0]
+parabrezza     = ["stratificato", 5.0]
+vetri          = ["plexiglas", 3.0]
+fari           = ["plexiglas", 3.0]
+fanali         = ["plexiglas", 2.0]
+specchi        = ["carbonio", 1.5]
+ala_post       = ["carbonio", 3.0]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.40, 2.90], regge = 22.0, strappo = 20.0 }
+raffreddamento = { dove = [0.00, 0.40, 0.55], regge = 6.0, strappo = 12.0 }
+lubrificazione = { dove = [0.55, 0.35, 2.55], regge = 7.0, strappo = 15.0 }
+scarico        = { dove = [[-0.50, 0.30, 4.00], [0.50, 0.30, 4.00]], regge = 10.0, strappo = 15.0 }
+frizione       = { dove = [0.00, 0.33, 3.45], regge = 12.0, strappo = 18.0 }
+cambio         = { dove = [0.00, 0.35, 4.05], regge = 13.0, strappo = 14.0 }
+trasmissione   = { dove = [0.00, 0.33, 3.80], regge = 13.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.30, 0.95], regge = 12.0, strappo = 15.0 }
+serbatoio      = { dove = [0.00, 0.45, 2.25], regge = 16.0, strappo = 22.0 }
+impianto       = { dove = [0.50, 0.30, 1.90], regge = 14.0, strappo = 15.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 16.0, strappo = 17.0, botta = 6.6 }
+freni = { regge = 18.0, strappo = 18.0, limite = 860.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 15.0, strappo = 17.0, botta = 7.4 }
+gomme = { regge = 17.0, strappo = 18.0, botta = 7.2, a_terra = 1.10, usura = 26.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 22.0
+olio = 14.0
+benzina = 120.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.05                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Vive di carico: tre carrozzerie vere, per tre tipi di pista, e la gomma che ne segue. Con quel fondo ogni millimetro conta.
+[assetto]
+altezza = [-30, 30]
+ala_ant = { gradi = [-3, 3], cz = -0.030, cx = 0.004 }       # lo splitter [S]
+ala_post = { gradi = [-6, 6], cz = -0.030, cx = 0.014 }      # due di carico per uno di resistenza [S], vicino a [A13]
+
+[[assetto.scelta]]
+id = "corpo"
+nome = "Carrozzeria"
+nota = "Daytona è quella di serie. Sprint: più ala e più splitter, per le piste corte. Le Mans: un'ala sola, splitter corto, ruote coperte; per i rettilinei che non finiscono mai."
+posizioni = ["Daytona", "sprint", "Le Mans"]
+effetti = [{}, { cx = 0.10, cz_ant = -0.16, cz_post = -0.21 }, { cx = -0.15, cz_ant = 0.53, cz_post = 0.43 }]
+
+[[assetto.scelta]]
+id = "gomme_montate"
+nome = "Gomme"
+nota = "Slick da asciutto, o scolpite a mano da pioggia: con queste terra ed erba non sono più la fine."
+posizioni = ["slick", "scolpite"]
+effetti = [{}, { presa = 0.88, terra = 1.35, neve = 3.0, erba = 1.5, usura = 0.7, bagnato = 2.25, drena = 4.2, da_pioggia = 1, da_neve = 1 }]
+
+[[assetto.pronto]]
+nome = "Sarthe"
+nota = "La carrozzeria di Le Mans, rapporti lunghi e gomme dure. Il V12 la porta dove le altre non arrivano; in curva, piano."
+voci = { corpo = 2, finale = -10, pressione = 0.1, benzina = 30 }
+
+[[assetto.pronto]]
+nome = "Mille chilometri"
+nota = "Sprint, bassa e dura: le curve veloci diventano rettilinei."
+voci = { corpo = 1, altezza = -10, molle = 20, ala_post = 2, ala_ant = 2 }
+
+[[assetto.pronto]]
+nome = "Fuori pista"
+nota = "Alta, morbida e scolpita, per le piste con la terra e i salti. Non è nata per questo, ma ci prova."
+voci = { gomme_montate = 1, altezza = 25, molle = -20, estensione = 20, compressione = 20, blocco_post = -20 }

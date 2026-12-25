@@ -1,0 +1,17 @@
+titolo Il Trofeo dell'Ombrello
+motto Non smette mai. Ogni tappa ha la sua acqua: quella sottile che inganna, quella che allaga, quella che se ne va mentre corri. Rallentare prima è tutta l'arte.
+icona ombrello 0 -3 ; goccia -11 8 *0.4 ; goccia 10 9 *0.4
+livello 4
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 4
+punti 10 7 5 4 3 2 1
+pulita 2
+tappa CTRACK01 pioviggine
+tappa DEFAULT pioggia
+tappa CTRACK11 scroscio
+tappa CTRACK09 temporale notte
+tappa CTRACK07 asciuga
+tappa WHAT_THE pioggia tramonto
+tappa CTRACK10 temporale

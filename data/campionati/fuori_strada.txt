@@ -1,0 +1,15 @@
+titolo Fuori dall'Asfalto
+motto Terra, ghiaccio, neve e sabbia: l'asfalto è solo il pezzo di strada che porta al prossimo guaio. Tre auto a trazione integrale, e serve tutta.
+icona montagna ; auto:AUDI_lato 0 8 *0.8
+livello 3
+auto AUDI LANC LM02
+rivali BR=AUDI OP=AUDI JS=AUDI CC=LANC HW=AUDI SV=LANC
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 2
+tappa STRADA_BIANCA pioggia
+tappa PASSO_DEL_LUPO
+tappa PISTA_DEI_CARRI sabbia
+tappa PONTI_DI_NEVE neve
+tappa CRESTA_BIANCA

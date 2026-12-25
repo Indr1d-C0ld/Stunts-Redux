@@ -1,0 +1,96 @@
+categoria tecnica | Tecnica | esagono | punti | vetro
+
+serie velocita
+conta max/vmax
+gradi 150 200 250 300
+unita km/h
+nomi Terza piena | Duecento orari | Quinta tirata | Muro dei trecento
+dice Tocca i {n} km/h.
+icone quadrante:0.35 | limite:200 0 0 *1.05 | quadrante:0.8 ; vento -10 9 *0.5 | muro ; auto:P962_lato 0 2 *0.8 ; esplosione -9 2 *0.45
+
+serie curva
+conta max/g_curva
+gradi 1.2 2 2.7 3.3
+unita g
+nomi Caffè rovesciato | Collo taurino | Incollato | Astronauta
+dice Tieni {n} g in curva.
+icone caffe @24 ; goccia:marrone 9 7 *0.4 | toro:marrone | colla ; ruota 6 6 *0.45 | astronauta
+
+serie scatto
+conta min/cento
+gradi 8 6 4.5 3
+unita s
+nomi Buono spunto | Schiacciato al sedile | Fionda | Catapulta
+dice Da fermo a 100 km/h in {n} secondi.
+icone semaforo:verde 5 0 *0.8 ; vento -8 3 *0.7 | poltrona ; frecciona:arancio -8 -4 *0.4 ~ | fionda | catapulta
+
+serie traverso
+conta deriva
+gradi 10 60 300 1200
+unita secondi
+nomi Di traverso | Sbandata controllata | Gomme in fumo | Danza classica
+dice Guida di traverso per {n} secondi.
+icone deriva ; auto:AUDI_coda 2 -4 *0.65 @-10 | auto:VETT_muso 0 -2 *0.9 @8 ; deriva 0 5 *0.8 | ruota 3 0 *0.8 ; fumo:bianco -8 4 *0.7 | scarpetta ; ruota 8 8 *0.35
+
+serie testacoda
+conta testacoda
+gradi 1 15 60 250
+nomi Piroetta | Trottola | Carosello | Uragano
+dice Fai {n} testacoda.
+uno Fai un testacoda.
+icone ricomincia ; auto:ANSX_lato 0 0 *0.55 | trottola | giostra | tornado
+
+serie cambi
+conta cambi
+gradi 100 1500 8000 30000
+nomi Frizione | Braccio destro | Punta-tacco | Metronomo
+dice Cambia marcia {n} volte.
+icone pedaliera | bicipite 0 -3 *0.9 ; leva 9 8 *0.45 | acceleratore | metronomo
+
+serie manuali
+conta manuali
+gradi 1 20 80 300
+nomi Faccio da me | Mano sulla leva | Griglia a memoria | Automatico? Mai
+dice Arriva in fondo {n} volte col cambio manuale.
+uno Arriva in fondo col cambio manuale.
+icone leva:rosso | leva 0 3 *0.9 ; guanto:cuoio 1 -7 *0.6 | griglia:4 | griglia:5 0 2 *0.8 ; corona 0 -11 *0.6
+
+serie senza_aiuti
+conta senza_aiuti
+gradi 1 10 50 200
+nomi Senza rete | Vecchia scuola | Purista | Millenovecentonovanta
+dice Arriva in fondo {n} volte con tutti gli aiuti spenti.
+uno Arriva in fondo con tutti gli aiuti spenti.
+icone rete | lavagna ; volante 7 6 *0.45 | goccia:ciano 0 -1 ; volante:rosso 0 4 *0.42 | schermo:1990 ; joystick 8 8 *0.5
+
+serie mano
+conta mano
+gradi 5 40 200 600
+unita secondi
+nomi Tirata | Parcheggio creativo | Tornante secco | Leva consumata
+dice Tieni il freno a mano tirato in corsa per {n} secondi.
+icone freno_a_mano | cartello_p 0 -3 *0.95 ; auto:LM02_lato 0 8 *0.6 @-12 | tornante ; auto:LANC_coda 5 -4 *0.5 | freno_a_mano:oro ; scintilla 8 -8 *0.5
+
+serie freni
+conta max/freni_max
+gradi 120 180 250 350
+unita gradi
+nomi Tiepidi | Fumanti | Griglia pronta | Altoforno
+dice Porta un freno a {n} gradi.
+icone freno | freno ; fumo:bianco 4 -9 *0.5 | freno:caldo 0 3 *0.9 ; salsiccia 0 -8 *0.65 | freno:caldo ; fiamme 0 -4 *0.8
+
+serie gas
+conta gas_pieno
+gradi 5 60 400 1500
+unita minuti
+nomi Piede pesante | A tavoletta | Suola consumata | Scarpa di piombo
+dice Tieni il gas a fondo per {n} minuti.
+icone scarpa 0 -3 ; peso 0 9 *0.45 | acceleratore:blu | suola | scarpa:ferro 0 0 *1.05 ; scintilla 8 -8 *0.5
+
+serie retro
+conta retro
+gradi 100 500 2000 5000
+unita metri
+nomi Bip bip | Nastro riavvolto | Gambero | Indietro nel tempo
+dice Percorri {n} metri in retromarcia.
+icone auto:LM02_coda ; nota 9 -9 *0.45 | videocassetta ; riavvolgi 0 8 *0.5 | gambero | clessidra ; riavvolgi 0 0 *0.45

@@ -1,0 +1,9 @@
+# Due rampe strallate e due celle in quota: sotto ci passa una strada o un fiume.
+stampo Ponte
+misure 1 6
+pezzo 04 0 0
+pezzo 3a 0 1
+pezzo 22 0 2
+pezzo 22 0 3
+pezzo 3b 0 4
+pezzo 04 0 5

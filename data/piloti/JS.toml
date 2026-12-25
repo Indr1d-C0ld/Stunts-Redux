@@ -1,0 +1,44 @@
+# Joe Stallin, avversario numero 3 di Stunts. Carattere e testi sono nostri; le velocità sono la tabella dell'originale.
+
+[identita]
+id = "JS"
+numero = 3
+nome = "Joe Stallin"
+soprannome = "Lo stratega"
+eta = 29
+esperienza = "ignota"
+forte = "curve e tornanti"
+debole = "lento sul dritto"
+profilo = ["Entra in curva come su un binario e chiude ogni porta.", "Sul dritto si trattiene: brutti ricordi di un tamponamento."]
+colori = ["rosso", "bianco"]          # il secondo si usa se il giocatore ha già il primo
+
+[originale]                        # velocità bersaglio in miglia orarie, dalla risorsa "sped" del file OPP3.PRE
+rettilineo = [120, 120, 100]     # asfalto, terra, ghiaccio
+curva_stretta = [40, 30, 20]
+curva_larga = [80, 60, 40]
+parabolica = 110
+rampa = 115
+slalom = 20
+chiocciola = 30
+chicane = 100
+giro_della_morte = 120
+tubo = 50                          # anche l'avvitamento
+
+[guida]                            # la parte nuova: come usa la stessa fisica del giocatore
+margine = 0.90                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.88                    # 1: ogni curva uguale alla precedente; più bassa: stime sbagliate e linee sporche
+reazione = 0.24                    # s, dal verde al gas
+corpo_a_corpo = 0.35               # 0 gira al largo, 1 si appoggia
+difesa = 0.85                      # quanto copre la linea a chi lo insegue
+
+[veste]                            # la sua livrea, su qualunque auto corra: le stesse voci del garage (docs/MOD.md, "Le vesti")
+voci = "livrea=cuneo seconda=nero terza=ocra numero=3 tabella=quadra casco=rosso casco_fascia=nero tuta=rosso"
+
+[voci]
+via = ["Ti aspetto al tornante.", "La gara si vince in curva."]
+sorpassa = ["L'interno era libero.", "Piano perfetto."]
+superato = ["Goditi il rettilineo.", "Alla prossima curva torno."]
+contatto = ["Hai chiuso la porta sbagliata.", "Questo me lo segno."]
+incidente = ["Ho sbagliato il punto di corda.", "Imprevisto. Si ricalcola."]
+vince = ["Conta come esci dalla curva.", "Tutto secondo il piano."]
+perde = ["Troppi rettilinei, qui.", "Studierò le tue linee."]

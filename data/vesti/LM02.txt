@@ -1,0 +1,103 @@
+# Lamborghini LM002 1986: un Countach con gli scarponi
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta nero | #14151a
+tinta rosso Granata | #7c141c
+tinta bianco Sahara | #e4e0d4
+tinta sabbia del deserto | #b89464
+tinta verde oliva | #4a4e2c | opaca
+tinta blu Notte | #141f3c | metallizzata
+tinta argento | #9ca2a8 | metallizzata
+tinta giallo cantiere | #e0a414
+tinta azzurro petrolio | #1c5660 | metallizzata
+seconda ocra
+terza bianco
+casco nero ocra
+numero_lato 2.10 0.780 0.22
+numero_sopra 0.42 0.0 0.20
+scritta_lato 2.36 0.62 0.11
+
+cerchi oz | scomponibili, a fori | fori 10 12.0
+cerchi acciaio | in ferro, da spedizione | piena 8 12.8
+cerchi cinque | cinque razze larghe | stella 5 12.6
+
+livrea spedizione | spedizione, bande sulle porte
+lato SECONDA 1.66 0.47 2.62 0.47 2.62 1.22 1.66 1.17
+lato TERZA 1.66 0.80 2.62 0.84 2.62 0.90 1.66 0.86
+sopra SECONDA 0.10 0.60 1.52 0.86
+sopra TERZA 2.14 0.0 3.58 0.10
+sopra TERZA 2.80 0.0 2.90 0.70
+fine
+livrea dune | dune, onde di sabbia
+lato SECONDA 0 0.40 0.70 0.62 1.40 0.60 2.20 0.84 3.10 0.72 3.90 0.94 4.90 0.86 4.90 0.40
+lato TERZA 0 0.40 0.70 0.62 1.40 0.60 2.20 0.84 3.10 0.72 3.90 0.94 4.90 0.86 4.90 0.92 3.90 1.00 3.10 0.78 2.20 0.90 1.40 0.66 0.70 0.68 0 0.46
+fine
+livrea cantiere | cantiere, barre di pericolo
+lato SECONDA 1.62 0.46 1.78 0.46 2.00 0.70 1.84 0.70
+lato SECONDA 1.98 0.46 2.14 0.46 2.36 0.70 2.20 0.70
+lato SECONDA 2.34 0.46 2.50 0.46 2.72 0.70 2.56 0.70
+lato SECONDA 2.70 0.46 2.86 0.46 3.08 0.70 2.92 0.70
+coda SECONDA 0 0.70 0.12 0.70 0.34 1.10 0.22 1.10
+coda SECONDA 0.30 0.70 0.42 0.70 0.64 1.10 0.52 1.10
+riga_lato SECONDA 0.020 1.60 0.710 3.22 0.710
+fine
+livrea lusso | due toni da albergo
+lato SECONDA 0 0.36 4.90 0.36 4.90 0.98 0 0.90
+riga_lato TERZA 0.018 0 0.910 4.90 0.990
+muso SECONDA 0 0.40 0.95 0.90
+coda SECONDA 0 0.40 0.95 0.98
+fine
+
+accessorio barra | barra sul tetto
+posizione quattro fari da ricerca
+prisma NERO 0 0.68 2.12 1.840 2.12 1.880 2.20 1.880 2.20 1.850
+disco LENTE NERO 2.10 1.960 0.200 0.095 1 0 0 0.022
+disco LENTE NERO 2.10 1.960 0.540 0.095 1 0 0 0.022
+posizione due lampeggianti arancio
+sfera FRECCIA 2.30 1.900 0.52 0.075 0.070 0.075 3
+prisma NERO 0.42 0.62 2.22 1.840 2.22 1.860 2.38 1.860 2.38 1.845
+fine
+accessorio portapacchi | portapacchi
+posizione vuoto
+prisma NERO 0.62 0.65 2.40 1.86 2.40 1.96 3.58 1.96 3.58 1.86
+prisma NERO -0.64 0.64 2.40 1.93 2.40 1.96 2.43 1.96 2.43 1.93
+prisma NERO -0.64 0.64 2.98 1.90 2.98 1.92 3.02 1.92 3.02 1.90
+prisma NERO -0.64 0.64 3.55 1.93 3.55 1.96 3.58 1.96 3.58 1.93
+posizione carico: bauli, taniche, tenda
+prisma NERO 0.62 0.65 2.40 1.86 2.40 1.96 3.58 1.96 3.58 1.86
+prisma NERO -0.64 0.64 2.40 1.93 2.40 1.96 2.43 1.96 2.43 1.93
+prisma NERO -0.64 0.64 3.55 1.93 3.55 1.96 3.58 1.96 3.58 1.93
+prisma ARGENTO 0.03 0.56 2.50 1.88 2.50 2.10 2.92 2.10 2.92 1.88
+prisma ROSSO 0.06 0.22 3.02 1.88 3.02 2.08 3.18 2.08 3.18 1.88
+prisma VERDE 0.28 0.44 3.02 1.88 3.02 2.08 3.18 2.08 3.18 1.88
+prisma PELLE -0.52 0.52 3.26 1.88 3.24 2.00 3.32 2.06 3.42 2.06 3.50 2.00 3.48 1.88
+fine
+accessorio verricello | muso
+posizione verricello
+prisma GRIGIO -0.30 0.30 -0.26 0.560 -0.26 0.660 -0.12 0.660 -0.12 0.560
+prisma ROSSO -0.03 0.03 -0.30 0.590 -0.30 0.630 -0.26 0.630 -0.26 0.590
+posizione barra paracolpi cromata
+prisma CROMO -0.46 0.46 -0.18 0.980 -0.18 1.020 -0.13 1.020 -0.13 0.980
+prisma CROMO 0.42 0.47 -0.18 0.60 -0.18 1.020 -0.13 1.020 -0.13 0.60
+prisma CROMO -0.46 0.46 -0.18 0.780 -0.18 0.815 -0.13 0.815 -0.13 0.780
+posizione due fari di profondità
+disco LENTE NERO -0.14 0.760 0.24 0.095 1 0 0 0.022
+fine
+accessorio snorkel | presa d'aria alta
+posizione sul montante sinistro
+prisma NERO -0.93 -0.86 1.42 1.10 1.46 1.18 1.66 1.24 2.08 1.80 2.08 1.98 2.16 1.98 2.16 1.78 1.72 1.16 1.52 1.08
+fine
+accessorio paraspruzzi | paraspruzzi
+posizione neri
+prisma NERO 0.62 0.98 1.38 0.18 1.38 0.50 1.39 0.50 1.39 0.18
+prisma NERO 0.62 0.98 4.38 0.18 4.38 0.50 4.39 0.50 4.39 0.18
+posizione rossi
+prisma ROSSO 0.62 0.98 1.38 0.18 1.38 0.50 1.39 0.50 1.39 0.18
+prisma ROSSO 0.62 0.98 4.38 0.18 4.38 0.50 4.39 0.50 4.39 0.18
+fine
+
+pronta quarto | Il Quarto Vuoto | Sabbia, carica, alta. | tinta=#b89464 livrea=sua.spedizione seconda=bianco terza=rosso numero=214 pezzo.portapacchi=2 pezzo.snorkel=1 pezzo.verricello=1 pezzo.paraspruzzi=1 cerchi=sua.acciaio cerchi_colore=bianco
+pronta hollywood | Il viale | Nera, barra cromata, vetri neri. | tinta=#14151a vetri=neri pezzo.verricello=2 cerchi=sua.oz bordo=lucido interno=granata sedili=granata
+pronta cantiere | Direzione lavori | Gialla, barre nere, lampeggianti. | tinta=#e0a414 livrea=sua.cantiere seconda=nero pezzo.barra=2 pezzo.paraspruzzi=2 cerchi=sua.acciaio cerchi_colore=nero scritta=LAVORI scritta_dove=coda scritta_colore=nero
+pronta emiro | Per l'emiro | Bianca e oro, due toni. | tinta=#e4e0d4 finitura=perlata livrea=sua.lusso seconda=ocra terza=cioccolato cerchi_colore=ocra sedili=avorio interno=avorio vetri=oro
+pronta pattuglia | Pattuglia | Oliva opaco, senza niente che brilli. | tinta=#4a4e2c finitura=opaca livrea=mimetica seconda=cioccolato terza=nero cerchi_colore=antracite pezzo.barra=1 pezzo.snorkel=1

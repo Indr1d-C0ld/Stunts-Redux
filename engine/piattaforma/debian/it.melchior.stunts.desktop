@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Stunts Redux
+GenericName=Stunt driving simulator
+GenericName[it]=Simulatore di guida acrobatica
+Comment=Eleven cars, loops, jumps and corkscrews in 256-colour pixel art
+Comment[it]=Undici auto, giri della morte, salti e avvitamenti in pixel art a 256 colori
+Exec=/usr/games/stunts-redux
+Icon=it.melchior.stunts
+Terminal=false
+Categories=Game;Simulation;
+Keywords=racing;cars;driving;stunts;corse;auto;guida;simulazione;
+StartupWMClass=it.melchior.stunts

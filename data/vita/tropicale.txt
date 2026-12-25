@@ -1,0 +1,32 @@
+# Chi si incontra ai tropici.
+folla 1.0
+veste camicia_a_fiori peso=4 cappello=paglia:cemento:13:tinta:blu:8 sopra=maglietta:blu:9:fiori:arancio:13 sotto=corti:cemento:12 scarpe=legno:8
+veste pareo peso=4 alto=1.65 cappello=niente sopra=canotta:rosa:12 sotto=gonna:rosa:10:fiori:arancio:13 scarpe=legno:9
+veste surfista peso=3 alto=1.80 cappello=niente sopra=canotta:arancio:12:righe:blu:8 sotto=corti:verde:9:fiori:arancio:13 scarpe=legno:10 porta=bibita
+veste pescatore peso=2 cappello=paglia:cemento:11:tinta:legno:5 sopra=camicia:grigio:13 sotto=pantaloni:vetro:7 scarpe=legno:6 porta=binocolo
+veste crocerista peso=2 alto=1.70 cappello=berretto:grigio:14 sopra=maglietta:rosso:8:fiori:grigio:14 sotto=corti:grigio:13 scarpe=grigio:14 porta=macchina
+veste venditore peso=1 cappello=paglia:cemento:14:tinta:rosso:8 sopra=maglietta:verde:9 sotto=pantaloni:cemento:12 scarpe=legno:7 porta=palloncino
+veste tifosa peso=2 alto=1.66 cappello=fascia:tifo:10 sopra=maglietta:tifo:9 sotto=corti:grigio:13 scarpe=grigio:13 porta=bandiera
+veste bimba peso=1.6 alto=1.10 cappello=niente sopra=canotta:arancio:12 sotto=gonna:rosa:12 scarpe=rosa:9 porta=palloncino
+veste nonna peso=1 alto=1.58 cappello=paglia:cemento:13:tinta:rosa:9 sopra=maglietta:rosa:11:fiori:grigio:14 sotto=gonna:blu:8 scarpe=legno:7
+commissario ufficiale cappello=berretto:grigio:14 sopra=maglietta:arancio:9:fasce:grigio:15 sotto=corti:grigio:14 scarpe=grigio:13
+barriera gomme cassette transenna
+roba ombrellone ombrellone cassette striscione falo@notte
+mezzo gelati 3
+mezzo pickup 1
+mezzo tv 1
+animale fenicottero 4 3 8 giorno
+animale tartaruga 4 1 3
+animale iguana 4 1 3
+animale ara 3 2 4 giorno
+animale gabbiano 4 3 7 giorno
+animale delfino 5 1 3
+stormo gabbiano 4 2 5 giorno
+stormo ara 2 2 3 giorno
+cielo aereo 1
+cielo aquilone 3
+cielo mongolfiera 1
+cielo elicottero 1
+suono mare 0.6
+suono uccelli 0.6
+suono grilli 0.6

@@ -1,0 +1,30 @@
+# Chi si incontra in montagna.
+folla 0.85
+veste escursionista peso=4 cappello=lana:rosso:8:tinta:grigio:14 sopra=giacca:verde:7 sotto=pantaloni:grigio:4 scarpe=legno:6
+veste alpinista peso=3 cappello=lana:blu:8:tinta:arancio:12 sopra=giacca:rosso:8 sotto=pantaloni:blu:4 scarpe=grigio:4 porta=binocolo
+veste valligiano peso=2 cappello=tirolese:verde:5 sopra=gilet:legno:5 sotto=corti:legno:6 scarpe=legno:4 porta=bibita
+veste valligiana peso=2 alto=1.65 cappello=foulard:rosso:8 sopra=gilet:rosso:6 sotto=gonna:verde:6 scarpe=legno:4
+veste sciatore peso=2 alto=1.78 cappello=lana:arancio:11:tinta:blu:7 sopra=giacca:arancio:11:righe:blu:7 sotto=pantaloni:rosa:9 scarpe=grigio:3 porta=macchina
+veste piumino peso=2 alto=1.68 cappello=fascia:grigio:14 sopra=cappotto:blu:7 sotto=pantaloni:grigio:3 scarpe=grigio:3
+veste tifoso peso=2 cappello=lana:tifo:9:tinta:grigio:14 sopra=giacca:tifo:9 sotto=pantaloni:blu:4 porta=bandiera
+veste bimbo peso=1.4 alto=1.15 cappello=lana:verde:9:tinta:rosso:9 sopra=giacca:rosso:9 sotto=pantaloni:blu:6
+veste corno peso=1 cappello=tirolese:legno:5 sopra=giacca:grigio:5 sotto=corti:legno:5 porta=tromba
+commissario ufficiale cappello=lana:arancio:9:tinta:grigio:14 sopra=giacca:arancio:8:fasce:grigio:15 sotto=pantaloni:grigio:3
+barriera transenna balla
+roba tenda tenda striscione cassette falo
+mezzo corriera 2
+mezzo attrezzi 1
+mezzo tv 1
+animale mucca 4 3 7
+animale stambecco 4 2 5
+animale marmotta 5 2 4 giorno
+animale cervo 3 1 4
+animale volpe 3 1 1
+animale sanbernardo 2 1 1
+stormo aquila 3 1 2 giorno
+cielo parapendio 5
+cielo elicottero 1
+cielo mongolfiera 1
+suono uccelli 0.45
+suono vento 0.3
+suono grilli 0.35

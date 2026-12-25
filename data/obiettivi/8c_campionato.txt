@@ -1,0 +1,196 @@
+categoria campionato | Campionato | coccarda | stelle | rosa
+
+serie tappe
+conta camp/gare
+gradi 1 15 60 200
+nomi Numero sulla portiera | Uno del giro | Veterano del circo | Sempre sulla griglia
+dice Corri {n} tappe di campionato.
+uno Corri una tappa di campionato.
+icone calendario:7 | strada ; bandiere 0 -6 *0.6 | tenda 0 0 ; ruota 8 9 *0.45 | griglia ; casco:rosso 0 -4 *0.55
+
+serie vittorie
+conta camp/vinte
+gradi 1 10 40 120
+nomi La prima non si scorda | Ci ho preso gusto | Il gradino alto | Champagne in abbondanza
+dice Vinci {n} tappe di campionato, davanti a tutti.
+uno Vinci una tappa di campionato, davanti a tutti.
+icone bandiere | bandiere 0 4 *0.8 ; stella 0 -10 *0.5 | podio ; casco:oro 0 -9 *0.5 | bottiglia ; scintille 8 -9 *0.5
+
+serie podi
+conta camp/podi
+gradi 3 20 75 200
+nomi Fra i primi tre | Abbonamento al podio | Casa mia è il podio | Il podio porta il mio nome
+dice Arriva {n} volte fra i primi tre in campionato.
+icone podio | podio 0 3 *0.9 ; biglietto 0 -10 *0.5 | casa ; podio 0 6 *0.6 | podio 0 4 ; corona 0 -11 *0.55
+
+serie punti
+conta camp/punti
+gradi 25 250 1000 3000
+nomi Fare cassa | Contabile della domenica | Ragioneria sportiva | La calcolatrice fuma
+dice Raccogli {n} punti in campionato.
+icone monete | lavagna ; monete 7 7 *0.5 | valigetta ; monete 7 8 *0.5 | grafico 0 3 ; fumo 0 -10 *0.6
+
+serie pulite
+conta camp/pulite
+gradi 3 15 60 150
+nomi Punto in più | Compiti in ordine | Neanche un graffio di troppo | Lo specchio della domenica
+dice Finisci {n} tappe senza nemmeno una rimessa.
+icone spunta | taccuino ; spunta 7 6 *0.6 | spazzola ; scintille 8 -8 *0.5 | strada ; aureola 0 -11 *0.6
+
+serie finiti
+conta camp/finiti
+gradi 1 5 15 40
+nomi Fino in fondo | Non lascio le cose a metà | Collezione di stagioni | Una vita a tappe
+dice Finisci {n} campionati.
+uno Finisci un campionato.
+icone calendario ; spunta 8 8 *0.55 | libro ; bandiere 0 -8 *0.5 | libri ; coppa 0 -10 *0.5 | calendario:30 ; clessidra 9 8 *0.5
+
+serie titoli
+conta titoli
+gradi 1 4 10 25
+nomi Campione! | Collezionista di titoli | Dinastia | La storia dello sport
+dice Vinci {n} campionati del gioco.
+uno Vinci un campionato del gioco.
+icone coppa | mensola ; coppa 0 -6 *0.6 ; trofeo 9 -6 *0.4 | corona ; coppa 0 7 *0.6 | statua ; alloro 0 -8 *0.6
+
+serie diversi
+conta titoli/campionato:*
+gradi 2 4 8 11
+nomi Due mestieri | Tuttofare | Quasi tutto | L'enciclopedia vivente
+dice Vinci {n} campionati diversi.
+icone medaglie_fila | medaglie_fila 0 4 ; coppa 0 -9 *0.5 | globo ; coppa 0 1 *0.6 | libri 0 5 *0.9 ; corona 0 -9 *0.6
+
+serie auto_titolate
+conta titoli/auto:*
+gradi 2 4 7 11
+nomi Non era merito dell'auto | Garage di campionesse | Una targa per ciascuna | Tutte campionesse
+dice Vinci un campionato con {n} auto diverse.
+icone auto:VETT_lato 0 3 *0.9 ; coccarda 0 -9 *0.5 | casa ; coccarda 0 -9 *0.5 | targa ; coccarda 0 -9 *0.5 | auto:PMIN_muso 0 3 *0.8 ; serto
+
+serie batte_tutti
+conta batte_tutti/pista:*
+gradi 1 8 20 41
+nomi Qui comando io | Feudatario | Mezzo mondo ai miei piedi | Nessuno è più veloce
+dice Su {n} piste, batti con un'auto di serie i tempi di tutti e sei gli avversari con la stessa auto.
+uno Su una pista, batti con un'auto di serie i tempi di tutti e sei gli avversari con la stessa auto.
+icone cronometro ; corona 0 -11 *0.5 | casa ; cronometro 6 6 *0.55 | globo ; bandiere 0 -7 *0.6 | globo ; corona 0 -10 *0.65
+
+serie assoluto
+conta primo/pista:*
+gradi 1 5 15 41
+nomi Il più veloce di sempre | Cinque su cinque | Il libro dei primati | Tabula rasa
+dice Su {n} piste, fai il tempo più veloce di tutti con un'auto di serie, qualunque auto abbiano usato loro.
+uno Su una pista, fai il tempo più veloce di tutti con un'auto di serie, qualunque auto abbiano usato loro.
+icone frecciona:rosso ; cronometro 0 1 *0.6 | mano ; cronometro 0 -8 *0.5 | libro ; cronometro 0 0 *0.6 | spazzola_scopa ; cronometro 9 -9 *0.5
+
+impresa da_dietro
+metallo oro
+se @titoli/rimonta >= 1
+nome La rimonta
+dice Vinci un campionato dopo essere stato quarto o peggio a metà stagione.
+icona grafico ; coppa 7 -8 *0.5
+
+impresa soffio
+metallo argento
+se @titoli/di_un_soffio >= 1
+nome Per un soffio
+dice Vinci un campionato con al massimo un punto di vantaggio.
+icona bilancia ; piuma 0 -9 *0.55
+
+impresa tutte
+metallo platino
+se @titoli/tutte_vinte >= 1
+nome Non ce n'è per nessuno
+dice Vinci un campionato vincendo tutte le tappe.
+icona podio 0 4 ; stella -9 -8 *0.4 ; stella 0 -11 *0.45 ; stella 9 -8 *0.4
+
+impresa regolarista
+metallo argento
+se @titoli/senza_vittorie >= 1
+nome Il ragioniere
+dice Vinci un campionato senza vincere nemmeno una tappa.
+icona lavagna ; coppa 0 0 *0.6
+
+impresa immacolato
+metallo oro
+se @titoli/puliti >= 1
+nome Stagione immacolata
+dice Vinci un campionato senza una sola rimessa in tutta la stagione.
+icona guanto ; coppa 8 -8 *0.5
+
+impresa buona_la_prima
+metallo oro
+se @titoli/senza_ripartenze >= 1
+nome Buona la prima
+dice Vinci un campionato a ripartenze contate senza usarne nessuna.
+icona ciak ; coppa 7 8 *0.5
+
+impresa regista
+metallo bronzo
+se @campionati/creati >= 1
+nome Comitato organizzatore
+dice Costruisci un campionato tuo.
+icona progetto ; coppa 6 -5 *0.55
+
+impresa in_casa
+metallo argento
+se @titoli_miei >= 1
+nome Regole mie
+dice Vinci un campionato costruito da te.
+icona martello ; coppa 7 -7 *0.55
+
+impresa bandiera_bianca
+metallo bronzo
+se @camp/ritiri >= 1
+nome Succede anche ai migliori
+dice Ritirati da una tappa di campionato.
+icona bandiera_vento ; goccia 10 8 *0.4
+
+impresa esordio
+metallo bronzo
+se @titoli/campionato:esordio >= 1
+nome Laurea breve
+dice Vinci la Coppa d'Esordio.
+icona coppa ; alloro 0 6 *0.6
+
+impresa elefanti
+metallo argento
+se @titoli/campionato:elefanti >= 1
+nome La grazia del pachiderma
+dice Vinci La Marcia degli Elefanti.
+icona rinoceronte ; farfalla 9 -10 *0.45
+
+impresa ombrello
+metallo argento
+se @titoli/campionato:pioggia >= 1
+nome Asciutto fino all'osso
+dice Vinci Il Trofeo dell'Ombrello.
+icona ombrello 0 -3 *0.9 ; coppa 0 8 *0.5
+
+impresa mondiale
+metallo oro
+se @titoli/campionato:monoposto >= 1
+nome Campione del mondo
+dice Vinci il Mondiale Monoposto.
+icona globo ; auto:PMIN_muso 0 4 *0.6 ; corona 0 -11 *0.5
+
+impresa undici
+metallo oro
+se @titoli/campionato:giro_del_mondo >= 1
+nome Sa guidare tutto
+dice Vinci Undici Volanti.
+icona volante ; globo 0 0 *0.45
+
+impresa cinque_gironi
+metallo platino
+se @titoli/campionato:inferno >= 1
+nome E quindi uscimmo a riveder le stelle
+dice Vinci Cinque Gironi.
+icona fiamme 0 6 ; stella -8 -10 *0.35 ; stella 0 -12 *0.4 ; stella 8 -10 *0.35
+
+impresa viaggio
+metallo platino
+se @titoli/campionato:grande_stagione >= 1
+nome Il viaggio
+dice Vinci La Grande Stagione, quaranta tappe.
+icona valigia ; coppa 0 -9 *0.6

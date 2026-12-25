@@ -1,0 +1,82 @@
+# Honda NSX 1990: la supersportiva da usare tutti i giorni
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta rosso Formula | #c41420
+tinta nero Berlina | #101116
+tinta argento Sebring | #a8aeb4 | metallizzata
+tinta bianco Gran Premio | #ecebe6
+tinta verde Brooklands | #123c2c | perlata | #9fd8b0
+tinta blu Imola | #1b3f9c | perlata | #b8d0ff
+tinta giallo Spa | #e6b41c | perlata | #fff2c0
+tinta prugna di mezzanotte | #3a1838 | perlata | #d8a8e0
+tinta arancio Monza | #d8560e | perlata | #ffd8a0
+tinta grigio Kaiser | #5c6066 | metallizzata
+seconda bianco
+terza nero
+casco bianco rosso
+numero_lato 1.86 0.565 0.165
+numero_sopra 0.66 0 0.20
+scritta_lato 2.36 0.27 0.075
+
+cerchi sette | sette razze, come le ultime | razze 7 12.0
+cerchi bbs | a rete forgiati | rete 16 11.0
+cerchi typer | leggeri, bianchi campionato | doppie 5 13.6
+cerchi pista | sei razze da pista | stella 6 5.0
+
+livrea suzuka | Suzuka, onda laterale
+lato SECONDA 0.0 0.17 1.70 0.30 3.0 0.50 4.405 0.60 4.405 0.17
+lato TERZA 0.0 0.30 1.70 0.335 3.0 0.535 4.405 0.635 4.405 0.60 3.0 0.50 1.70 0.30 0.0 0.17
+muso SECONDA 0 0.10 0.90 0.30
+coda SECONDA 0 0.10 0.90 0.60
+fine
+livrea caccia | da caccia, come un F-16
+sopra SECONDA 0.0 0 0.95 0.0 1.24 0.42 1.24 0.70 0.55 0.52 0.0 0.36
+sopra SECONDA 3.55 0 4.405 0 4.405 0.80 3.55 0.50
+riga_sopra TERZA 0.014 0.95 0 1.24 0.42 1.24 0.72
+lato SECONDA 2.9 0.50 4.405 0.74 4.405 0.92 3.0 0.92
+riga_lato TERZA 0.014 2.9 0.50 4.405 0.74
+fine
+livrea resistenza | ventiquattr'ore, filetti incrociati
+lato SECONDA 1.28 0.46 1.42 0.46 2.02 0.76 1.88 0.76
+lato TERZA 1.50 0.46 1.56 0.46 2.16 0.76 2.10 0.76
+lato SECONDA 3.02 0.20 3.10 0.20 3.10 0.80 3.02 0.80
+sopra SECONDA 0.10 0.42 1.24 0.50 1.24 0.60 0.10 0.54
+sopra TERZA 0.10 0.39 1.24 0.46 1.24 0.475 0.10 0.405
+sopra SECONDA 3.90 0 4.05 0.8
+fine
+livrea sol | sole nascente
+sopra SECONDA 0.62 0.0 0.62 0.10 0.68 0.19 0.78 0.235 0.88 0.235 0.98 0.19 1.04 0.10 1.04 0.0
+lato SECONDA 1.94 0.52 2.00 0.42 2.12 0.36 2.26 0.36 2.38 0.42 2.44 0.52 2.38 0.62 2.26 0.68 2.12 0.68 2.00 0.62
+riga_lato TERZA 0.012 0.10 0.330 0.62 0.360
+fine
+
+accessorio tetto | tetto | nero lucido
+posizione come la carrozzeria
+sopra VERNICE 1.98 0 1.98 0.60 2.62 0.60 2.62 0
+lato VERNICE 2.06 1.085 2.72 1.07 2.70 1.25 2.0 1.25
+posizione in fibra di carbonio
+sopra FIBRA 1.98 0 1.98 0.60 2.62 0.60 2.62 0
+posizione del secondo colore
+sopra SECONDA 1.98 0 1.98 0.60 2.62 0.60 2.62 0
+lato SECONDA 2.06 1.085 2.72 1.07 2.70 1.25 2.0 1.25
+fine
+accessorio gancio | gancio di traino
+posizione rosso, da pista
+prisma ROSSO 0.40 0.425 -0.02 0.230 -0.09 0.240 -0.10 0.300 -0.02 0.300
+posizione giallo, da pista
+prisma GIALLO 0.40 0.425 -0.02 0.230 -0.09 0.240 -0.10 0.300 -0.02 0.300
+fine
+accessorio minigonne | minigonne e labbro | nere
+posizione del secondo colore
+lato SECONDA 1.30 0.13 3.12 0.200
+posizione come la carrozzeria
+lato VERNICE 1.30 0.13 3.12 0.200
+posizione con filo rosso
+riga_lato ROSSO 0.014 1.30 0.198 3.12 0.198
+fine
+
+pronta fondatore | Bianco campionato | Bianco pieno, cerchi bianchi, sedili rossi. | tinta=#ecebe6 cerchi=sua.typer cerchi_colore=bianco sedili=rosso interno=nero pezzo.minigonne=3
+pronta kanjo | Circolare di notte | Viola che vira al verde, vetri scuri, nessun nome addosso. | tinta=#3a1838 finitura=cangiante riflesso=#1c6a58 vetri=scuri cerchi=sua.bbs cerchi_colore=ocra bordo=lucido targa_stile=verde
+pronta suzuka | Curva 130 | Rosso e bianco, numero 12, onda laterale. | tinta=#c41420 livrea=sua.suzuka seconda=bianco terza=notte numero=12 cerchi=sua.pista cerchi_colore=bianco casco=rosso casco_fascia=bianco pezzo.gancio=2
+pronta falco | Falco grigio | Due grigi da caduta di quota, opachi. | tinta=#7c868e finitura=opaca livrea=sua.caccia seconda=antracite terza=arancio cerchi_colore=antracite numero=401 tabella=nessuna numero_colore=antracite numero_dove=fianchi carattere=sottile
+pronta sole | Alba | Bianca col disco rosso. | tinta=#f0efe8 livrea=sua.sol seconda=rosso terza=rosso cerchi=sua.sette pezzo.tetto=1

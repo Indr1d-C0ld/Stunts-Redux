@@ -1,0 +1,63 @@
+categoria tempo | Cronometro | tondo | onde | verde
+
+serie arrivi
+conta arrivi
+gradi 1 25 100 300
+nomi Bandiera a scacchi | Puntuale | Pendolo | Orologio svizzero
+dice Taglia il traguardo {n} volte.
+uno Taglia il traguardo.
+icone scacchi | orologio ; spunta 8 8 *0.5 | pendolo | orologio:oro ; croce_svizzera 0 0 *0.5
+
+serie primati
+conta primati
+gradi 1 15 60 200
+nomi Nero su bianco | Limatore di decimi | Albo d'oro | Scolpito nella pietra
+dice Batti il primato di una pista {n} volte.
+uno Batti il primato di una pista.
+icone foglio ; penna 7 -5 *0.65 | cronometro -3 0 *0.9 ; lima 7 6 *0.6 | libro:TOP/dred 0 -1 *0.85 ; serto | lapide_tempo
+
+serie padrone
+conta primati/pista:*
+gradi 3 12 25 41
+nomi Prima bandierina | Colonie | Latifondista | Padrone di tutto
+dice Tieni un primato su {n} piste diverse.
+icone drappo:verde 0 0 *0.9 | globo ; drappo:rosso -4 -8 *0.45 ; drappo:giallo 7 -3 *0.45 | cancello ; drappo:rosso 0 -9 *0.5 | globo 0 3 *0.85 ; corona 0 -10 *0.75
+
+serie puliti
+conta puliti
+gradi 1 15 60 200
+nomi Senza sbavature | Filo di lana | Chirurgo | Infallibile
+dice Arriva in fondo {n} volte senza mai farti rimettere in pista.
+uno Arriva in fondo senza mai farti rimettere in pista.
+icone spazzola_scopa | gomitolo | bisturi ; cuore -6 6 *0.4 | bersaglio
+
+serie fila_pulita
+conta max/serie_pulita
+gradi 3 7 15 30
+nomi Tre di fila | Sette vite intatte | Filotto | Trenta e lode
+dice Arriva in fondo {n} volte di seguito senza una rimessa in pista.
+icone domino_fila | gatto | palla8 | pergamena 0 -1 *0.85 ; serto
+
+serie intatte
+conta intatte
+gradi 1 10 40 120
+nomi Nemmeno un graffio | Come nuova | Da concorso | In vetrina
+dice Arriva in fondo {n} volte con l'auto intatta.
+uno Arriva in fondo con l'auto intatta.
+icone auto:ANSX_lato 0 3 ; scintilla 9 -7 *0.6 ; scintilla -9 -5 *0.4 | sapone 0 6 *0.7 ; auto:AUDI_lato 0 -4 *0.8 | auto:FGTO_muso 0 4 ; coccarda 0 -9 *0.55 | teca ; auto:COUN_muso 0 1 *0.6
+
+serie fantasmi
+conta fantasmi
+gradi 1 10 50 200
+nomi Buuu | Acchiappafantasmi | Casa infestata | Esorcista
+dice Batti il fantasma {n} volte.
+uno Batti il fantasma.
+icone fantasma | fantasma 4 -2 *0.7 ; aspirapolvere -6 5 *0.8 | casa_stregata | libro:BOO/ink ; fantasma:rosa 8 -7 *0.5
+
+serie medie
+conta max/vmedia
+gradi 80 110 140 180
+unita km/h
+nomi Andatura da crociera | Espresso | Freccia | Supersonico
+dice Finisci una corsa senza rimesse alla media di {n} km/h.
+icone nave 0 0 | treno | frecciona:rosso ; vento -8 8 *0.6 | aereo ; onda_urto -4 4 *0.8

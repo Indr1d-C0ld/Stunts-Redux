@@ -1,0 +1,17 @@
+titolo Coppa delle Quattro Ruote
+motto Le tre a trazione integrale, dove le altre pattinano: pioggia, neve sull'unica pista alpina, sabbia nel deserto. Qui l'aderenza vale più dei cavalli.
+icona ^neve_suolo ; montagna 0 -4 *0.9 ; auto:LANC_lato 0 7 *0.8
+livello 3
+auto AUDI LANC LM02
+rivali BR=AUDI OP=AUDI JS=AUDI CC=LANC HW=AUDI SV=LANC
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa CTRACK07 pioggia
+tappa CTRACK06 neve
+tappa CTRACK08 sabbia
+tappa CTRACK02 scroscio
+tappa CTRACK11 temporale notte
+tappa CTRACK04 sabbia tramonto
+tappa CTRACK10 asciuga

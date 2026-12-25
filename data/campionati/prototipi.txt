@@ -1,0 +1,16 @@
+titolo Notti di Durata
+motto I due prototipi del Gruppo C, quasi sempre al buio. Con questa aerodinamica le curve veloci si fanno in pieno; quelle lente no, e i fari finiscono presto.
+icona luna 7 -8 *0.7 ; auto:P962_lato 0 6 *0.9
+livello 4
+auto P962 JAGU
+rivali BR=JAGU OP=P962 JS=JAGU CC=P962 HW=JAGU SV=P962
+assetto libero
+ripartenze 3
+punti 25 18 15 12 10 8 6
+pulita 2
+tappa FAST tramonto
+tappa HEIZ2! notte
+tappa CTRACK08 notte
+tappa CTRACK01 notte
+tappa HEAVY notte nebbia
+tappa CTRACK09 alba

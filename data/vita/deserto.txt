@@ -1,0 +1,31 @@
+# Chi si incontra nel deserto. La grammatica è in docs/MOD.md, alla voce «La vita attorno alla pista».
+folla 0.9
+veste mandriano peso=4 cappello=cowboy:legno:7 sopra=camicia:rosso:7:scacchi:grigio:13 sotto=pantaloni:blu:5 scarpe=legno:4
+veste mandriana peso=3 alto=1.66 cappello=cowboy:cemento:13 sopra=camicia:blu:9 sotto=pantaloni:blu:4 scarpe=legno:5 porta=macchina
+veste poncho peso=2 cappello=paglia:cemento:13:tinta:rosso:7 sopra=poncho:rosso:6:righe:arancio:11 sotto=pantaloni:cemento:9 scarpe=legno:4
+veste geologo peso=2 cappello=paglia:cemento:11:tinta:legno:5 sopra=gilet:cemento:9 sotto=corti:cemento:10 scarpe=legno:5 porta=binocolo
+veste motociclista peso=2 alto=1.80 cappello=fascia:rosso:8 sopra=gilet:grigio:3 sotto=pantaloni:grigio:3 scarpe=grigio:3 porta=bibita
+veste turista peso=2 alto=1.68 cappello=berretto:grigio:14 sopra=maglietta:arancio:12:righe:rosso:8 sotto=corti:grigio:13 scarpe=grigio:13
+veste tifoso peso=2 cappello=berretto:tifo:9 sopra=maglietta:tifo:9 sotto=pantaloni:blu:5 porta=bandiera
+veste bimbo peso=1.4 alto=1.15 cappello=cowboy:legno:9 sopra=maglietta:verde:9 sotto=pantaloni:blu:7 scarpe=grigio:12
+veste cartello peso=1 cappello=paglia:cemento:12:tinta:blu:7 sopra=canotta:grigio:14 sotto=pantaloni:blu:6 porta=cartello
+commissario ufficiale cappello=elmetto:grigio:14 sopra=giacca:arancio:8:fasce:grigio:15 sotto=pantaloni:arancio:8:fasce:grigio:15
+barriera balla gomme bidone balla
+roba tenda ombrellone striscione bidone falo@notte falo@notte
+mezzo pickup 3
+mezzo roulotte 2
+mezzo attrezzi 1
+mezzo tv 1
+animale cavallo 3 2 6 giorno
+animale bufalo 2 3 6
+animale coyote 3 1 3 notte
+animale coyote 1 1 1 giorno
+animale lepre 4 1 2
+animale corridore 4 1 2 giorno
+stormo avvoltoio 3 2 5 giorno
+cielo mongolfiera 5
+cielo aereo 1
+cielo elicottero 1
+suono vento 0.35
+suono grilli 0.7
+suono cicale 0.25

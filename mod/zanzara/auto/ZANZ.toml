@@ -1,0 +1,221 @@
+# Melchior Zanzara 700 Corsa: un'auto che non esiste, fatta per mostrare come se ne costruisce una.
+# Il modello sono le microvetture italiane a motore posteriore preparate per le salite negli anni Sessanta.
+# Tutti i numeri sono invenzioni plausibili. Le unità sono scritte accanto; la guida completa è docs/MOD.md.
+# Dopo ogni modifica: tornare nella schermata Mod, oppure  stunts --controlla-mod CARTELLA  che misura anche le prestazioni.
+
+[identita]
+id = "ZANZ"                       # da 1 a 4 maiuscole o cifre; il file deve chiamarsi allo stesso modo
+nome = "Melchior Zanzara 700 Corsa"
+breve = "Zanzara 700"
+anno = 1968
+categoria = "stradale"            # stradale | rally | fuoristrada | endurance | monoposto
+motore = "2 cilindri in linea 0.7, 8 valvole"
+scheda = "Motore posteriore a sbalzo, trazione posteriore"
+
+[attese]                          # ciò che si legge nel garage; --controlla-mod dice quanto fa davvero
+zero_cento = 8.6                  # s, 0-100 km/h
+velocita_massima = 179.0          # km/h
+quattrocento_metri = 16.4         # s, da fermo
+frenata_100 = 37.0                # m, da 100 km/h a 0
+laterale = 0.90                   # g
+
+[massa]
+totale = 618.0                    # kg con pilota (75 kg) e mezzo serbatoio
+anteriore = 0.42                  # quota del peso sulle ruote davanti: il motore sta tutto dietro
+baricentro = 0.46                 # m da terra
+
+[dimensioni]                      # metri
+lunghezza = 3.02
+larghezza = 1.38
+altezza = 1.32
+passo = 1.84
+carreggiata_ant = 1.17
+carreggiata_post = 1.19
+luce = 0.135                      # altezza da terra
+
+[aerodinamica]
+cx = 0.44
+area = 1.52                       # m2
+cz_ant = 0.12                     # positivo: si alleggerisce; negativo: preme a terra
+cz_post = 0.09
+
+[motore]
+cilindrata = 698                  # cm3
+sovralimentato = false
+minimo = 1100                     # giri/min
+limitatore = 9000
+inerzia = 0.045                   # kg m2: poca, sale di giri in un attimo
+coppia = [[1100, 30], [2500, 46], [4000, 60], [5500, 72], [6800, 78], [7800, 74], [8500, 66], [9000, 56]]   # giri/min, Nm
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [3.25, 2.07, 1.45, 1.10, 0.89]
+retromarcia = 4.10
+finale = 4.55
+rendimento = 0.90
+cambiata = 0.26                   # s
+quota_ant = 0.0
+blocco_ant = 0.0
+blocco_centro = 0.0
+blocco_post = 0.40                # 0 differenziale libero, 1 bloccato
+
+[gomme]
+ant = "165/55 R 13"
+post = "185/55 R 13"
+raggio_ant = 0.246                # m, sotto carico
+raggio_post = 0.256
+mu = 1.03                         # aderenza di picco sull'asfalto
+sensibilita = 0.08                # leggera com'è, le gomme lavorano sempre nel loro meglio
+deriva_picco = 8.0                # gradi
+scorrimento_picco = 0.11
+sterrato = 0.66
+ghiaccio = 0.17
+erba = 0.50
+
+[sospensioni]
+frequenza_ant = 1.75              # Hz
+frequenza_post = 1.90
+smorzamento = 0.42
+corsa = 0.18                      # m
+antirollio = 0.35
+antirollio_ant = 0.68             # le barre quasi tutte davanti: tiene a bada la coda
+
+[geometria]                       # davanti, dietro.
+# Dietro ha i semiassi oscillanti: la ruota gira attorno al differenziale, e salendo si inclina moltissimo. In curva, se si alza il piede, la coda si accorge di tutto.
+schema = ["quadrilateri", "semiassi"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [0.5, -1.5]         # gradi da ferma, negativa se la ruota pende verso l'interno
+recupero = [14, 75]               # gradi per metro: quanto si inclina verso l'interno salendo
+convergenza = [0.10, 0.15]        # gradi per ruota, positiva se le punte si chiudono
+sterzo_corsa = [-2.0, -2.0]       # gradi per metro: quanto si chiude da sola salendo
+centro_rollio = [0.04, 0.20]      # m da terra
+anti = [0.05, 0.10]               # quota del beccheggio che si scarica nei bracci
+cedevolezza = [0.08, -0.03]       # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza
+incidenza = 9.0                   # gradi
+non_sospese = [17, 22]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio
+gomma = [140, 150]                # kN/m, la molla verticale del pneumatico
+torsione = 3000                   # Nm per grado fra avantreno e retrotreno
+
+[freni]
+coppia_massima = 1950.0           # Nm sulle quattro ruote
+ripartizione = 0.58
+abs = false
+capacita_termica = 4.6            # kJ/K
+
+[sterzo]
+angolo_massimo = 35.0             # gradi alla ruota
+rapporto = 15.0                   # giri di volante per giro di ruota
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1
+
+[aspetto]
+colore = "#9ad02c"                # un nome (rosso bianco nero argento giallo blu verde) o un colore qualunque
+forma = "due_volumi"              # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+# corpo = "ZANZ" e cruscotto = "ZANZ" sono sottintesi; col codice di un'altra auto se ne usano i disegni
+
+[suono]                           # facoltativo: senza, il gioco lo ricava dal motore
+accensioni = [0, 360]             # quando scoppiano i cilindri, in gradi di manovella da 0 a 720: qui uno per giro
+basso = 95                        # Hz, la nota grave dello scarico
+squillo = 1.5                     # quanto è aperto: 1 è una marmitta normale
+irregolare = 0.22                 # da 0 a 1, quanto borbotta
+
+# ---- di che cosa è fatta e quanto regge
+[struttura]
+telaio = "scocca portante d'acciaio, sottile come una lattina"
+muso = 0.52                       # m, sbalzo davanti alle ruote
+cabina = [0.86, 1.18, 2.34, 2.66] # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+ant    = [24.0, 260.0]            # kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+fianco = [18.0, 240.0]
+post   = [34.0, 330.0]
+tetto  = [20.0, 230.0]
+fondo  = [110.0, 800.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["acciaio", 0.7]
+cofano         = ["vetroresina", 2.0]
+parafanghi_ant = ["acciaio", 0.7]
+porte          = ["alluminio", 1.0]
+fiancate       = ["acciaio", 0.7]
+cofano_post    = ["vetroresina", 2.0]
+coda           = ["acciaio", 0.7]
+tetto          = ["acciaio", 0.7]
+fondo          = ["acciaio", 0.9]
+parabrezza     = ["stratificato", 5.0]
+lunotto        = ["plexiglas", 3.0]
+vetri          = ["plexiglas", 2.5]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 2.5]
+specchi        = ["plastica", 2.0]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in metri; regge: cm; strappo: m/s
+motore         = { dove = [0.00, 0.42, 2.66], regge = 18.0, strappo = 17.0 }
+raffreddamento = { dove = [0.00, 0.45, 2.90], regge = 7.0, strappo = 13.0 }
+lubrificazione = { dove = [0.00, 0.20, 2.62], regge = 8.0, strappo = 15.0 }
+scarico        = { dove = [0.10, 0.28, 2.90], regge = 8.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.34, 2.44], regge = 12.0, strappo = 17.0 }
+cambio         = { dove = [0.00, 0.32, 2.20], regge = 13.0, strappo = 17.0 }
+trasmissione   = { dove = [0.00, 0.28, 2.36], regge = 12.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.34, 0.62], regge = 12.0, strappo = 15.0 }
+serbatoio      = { dove = [0.00, 0.45, 0.40], regge = 12.0, strappo = 17.0 }
+impianto       = { dove = [0.20, 0.45, 0.30], regge = 13.0, strappo = 13.0 }
+
+[ruote]
+sospensioni = { regge = 17.0, strappo = 17.0, botta = 8.4 }
+freni = { regge = 20.0, strappo = 18.0, limite = 560.0 }
+cerchi = { regge = 16.0, strappo = 17.0, botta = 8.2 }
+gomme = { regge = 18.0, strappo = 18.0, botta = 8.8, a_terra = 0.95, usura = 34.0 }
+
+[liquidi]                         # litri
+acqua = 5.0
+olio = 4.2
+benzina = 24.0
+margine = 1.08
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Tutta la sezione è facoltativa: senza, l'auto ha le voci solite della sua categoria. Con questa diventa sua.
+# I due numeri sono quanto si può scendere e quanto si può salire rispetto alla serie, nella misura della voce:
+# bar, gradi, mm, per cento. "molle" vale per davanti e dietro insieme, "molle_ant" solo per davanti.
+[assetto]
+pressione = [-0.5, 0.6]           # bar
+altezza = [-35, 30]               # mm
+barra_ant = [-100, 180]           # per cento: -100 vuol dire staccata
+barra_post = false                # false: su quest'auto non si regola. Dietro la barra non c'è mai stata
+campanatura_post = [-1.5, 0.5]    # gradi. Coi semiassi oscillanti di più non si può
+finale = [-14, 22]                # per cento: in salita si monta la coppia corta
+
+# Una scelta è una cosa che ha solo quest'auto. La prima posizione è quella di serie, col suo effetto vuoto.
+# Gli effetti possibili, con i loro campi, sono in docs/MOD.md.
+[[assetto.scelta]]
+id = "cofano"
+nome = "Cofano del motore"
+nota = "Tenuto socchiuso da due aste, il motore respira. Non è una posa: d'estate, in salita, senza si scioglie."
+posizioni = ["chiuso", "socchiuso"]
+effetti = [{}, { raffredda = 1.3, cx = 0.012, cz_post = -0.03 }]
+
+[[assetto.scelta]]
+id = "scarico_corsa"
+nome = "Marmitta"
+nota = "Quella che lascia dormire i vicini, o quella che li fa affacciare: più voce e più cavalli in alto, un vuoto in basso."
+posizioni = ["omologata", "a megafono"]
+effetti = [{}, { coppia = 0.97, coppia_alta = 1.10, massa = -4 }]
+
+[[assetto.scelta]]
+id = "interno"
+nome = "Interno"
+nota = "Via il sedile di dietro, i pannelli e la ruota di scorta. Resta una seggiola."
+posizioni = ["completo", "spogliato"]
+effetti = [{}, { massa = -38 }]
+
+# Gli assetti pronti: fino a dodici, da provare con un tasto. I numeri sono gli stessi che si leggono nel garage.
+[[assetto.pronto]]
+nome = "Cronoscalata"
+nota = "Rapporto corto, cofano aperto e niente di inutile a bordo. In cima si arriva senza unghie."
+voci = { finale = 12, cofano = 1, scarico_corsa = 1, interno = 1, molle = 20, altezza = -15 }
+
+[[assetto.pronto]]
+nome = "Non mi ribaltare"
+nota = "Dietro bassa e inclinata, davanti la barra dura: i semiassi restano al loro posto anche se si alza il piede."
+voci = { altezza_post = -25, campanatura_post = -1, barra_ant = 80, convergenza_post = 0.15 }
+
+[[assetto.pronto]]
+nome = "Vicoli e pavé"
+nota = "Molle morbide e gomme sgonfie: le buche si contano, ma non si sentono."
+voci = { molle = -20, pressione = -0.3, altezza = 15, barra_ant = -40, estensione = 10 }

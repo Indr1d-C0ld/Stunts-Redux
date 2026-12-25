@@ -1,0 +1,49 @@
+# Countach 25°: scatola rettangolare degli strumenti, pelle chiara cucita ovunque, griglia del cambio lucida
+# La guida con tutte le parole è in docs/MOD.md
+# montanti e cielo del tetto
+curve 0.35
+gemello solido camoscio GRIGIO 3 9 0 -30 -30 200 -30 200 18 180 18 146 18 135 48 22 385 16 404 34 410 -30 410
+gemello filo GRIGIO 5 2 200 18 180 18 146 18 135 48 22 385 16 404 34 410
+solido camoscio GRIGIO 3.2 7 0 -30 -30 990 -30 990 17 -30 17
+gemello solido pelle LEGNO 8 8 16 196 -20 372 -20 366 26 208 26
+gemello cucitura LEGNO 12 214 20 360 20
+specchio 392 20 176 34
+# piano della plancia, poi il bordo imbottito
+solido pelle GRIGIO 4.6 12 0 -30 380 250 370 480 367 710 370 990 380 990 430 -30 430
+gemello incavo plastica GRIGIO 1 2 3 40 383 200 379 200 386 40 390
+gemello solido pelle LEGNO 9.5 18 22 -40 408 110 400 234 396 226 580 -40 580
+gemello cucitura LEGNO 13 -40 426 110 418 216 414
+gemello solido pelle LEGNO 7.5 6 10 -40 504 224 502 222 590 -40 590
+# la scatola degli strumenti
+solido pelle LEGNO 10 18 26 216 580 226 372 262 354 480 351 698 354 734 372 744 580
+cucitura LEGNO 13 238 392 246 372 270 364 480 362 690 364 714 372 722 392
+incavo crespo GRIGIO 2 7 18 242 580 251 388 274 374 480 372 686 374 709 388 718 580
+bocchetta GRIGIO 3 36 430 100 32 2
+bocchetta GRIGIO 3 850 430 88 32 2
+clima cifre 40 484
+orologio cifre 184 446 10
+strumenti nera
+quadrante kmh 408 448 52 0 320 40 999 -135 135 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 km/h
+quadrante giri 552 448 52 0 9000 1000 7500 -135 135 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 x1000
+quadrante olio_p 480 420 17 0 8 2 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 OLIO
+quadrante olio_t 284 404 20 40 160 40 140 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 T.O
+quadrante volt 276 456 20 10 16 2 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 V
+quadrante acqua 676 404 20 40 130 30 110 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 H2O
+quadrante benzina 684 456 20 0 1 0.5 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 F
+spia olio 462 454 ROSSO
+spia batteria 480 454 ROSSO
+spia freno 498 454 ARANCIO
+spia riserva 471 467 ARANCIO
+spia fari 489 467 BLU
+cambio griglia GRIGIO 9
+leva 798 478 1 GRIGIO GRIGIO
+volante 480 530 170 13 3 GRIGIO 3 forato ARANCIO 9
+mozzo pulsante 42 GRIGIO 3
+razze forate 17 90 -90 180
+bordo 354
+pilota pelle LEGNO 3.6 LEGNO 9 VETRO 9.5 GRIGIO 5
+fianco stradale LEGNO 8 LEGNO 9.5 -0.22 0.12 0.92 -0.18 0
+interno pelle pelle camoscio GRIGIO 3.4 LEGNO 13 quadri
+portiera alzavetri tasca
+luce VERDE 10
+tergi 1

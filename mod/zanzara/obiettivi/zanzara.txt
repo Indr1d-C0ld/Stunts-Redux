@@ -1,0 +1,33 @@
+# Gli obiettivi della Zanzara. Una mod può aggiungerne quanti ne vuole, con le sue icone: la grammatica è in docs/MOD.md.
+# Le corse con un'auto di una mod non entrano nella carriera del gioco, ma hanno conti loro: corse_mod/auto:SIGLA, arrivi_mod/auto:, vinte_mod/auto:, km_mod/auto:
+
+categoria zanzara | Zanzara | ottagono | punti | verde
+
+serie ronzio
+conta km_mod/auto:ZANZ
+gradi 5 50 200 700
+unita km
+nomi Ronzio | Notte d'agosto | Zampirone | Settecento
+dice Percorri {n} km con la Zanzara.
+icone zanzara | luna 8 -8 *0.6 ; zanzara -2 3 *0.85 | zanzara:verde 0 -4 *0.7 ; fumo:bianco 0 9 *0.6 | zanzara:oro ; serto
+
+impresa puntura
+metallo argento
+se auto = ZANZ e vinta = 1
+nome Puntura
+dice Batti un avversario al volante della Zanzara.
+icona bersaglio ; zanzara 0 -2 *0.75
+
+impresa due_cilindri
+metallo oro
+se auto = ZANZ e arrivo = 1 e giri_max >= 8800 e rotto:motore = 0
+nome Due cilindri, novemila giri
+dice Porta il motore oltre 8800 giri e arriva in fondo senza romperlo.
+icona quadrante:0.95 ; zanzara 7 7 *0.5
+
+impresa seicento_chili
+metallo oro
+se auto = ZANZ e arrivo = 1 e volo_metri >= 35
+nome Leggera come l'aria
+dice Salta 35 metri con la Zanzara e arriva in fondo.
+icona rampa 0 5 ; zanzara 2 -7 *0.7

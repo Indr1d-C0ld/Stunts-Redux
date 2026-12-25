@@ -1,0 +1,229 @@
+# Porsche 962 IMSA GTP, motore 962/72 ad aria da 3.0 litri, stagione 1988
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+# Configurazione dichiarata: turbina singola con strozzatura da 57 mm, carico medio-basso da Daytona, rapporti lunghi.
+
+[identita]
+id = "P962"                       # codice dell'auto in Stunts
+nome = "Porsche 962 IMSA GTP"
+breve = "962"
+anno = 1988                       # [F29]
+categoria = "endurance"           # stradale | rally | fuoristrada | endurance | monoposto
+motore = "6 cilindri boxer 3.0 turbo, raffreddato ad aria"
+scheda = "Prototipo IMSA GTP, motore centrale, effetto suolo"
+
+[attese]                          # nessuna prova di accelerazione pubblicata trovata: valori calcolati con un modello longitudinale semplice, senza fonte
+zero_cento = 3.1                  # s, 0-100 km/h [C]
+velocita_massima = 338.0          # km/h [F29] (il catino di Daytona descritto come "da 210 mph")
+quattrocento_metri = 10.3         # s, 0-400 m da fermo [C]
+frenata_100 = 26.5                # m, da 100 km/h a 0 [C] al 95% di mu, con deportanza e resistenza dell'aria
+laterale = 1.45                   # g, stabile a circa 100 km/h, quasi solo gomma; a 250 km/h si va oltre 2 [S]
+
+[massa]
+totale = 995.0                    # kg con pilota (75 kg) e mezzo serbatoio [C] da 850 kg [F49] + 26 di olio + 44 di benzina
+anteriore = 0.40                  # frazione del peso sull'asse anteriore [S]
+baricentro = 0.36                 # m, altezza dal suolo: boxer basso [S]
+
+[dimensioni]
+lunghezza = 4.77                  # [F49]
+larghezza = 1.99                  # [F49]
+altezza = 1.03                    # [S]
+passo = 2.77                      # [F49]
+carreggiata_ant = 1.634           # [F50]
+carreggiata_post = 1.548          # [F50]
+luce = 0.110   # assetto da acrobazie; in gara 0.055: m, altezza da terra [S]
+
+[aerodinamica]
+cx = 0.47                         # [C] cx per area = 0,85 m2, quello che serve per 210 mph con 640 bhp [F29]
+area = 1.80                       # m2 [F51] (1,806, area di riferimento)
+cz_ant = -0.40                    # deportanza, circa il 27% del totale davanti [F31], [F51], valore [S]
+cz_post = -1.07                   # deportanza [C]: la Jaguar ne aveva circa il 50% in più [F35]
+
+[motore]
+cilindrata = 2994                 # cm3 [F49]
+sovralimentato = true
+minimo = 1200                     # giri/min [S]
+limitatore = 8300                 # giri/min [S]; potenza senza strozzatura a 8200 [F49]
+inerzia = 0.14                    # kg m2, volano e albero [S]
+coppia = [[1200, 230], [2500, 410], [3500, 600], [4500, 695], [5000, 710], [6000, 690], [7000, 640], [7600, 600], [8300, 520]]   # giri/min, Nm a pressione piena: 710 Nm [F49] a 5000 [F50], 640 bhp [F29], regime di potenza [S]
+
+[turbo]
+pressione = 1.2                    # bar [A14]
+soglia = 3000                     # giri/min da cui la sovralimentazione diventa sensibile [F53] (provata sulla 962C)
+piena = 4500                      # giri/min a cui è piena [S]
+ritardo = 0.95                    # s, costante di tempo della risposta a pieno gas: una sola turbina grande [S]
+base = 0.42                       # frazione della coppia massima disponibile senza sovralimentazione [S]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [2.20, 1.55, 1.14, 0.88, 0.69]   # assetto Daytona plausibile [S]; cinque marce sincronizzate [F49], [F55]
+retromarcia = 2.60                # [S]
+finale = 4.125                    # [S]
+rendimento = 0.91                 # [S]
+cambiata = 0.30                   # s, coppia interrotta durante la cambiata: cambio sincronizzato lento [F53], valore [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 1.0                 # differenziale bloccato [F53] (sulla 962C ufficiale)
+
+[luci]                            # i fari: da ventiquattr'ore: di notte a Le Mans si va a trecento [S]
+portata = 74                      # m a cui la luce si dimezza
+apertura = 0.24                   # tangente di mezzo fascio
+quota = 0.52                      # m da terra
+
+[gomme]
+ant = "280/640 R 16 slick"        # larghezza e diametro in mm [S]; cerchi da 12 e 14,5 pollici [F50]
+post = "350/690 R 16 slick"       # [S]
+raggio_ant = 0.310                # m, sotto carico [C]
+raggio_post = 0.335               # [C]
+mu = 1.45                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.13                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 6.0                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.09          # rapporto di scorrimento al picco [S]
+pressione = [1.8, 1.8]            # bar a freddo, slick [S]
+sterrato = 0.38                   # fattore di aderenza su terra [S]
+ghiaccio = 0.06                   # [S]
+erba = 0.23                       # [S]
+bagnato = 0.38                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 0.1                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; slick: nessun intaglio
+
+[sospensioni]
+frequenza_ant = 2.0   # assetto da acrobazie; in gara 3.2: Hz, oscillazione della massa sospesa: scocca in alluminio, più cedevole della Jaguar [S]
+frequenza_post = 1.95   # assetto da acrobazie; in gara 3.1: [S]
+smorzamento = 0.55                # rapporto di smorzamento [S]
+corsa = 0.200   # assetto da acrobazie; in gara 0.09: m, totale [S]
+antirollio = 0.10   # assetto da acrobazie; in gara 0.35: frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.65             # quota delle barre sull'avantreno: tende al sottosterzo [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# La vasca d'alluminio si torce, e per questo non regge molle davvero dure. Sterzo diretto e pesante.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-2.2, -1.5]        # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [26, 12]               # gradi per metro: quanto si inclina verso l'interno salendo [S] dietro recupera poco [T52]
+convergenza = [-0.05, 0.20]       # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [0.0, 0.3]         # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.05, 0.06]      # m da terra [S] alto da ferma, a terra col carico [T52]
+anti = [0.30, 0.30]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.010, 0.005]      # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 8.0                   # gradi [S] più del solito [T52]
+non_sospese = [30, 42]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S]
+gomma = [250, 330]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 20000                  # Nm per grado fra avantreno e retrotreno [T53]
+
+[freni]
+coppia_massima = 7300.0           # Nm sulle quattro ruote [C] 1,6 volte il bloccaggio da fermo: serve al carico aerodinamico
+ripartizione = 0.58               # frazione all'anteriore [S]
+abs = false                       # [S]
+capacita_termica = 21.0           # kJ/K dei quattro dischi in ghisa, misure e spessori [S]
+
+[sterzo]
+angolo_massimo = 20.0             # gradi alla ruota [S]
+rapporto = 11.0                   # giri di volante per giro di ruota [T52]
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T52]
+
+[aspetto]
+colore = "bianco"                 # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "prototipo"               # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Raffreddata ad aria: niente acqua da perdere, ma l'olio fa due mestieri; la cellula d'alluminio cede più della Jaguar.
+
+[struttura]
+telaio = "monoscocca di lamiera d'alluminio, carrozzeria in kevlar e vetroresina"   # [D8]
+muso = 0.98                       # m, sbalzo anteriore
+cabina = [1.40, 1.90, 2.50, 2.55]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [32.0, 290.0]
+fianco = [40.0, 520.0]
+post   = [50.0, 400.0]
+tetto  = [42.0, 480.0]
+fondo  = [175.0, 1150.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["kevlar", 1.8]
+cofano         = ["vetroresina", 2.0]
+parafanghi_ant = ["kevlar", 1.8]
+porte          = ["kevlar", 1.6]
+fiancate       = ["kevlar", 1.8]
+cofano_post    = ["vetroresina", 2.0]
+coda           = ["vetroresina", 2.0]
+tetto          = ["alluminio", 1.5]
+fondo          = ["alluminio", 2.0]
+parabrezza     = ["stratificato", 5.0]
+vetri          = ["plexiglas", 3.0]
+fari           = ["plexiglas", 3.0]
+fanali         = ["plexiglas", 2.0]
+specchi        = ["vetroresina", 2.0]
+ala_post       = ["alluminio", 1.5]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.38, 2.90], regge = 22.0, strappo = 20.0 }
+raffreddamento = { dove = [[-0.72, 0.40, 2.35], [0.72, 0.40, 2.35]], regge = 7.0, strappo = 13.0 }
+lubrificazione = { dove = [0.45, 0.35, 2.60], regge = 7.0, strappo = 15.0 }
+turbo          = { dove = [0.00, 0.42, 3.40], regge = 9.0, strappo = 16.0 }
+scarico        = { dove = [0.35, 0.30, 3.70], regge = 10.0, strappo = 15.0 }
+frizione       = { dove = [0.00, 0.33, 3.30], regge = 12.0, strappo = 18.0 }
+cambio         = { dove = [0.00, 0.33, 4.00], regge = 14.0, strappo = 18.0 }
+trasmissione   = { dove = [0.00, 0.33, 3.75], regge = 13.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.30, 0.95], regge = 12.0, strappo = 15.0 }
+serbatoio      = { dove = [0.00, 0.42, 2.25], regge = 15.0, strappo = 20.0 }
+impianto       = { dove = [-0.50, 0.30, 1.70], regge = 14.0, strappo = 15.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 16.0, strappo = 17.0, botta = 6.8 }
+freni = { regge = 18.0, strappo = 18.0, limite = 860.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 15.0, strappo = 17.0, botta = 7.5 }
+gomme = { regge = 17.0, strappo = 18.0, botta = 7.2, a_terra = 1.10, usura = 26.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+aria = true                       # raffreddata ad aria: a portare via il calore è l'olio
+olio = 22.0
+benzina = 120.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.05                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Il cruscotto ha una rotella con scritto quanto vuoi andare forte e quanto vuoi durare. Il ponte è un pezzo solo: gira solo se la convinci.
+[assetto]
+altezza = [-30, 30]
+turbo = [-0.4, 0.3]                 # la rotella: da 0,8 a 1,5 bar [A15]
+barra_ant = [-100, 250]             # lame che si girano: davanti morbida e dietro dura, col ponte rigido [A14]
+barra_post = [-100, 250]
+ala_post = { gradi = [-6, 4], cz = -0.026, cx = 0.015 }      # 1,7 di carico per uno di resistenza: [A13] ne misura 1,5 al limite
+
+[[assetto.scelta]]
+id = "coda"
+nome = "Coda"
+nota = "Alta e corta con l'ala staccata, o lunga con l'ala bassa: quasi un quinto di resistenza in meno, e il retro che galleggia."
+posizioni = ["corta", "lunga"]
+effetti = [{}, { cx = -0.10, cz_post = 0.25, cz_ant = 0.05 }]
+
+[[assetto.scelta]]
+id = "ponte"
+nome = "Differenziale"
+nota = "Il tubo rigido di serie, o un autobloccante a lamelle: entra meglio nelle curve lente, spinge peggio fuori."
+posizioni = ["rigido", "a lamelle"]
+effetti = [{}, { blocco_post = 0.6 }]
+
+[[assetto.scelta]]
+id = "gomme_montate"
+nome = "Gomme"
+nota = "Slick da asciutto, o scolpite a mano da pioggia."
+posizioni = ["slick", "scolpite"]
+effetti = [{}, { presa = 0.88, terra = 1.35, neve = 3.0, erba = 1.5, usura = 0.7, bagnato = 2.25, drena = 4.2, da_pioggia = 1, da_neve = 1 }]
+
+[[assetto.pronto]]
+nome = "Qualifica"
+nota = "Rotella in fondo e poca benzina. Dura qualche giro: è tutto quello che serve."
+voci = { turbo = 0.3, benzina = -50, ala_post = 2, altezza = -10, molle = 15 }
+
+[[assetto.pronto]]
+nome = "Hunaudières"
+nota = "Coda lunga, pressione da gara e rapporti da rettilineo."
+voci = { coda = 1, finale = -8, turbo = -0.1, benzina = 30 }
+
+[[assetto.pronto]]
+nome = "Col tubo rigido"
+nota = "Davanti morbida e dietro dura, come si guidava davvero: il retro aiuta il muso a girare."
+voci = { barra_ant = -60, barra_post = 200, molle_post = 15, campanatura_ant = 0.5 }

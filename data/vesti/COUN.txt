@@ -1,0 +1,83 @@
+# Lamborghini Countach 25° 1988: spigoli, prese, manifesti
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta rosso Siviglia | #c01418
+tinta giallo Fly | #f0c418
+tinta nero Tenebre | #0c0d12
+tinta bianco Polare | #efeeea
+tinta blu Acapulco | #1c50b0
+tinta blu Tahiti | #16306c | metallizzata
+tinta argento Luna | #a4aab0 | metallizzata
+tinta verde Scandalo | #58a018
+tinta arancio Miura | #dc5c10
+tinta marrone Colorado | #4c2c20 | metallizzata
+seconda bianco
+terza nero
+casco giallo nero
+numero_lato 1.70 0.560 0.165
+numero_sopra 0.62 0 0.19
+scritta_lato 2.12 0.255 0.075
+
+cerchi telefono | a disco di telefono | fori 5 12.0
+cerchi oz | scomponibili a cinque fori, oro | fori 5 9.6 oro
+cerchi rete | a rete dei preparatori | rete 14 11.0
+cerchi razze | cinque razze larghe | stella 5 12.6
+cerchi ventola | a ventola | turbina 11 12.0
+
+livrea manifesto | manifesto in camera, tramonto anni Ottanta
+lato SECONDA 0.05 0.17 4.14 0.17 4.14 0.30 0.05 0.24
+lato TERZA 0.05 0.265 4.14 0.335 4.14 0.385 0.05 0.29
+lato SECONDA 0.05 0.31 4.14 0.42 4.14 0.445 0.05 0.325
+lato TERZA 0.05 0.340 4.14 0.475 4.14 0.488 0.05 0.348
+muso SECONDA 0 0.17 0.95 0.20
+fine
+livrea safety | auto di servizio del Gran Premio
+lato SECONDA 1.20 0.20 2.60 0.20 2.90 0.60 1.42 0.60
+riga_lato TERZA 0.020 1.20 0.20 2.60 0.20 2.90 0.60 1.42 0.60 1.20 0.20
+sopra SECONDA 0.10 0 1.12 0.26
+riga_sopra TERZA 0.020 0.10 0.27 1.12 0.27
+sopra SECONDA 1.96 0 2.80 0.30
+fine
+livrea spigoli | a spigoli
+sopra SECONDA 0.0 0 0.95 0 0.45 0.36 0.10 0.90 0.0 0.90
+sopra TERZA 0.95 0 1.05 0 0.52 0.40 0.17 0.90 0.10 0.90 0.45 0.36
+lato SECONDA 0.0 0.13 0.60 0.13 1.40 0.66 1.12 0.72 0.0 0.45
+lato TERZA 0.60 0.13 0.70 0.13 1.52 0.68 1.40 0.70
+lato SECONDA 3.10 0.13 4.14 0.13 4.14 0.50 3.40 0.44
+coda SECONDA 0 0.10 0.95 0.45
+fine
+livrea scudo | striscia da raduno
+sopra SECONDA 0.05 0.0 4.14 0.055
+sopra TERZA 0.05 0.070 4.14 0.090
+lato SECONDA 0.10 0.215 4.10 0.245
+fine
+
+accessorio profili | profili | paraurti neri
+posizione paraurti come la carrozzeria
+coda VERNICE 0 0.22 0.95 0.305
+coda VERNICE 0 0.462 0.90 0.505
+posizione filo rosso tutto intorno
+riga_lato ROSSO 0.014 0.10 0.195 4.10 0.200
+riga_muso ROSSO 0.014 0 0.180 0.90 0.180
+riga_coda ROSSO 0.014 0 0.315 0.95 0.315
+posizione filo cromato
+riga_lato CROMO 0.014 0.10 0.195 4.10 0.200
+riga_coda CROMO 0.014 0 0.315 0.95 0.315
+fine
+accessorio prese | bocche delle prese | nere
+posizione come la carrozzeria
+prisma VERNICE 0.525 0.795 2.775 0.865 2.895 1.020 3.16 0.990 3.31 0.885
+posizione del secondo colore
+prisma SECONDA 0.525 0.795 2.775 0.865 2.895 1.020 3.16 0.990 3.31 0.885
+fine
+accessorio trattore | portatarga di lato
+posizione all'americana, targa piccola a sinistra
+prisma NERO -0.60 -0.30 -0.03 0.250 -0.04 0.250 -0.04 0.330 -0.03 0.330
+prisma BIANCO -0.59 -0.31 -0.042 0.257 -0.044 0.257 -0.044 0.323 -0.042 0.323
+fine
+
+pronta manifesto | Il manifesto | Bianca, fiancata al tramonto, cerchi in tinta. | tinta=#efeeea livrea=sua.manifesto seconda=fucsia terza=arancio cerchi_colore=bianco interno=granata sedili=rosso
+pronta servizio | Vettura di servizio | Rossa e bianca, per aprire la pista. | tinta=#c01418 livrea=sua.safety seconda=bianco terza=notte numero=0 scritta=SERVIZIO scritta_dove=parasole parasole=notte scritta_colore=bianco
+pronta mezzanotte | Autostrada, ore 3 | Nera, vetri neri, cerchi oro. | tinta=#0c0d12 vetri=neri cerchi=sua.oz bordo=lucido pezzo.profili=2 targa_stile=nera
+pronta lime | Verde scandalo | Tutta verde, anche dove non dovrebbe. | tinta=#58a018 finitura=perlata riflesso=#f0ff80 pezzo.prese=1 pezzo.profili=1 cerchi_colore=antracite specchi=nero
+pronta origami | Origami | Bianca e nera, piegata. | tinta=#efeeea livrea=sua.spigoli seconda=nero terza=giallo cerchi_colore=giallo specchi=giallo

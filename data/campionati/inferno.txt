@@ -1,0 +1,15 @@
+titolo Cinque Gironi
+motto Le cinque piste che si chiamano Inferno, una dietro l'altra. Fino a trentuno chilometri, fino a quarantatré salti, una sola ripartenza in tutto.
+icona ^fiamme 0 4 ; coppa 0 -3 *0.75
+livello 6
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 1
+punti 10 7 5 4 3 2 1
+pulita 3
+tappa HELL
+tappa HELL3 notte
+tappa HELL2
+tappa HELL5 tramonto
+tappa HELL4

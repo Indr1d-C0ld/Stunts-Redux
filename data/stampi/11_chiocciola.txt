@@ -1,0 +1,8 @@
+# Si sale girando, si ridiscende con una rampa.
+stampo Chiocciola e tuffo
+misure 2 6
+pezzo 04 0 0
+pezzo 75 0 2
+pezzo 22 0 3
+pezzo 27 0 4
+pezzo 04 0 5

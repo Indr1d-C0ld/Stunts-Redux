@@ -1,0 +1,97 @@
+# Lamborghini Countach 25° Anniversario. Ascisse in metri dal muso, quote da terra, larghezze dal piano di mezzeria.
+sbalzo 0.90
+occhi 2.02 0.93 -0.37
+gomme 0.225 0.345
+cerchio fori 5 12.0 0.200 0.200
+incavo 0.070 0.150
+spigolo 24
+tondo 0.30 0.12
+# il volume
+alto 0:0.43 0.10:0.465 0.10:0.465 0.55:0.585 1.14:0.725 1.14:0.725 1.94:1.045 1.94:1.045 2.30:1.07 2.80:1.055 2.80:1.055 3.40:0.955 3.80:0.865 4.14:0.80
+cintura 0:0.41 0.10:0.445 0.55:0.58 0.9:0.665 1.4:0.715 2.0:0.745 2.7:0.80 3.2:0.84 3.6:0.82 4.14:0.755
+fianco 0:0.30 0.5:0.36 0.9:0.44 2.0:0.45 3.0:0.50 3.4:0.54 4.14:0.52
+spalla 0.35:0 0.62:0.030 0.95:0.050 1.30:0.012 1.45:0
+fondo 0:0.155 0.4:0.135 3.6:0.14 4.0:0.22 4.14:0.27
+largo 0:0.84 0.10:0.885 0.5:0.91 0.9:0.915 1.5:0.905 2.2:0.915 2.8:0.945 3.4:0.945 3.9:0.94 4.14:0.93
+largo_cintura 0:0.79 0.10:0.82 0.5:0.84 0.9:0.85 1.6:0.845 2.4:0.86 3.0:0.905 3.6:0.90 4.14:0.86
+largo_tetto 0:0.6 1.14:0.70 1.94:0.51 2.80:0.48 3.4:0.52 4.14:0.70
+muso_tondo 0.17 0.60 2.6
+muso_profilo 0.12:0.08 0.17:0.02 0.22:0 0.34:0 0.385:0.020 0.40:0.045 0.44:0.060
+coda_tondo 0.07 0.70 3
+coda_profilo 0.22:0.14 0.30:0.02 0.34:0 0.455:0 0.47:0.10 0.80:0.24
+parafanghi 0.042 0.060 0.17
+interno NERO PELLE
+targa BO25LP
+# vetri e tetto
+sopra VETRO 1.17 0 1.17 0.70 1.92 0.47 1.92 0
+riga_sopra NERO 0.012 2.02 0 2.02 0.47
+riga_sopra NERO 0.014 1.10 0 1.10 0.80
+riga_sopra NERO 0.022 1.20 -0.10 1.36 0.42
+lato VETRO 1.33 0.735 1.80 0.965 1.70 0.745
+lato VETRO 1.75 0.75 1.86 0.99 2.42 1.00 2.44 0.795
+riga_lato NERO 0.012 1.79 0.845 2.43 0.865
+lato VETRO 2.51 0.81 2.52 0.995 2.60 0.985 2.72 0.835
+# il cofano: il pannello a trapezio, i gruppi ottici fissi e gli sportelli dei fari a scomparsa
+riga_sopra NERO 0.012 0.11 0.37 1.02 0.29 1.02 0
+riga_sopra NERO 0.012 0.11 0.42 1.06 0.60
+sopra FARO 0.17 0.45 0.17 0.72 0.31 0.72 0.31 0.47
+riga_sopra NERO 0.012 0.38 0.48 0.38 0.74 0.53 0.75 0.53 0.51 0.38 0.48
+sopra ORO 0.19 0 0.235 0.022
+riga_sopra NERO 0.010 0.19 0.024 0.215 0.028 0.24 0
+# il motore: la griglia al centro, le due rampe a lamelle ai lati
+sopra NERO 2.86 0 3.02 0.30
+sopra LAMELLE 3.04 0 3.70 0.27
+riga_sopra NERO 0.012 2.84 0.35 3.78 0.33 3.78 0
+sopra LAMELLEV 3.02 0.44 3.02 0.70 3.62 0.72 3.52 0.44
+riga_sopra NERO 0.012 2.98 0.41 3.66 0.41 3.74 0.76 2.98 0.72
+# il fianco: porta, presa ad ala che si apre nella porta, sottoporta a feritoie, luci d'ingombro
+riga_lato NERO 0.012 1.30 0.715 1.42 0.50 1.50 0.29 2.44 0.27 2.52 0.44 2.74 0.60
+riga_lato NERO 0.010 1.30 0.722 2.76 0.808
+lato SCURA 2.02 0.615 2.58 0.735 2.58 0.545
+lato NERO 2.56 0.53 2.56 0.745 2.72 0.77 2.68 0.56
+lato SCURA 1.28 0.20 2.96 0.215
+riga_lato NERO 0.014 2.40 0.225 2.94 0.275
+riga_lato NERO 0.014 2.40 0.270 2.90 0.325
+riga_lato NERO 0.014 2.40 0.315 2.87 0.375
+riga_lato NERO 0.014 0.10 0.335 0.42 0.285
+riga_lato NERO 0.014 0.12 0.295 0.44 0.245
+lato FRECCIA 0.30 0.455 0.42 0.49
+lato ROSSO 3.80 0.625 3.92 0.66
+lato NERO 1.98 0.595 2.05 0.615
+riga_lato NERO 0.012 3.70 0.465 4.14 0.465
+# il paraurti davanti
+muso NERO 0 0.10 0.95 0.165
+muso NERO 0.40 0.215 0.73 0.215 0.79 0.325 0.43 0.325
+muso FARO 0.27 0.235 0.39 0.315
+riga_muso NERO 0.010 0 0.390 0.95 0.390
+targa_muso 0.285 0.24
+# la coda
+coda NERO 0 0.22 0.95 0.305
+coda NERO 0 0.462 0.90 0.505
+coda SCURA 0.40 0.53 0.86 0.53 0.80 0.715 0.44 0.715
+coda FRECCIA 0.66 0.545 0.83 0.545 0.79 0.70 0.68 0.70
+coda STOP 0.44 0.625 0.66 0.625 0.67 0.70 0.46 0.70
+coda RETRO 0.43 0.545 0.52 0.615
+coda ROSSO 0.53 0.545 0.65 0.615
+riga_coda NERO 0.012 0.38 0.51 0.34 0.75 0 0.75
+coda ORO 0 0.60 0.022 0.65
+targa_coda 0.38 0.26
+scarico CROMO 3.96 4.13 0.235 0.15 0.042
+scarico CROMO 3.96 4.13 0.235 0.25 0.042
+prisma NERO 0.0 0.40 3.72 0.18 3.72 0.27 4.04 0.29 4.04 0.20
+# le prese sulle spalle, davanti alle ruote dietro, con le lamelle
+prisma NERO 0.53 0.79 2.78 0.86 2.90 1.015 3.16 0.985 3.30 0.88
+prisma VERNICE 0.52 0.81 2.86 0.995 2.88 1.035 3.12 1.005 3.56 0.895 3.56 0.86 3.10 0.965
+prisma VERNICE 0.79 0.81 2.74 0.82 2.88 1.02 3.12 0.99 3.54 0.86
+prisma VERNICE 0.595 0.61 2.79 0.86 2.90 1.02 2.95 1.02 2.90 0.86
+prisma VERNICE 0.675 0.69 2.79 0.86 2.90 1.02 2.95 1.02 2.90 0.86
+# gli specchi
+sfera NERO 1.46 0.865 0.95 0.075 0.052 0.095 3.5
+prisma NERO 0.80 0.93 1.42 0.76 1.42 0.79 1.50 0.86 1.52 0.80
+# l'ala a freccia, che si pagava a parte: due sostegni inclinati, la pala alta con le punte spostate indietro, e le alette ai lati
+[alettone=1] prisma VERNICE 0.50 0.545 3.56 0.86 3.80 1.08 4.06 1.10 3.90 0.84
+[alettone=1] ala_post VERNICE -0.34 0.34 3.70 1.10 3.72 1.135 4.02 1.165 4.02 1.13
+[alettone=1] ala_post VERNICE 0.34 0.50 3.74 1.10 3.76 1.135 4.06 1.165 4.06 1.13
+[alettone=1] ala_post VERNICE 0.50 0.66 3.80 1.10 3.82 1.135 4.12 1.165 4.12 1.13
+[alettone=1] ala_post VERNICE 0.66 0.82 3.87 1.10 3.89 1.135 4.19 1.165 4.19 1.13
+[alettone=1] prisma VERNICE 0.82 0.845 3.88 1.07 3.90 1.16 4.26 1.20 4.24 1.09

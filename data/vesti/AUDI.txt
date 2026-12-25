@@ -1,0 +1,108 @@
+# Audi Sport quattro 1984: la corta, nata per i rally
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta bianco delle Alpi | #ecece8
+tinta rosso Tornado | #c01c1c
+tinta verde Malachite | #1f6a4c | metallizzata
+tinta blu Copenhagen | #2a4c84
+tinta nero | #121318
+tinta argento Zermatt | #a6acb0 | metallizzata
+tinta grigio Stone | #6e6c64 | metallizzata
+tinta giallo Ginster | #e8c020
+tinta marrone Topas | #5a3a24 | metallizzata
+seconda rosso
+terza nero
+casco bianco rosso
+numero_lato 1.88 0.545 0.185
+numero_sopra 0.86 0 0.17
+scritta_lato 2.02 0.28 0.075
+
+cerchi rally | da ghiaia, piene | piena 10 13.4
+cerchi sei | sei razze, da asfalto | stella 6 12.4
+cerchi ghiaccio | stretti a otto fori | fori 8 13.0
+cerchi rete | a rete scomponibili | rete 15 11.4
+
+livrea ripida | bande a ventaglio
+lato SECONDA 2.30 0.10 2.75 0.10 3.70 0.98 3.10 0.98
+lato TERZA 2.80 0.10 3.05 0.10 4.16 0.94 3.78 0.98
+lato GRIGIO 3.10 0.10 3.28 0.10 4.16 0.76 4.16 0.92
+sopra SECONDA 3.56 0.0 4.16 0.30
+sopra SECONDA 0.05 0.50 1.26 0.62 1.26 0.80 0.05 0.80
+sopra TERZA 0.05 0.46 1.26 0.57 1.26 0.60 0.05 0.485
+muso SECONDA 0.52 0.62 0.90 0.75
+fine
+livrea montecarlo | Montecarlo, tre bande orizzontali
+lato SECONDA 0 0.40 4.16 0.50
+lato TERZA 0 0.51 4.16 0.57
+lato GRIGIO 0 0.58 4.16 0.62
+muso SECONDA 0 0.40 0.90 0.50
+muso TERZA 0 0.51 0.90 0.57
+coda SECONDA 0 0.40 0.90 0.50
+coda TERZA 0 0.51 0.90 0.57
+sopra SECONDA 0.10 0 1.26 0.10
+sopra TERZA 0.10 0.12 1.26 0.16
+fine
+livrea vetta | Pikes Peak, punta che sale
+sopra SECONDA 0.05 0.0 1.26 0.0 1.26 0.60 0.05 0.06
+sopra TERZA 0.05 0.08 1.26 0.62 1.26 0.70 0.05 0.14
+sopra SECONDA 1.88 0 2.90 0.60
+lato SECONDA 0 0.16 4.16 0.40 4.16 0.10 0 0.10
+lato TERZA 0 0.16 4.16 0.40 4.16 0.45 0 0.19
+fine
+livrea scuola | la vettura scuola
+lato SECONDA 0 0.52 4.16 0.62
+lato TERZA 1.20 0.52 1.32 0.62
+lato TERZA 1.44 0.52 1.56 0.62
+lato TERZA 1.68 0.52 1.80 0.62
+lato TERZA 1.92 0.52 2.04 0.62
+lato TERZA 2.16 0.52 2.28 0.62
+lato TERZA 2.40 0.52 2.52 0.62
+lato TERZA 2.64 0.52 2.76 0.62
+fine
+
+accessorio fari | fanaliera sul cofano
+posizione quattro fari tondi
+prisma NERO 0 0.66 0.10 0.735 0.10 0.755 0.16 0.755 0.16 0.735
+prisma NERO 0.10 0.60 0.125 0.755 0.125 0.930 0.150 0.930 0.150 0.755
+disco LENTE NERO 0.10 0.845 0.165 0.088 1 0 0 0.018
+disco LENTE NERO 0.10 0.845 0.470 0.088 1 0 0 0.018
+posizione sei fari, da notte di gennaio
+prisma NERO 0 0.72 0.10 0.735 0.10 0.755 0.16 0.755 0.16 0.735
+prisma NERO 0.06 0.68 0.125 0.755 0.125 0.925 0.150 0.925 0.150 0.755
+disco LENTE NERO 0.10 0.840 0.130 0.082 1 0 0 0.018
+disco LENTE NERO 0.10 0.840 0.350 0.082 1 0 0 0.018
+disco LENTE NERO 0.10 0.840 0.570 0.082 1 0 0 0.018
+posizione due lampade gialle
+disco FRECCIA NERO 0.02 0.390 0.420 0.075 1 0 0 0.014
+fine
+accessorio paraspruzzi | paraspruzzi
+posizione rossi
+prisma ROSSO 0.62 0.86 1.31 0.09 1.31 0.30 1.32 0.30 1.32 0.09
+prisma ROSSO 0.62 0.86 3.52 0.09 3.52 0.30 3.53 0.30 3.53 0.09
+posizione bianchi
+prisma BIANCO 0.62 0.86 1.31 0.09 1.31 0.30 1.32 0.30 1.32 0.09
+prisma BIANCO 0.62 0.86 3.52 0.09 3.52 0.30 3.53 0.30 3.53 0.09
+posizione neri
+prisma NERO 0.62 0.86 1.31 0.09 1.31 0.30 1.32 0.30 1.32 0.09
+prisma NERO 0.62 0.86 3.52 0.09 3.52 0.30 3.53 0.30 3.53 0.09
+fine
+accessorio presa | presa d'aria sul tetto
+posizione come la carrozzeria
+prisma VERNICE 0 0.24 1.98 1.30 1.98 1.41 2.06 1.43 2.50 1.35 2.50 1.32
+prisma NERO 0 0.21 1.970 1.330 1.970 1.400 1.98 1.400 1.98 1.330
+posizione nera
+prisma NERO 0 0.24 1.98 1.30 1.98 1.41 2.06 1.43 2.50 1.35 2.50 1.32
+fine
+accessorio antenna | antenna della radio
+posizione in coda al tetto
+prisma NERO -0.006 0.006 2.70 1.32 2.72 1.33 3.10 1.86 3.09 1.86
+posizione al centro, con la palla arancio
+prisma NERO -0.006 0.006 2.40 1.33 2.42 1.34 2.62 1.86 2.61 1.86
+sfera FRECCIA 2.615 1.87 0 0.030 0.030 0.030
+fine
+
+pronta squadra | Squadra di fabbrica | Bianca, ventaglio di bande, numero 3. | tinta=#ecece8 livrea=sua.ripida seconda=ocra terza=rosso numero=3 tabella=quadra cerchi=sua.rally cerchi_colore=bianco pezzo.fari=1 pezzo.paraspruzzi=1 scritta=INGOLSTADT scritta_colore=nero
+pronta montecarlo | Turini, tre del mattino | Sei fari, bande basse, fari gialli. | tinta=#ecece8 livrea=sua.montecarlo seconda=rosso terza=nero numero=7 fari=gialli pezzo.fari=2 pezzo.antenna=1 cerchi=sua.ghiaccio cerchi_colore=bianco
+pronta vetta | Verso le nuvole | Punta gialla che sale per il cofano. | tinta=#ecece8 livrea=sua.vetta seconda=giallo terza=rosso numero=1 tabella=nessuna numero_colore=nero cerchi=sua.sei cerchi_colore=giallo pezzo.presa=1
+pronta malachite | Malachite | Com'era in strada: verde, interni cuoio, niente scritte. | tinta=#1f6a4c finitura=metallizzata interno=cioccolato sedili=cuoio targa=IN-V1984
+pronta scuola | Scuola guida sul ghiaccio | Gialla coi tasselli neri. | tinta=#e8c020 livrea=sua.scuola seconda=bianco terza=nero scritta=CORSO_NEVE scritta_dove=coda scritta_colore=nero pezzo.paraspruzzi=3 pezzo.antenna=2

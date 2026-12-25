@@ -1,0 +1,44 @@
+# Helen Wheels, avversario numero 5 di Stunts. Carattere e testi sono nostri; le velocità sono la tabella dell'originale.
+
+[identita]
+id = "HW"
+numero = 5
+nome = "Helen Wheels"
+soprannome = "La demolitrice"
+eta = 24
+esperienza = "7 anni"
+forte = "sa fare tutto"
+debole = "ama gli autoscontri"
+profilo = ["Forte ovunque, viene dalle gare di demolizione.", "Se le stai accanto, prima o poi ti appoggia la fiancata."]
+colori = ["viola", "verde"]          # il secondo si usa se il giocatore ha già il primo
+
+[originale]                        # velocità bersaglio in miglia orarie, dalla risorsa "sped" del file OPP5.PRE
+rettilineo = [170, 140, 100]     # asfalto, terra, ghiaccio
+curva_stretta = [40, 30, 20]
+curva_larga = [70, 60, 40]
+parabolica = 140
+rampa = 115
+slalom = 20
+chiocciola = 30
+chicane = 120
+giro_della_morte = 120
+tubo = 50                          # anche l'avvitamento
+
+[guida]                            # la parte nuova: come usa la stessa fisica del giocatore
+margine = 0.90                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.82                    # 1: ogni curva uguale alla precedente; più bassa: stime sbagliate e linee sporche
+reazione = 0.18                    # s, dal verde al gas
+corpo_a_corpo = 1.00               # 0 gira al largo, 1 si appoggia
+difesa = 0.45                      # quanto copre la linea a chi lo insegue
+
+[veste]                            # la sua livrea, su qualunque auto corra: le stesse voci del garage (docs/MOD.md, "Le vesti")
+voci = "livrea=diagonali seconda=giallo terza=nero numero=5 tabella=stondata tabella_colore=giallo cerchi_colore=giallo casco=nero casco_fascia=giallo tuta=viola"
+
+[voci]
+via = ["Bello quel paraurti. Regge?", "Vieni più vicino."]
+sorpassa = ["Ti ho lasciato un po' di pista.", "Permesso!"]
+superato = ["Potevi almeno salutare.", "Arrivo. Tieni duro."]
+contatto = ["Adesso sì che ci divertiamo!", "Un bacino."]
+incidente = ["Ci voleva più lamiera.", "Bello! Ancora!"]
+vince = ["Qualche graffio ci sta bene.", "Ti è caduto uno specchietto."]
+perde = ["Rivincita. Con più lamiera.", "Mi vai a genio, lo sai?"]

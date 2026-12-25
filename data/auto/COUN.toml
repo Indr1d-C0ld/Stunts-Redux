@@ -1,0 +1,214 @@
+# Lamborghini Countach 25° Anniversario, versione europea a carburatori
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+# Questo file è anche il modello dello schema per tutte le auto.
+
+[identita]
+id = "COUN"                       # codice dell'auto in Stunts (CARCOUN.RES)
+nome = "Lamborghini Countach 25° Anniversario"
+breve = "Countach"
+anno = 1988                       # [F12]
+categoria = "stradale"            # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V12 60° 5.2 aspirato, 48 valvole"
+scheda = "Motore centrale longitudinale, trazione posteriore"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 4.9                  # s, 0-100 km/h [F14]; 5,0 secondo [F11]
+velocita_massima = 295.0          # km/h [F11], [F16]; misurate sulla QV 286 e 298 [F15]
+quattrocento_metri = 13.1         # s, 0-400 m da fermo [C] media fra 12,9 e 13,3 [F18]
+frenata_100 = 40.6                # m, da 100 km/h a 0 [C] dalla frenata da 80 km/h in 26 m [F19]
+laterale = 0.86                   # g, accelerazione laterale stabile, valore stimato dalla fonte [F19]
+
+[massa]
+totale = 1745.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 1590 kg a secco [F14], [F13] + 35 di liquidi + 45 di benzina
+anteriore = 0.42                  # frazione del peso sull'asse anteriore [C] 41/59 [F11], più il pilota
+baricentro = 0.46                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.14                  # [F11]
+larghezza = 2.00                  # [F11]
+altezza = 1.07                    # [F11]
+passo = 2.50                      # [F11]
+carreggiata_ant = 1.536           # [F11]
+carreggiata_post = 1.606          # [F11]
+luce = 0.125                      # m, altezza da terra [F11]
+
+[aerodinamica]
+cx = 0.42                         # [F15], [F17]
+area = 1.87                       # m2, area frontale [S]
+cz_ant = 0.09                     # portanza sull'asse anteriore, positiva verso l'alto [S]
+cz_post = 0.06                    # senza ala posteriore, che era a richiesta [S]
+
+[motore]
+cilindrata = 5167                 # cm3 [F11]
+sovralimentato = false
+minimo = 950                      # giri/min [S]
+limitatore = 7600                 # giri/min [S]: poco oltre il regime di 295 km/h in quinta (7450)
+inerzia = 0.28                    # kg m2, volano e albero [S]
+coppia = [[950, 290], [2000, 360], [3000, 410], [4000, 455], [5200, 500], [6000, 487], [7000, 457], [7600, 408]]   # giri/min, Nm: 500 Nm a 5200 e 455 CV a 7000 [F11], [F13], forma [S]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [2.232, 1.625, 1.085, 0.858, 0.707]   # [F12]; 2,256-0,775 è la serie della LP5000 S [F20]
+retromarcia = 1.960               # [F11]
+finale = 4.091                    # [F11]
+rendimento = 0.87                 # [S]
+cambiata = 0.42                   # s, coppia interrotta durante la cambiata, comando duro a griglia [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 0.45                # autobloccante presente [F13], entità [S]
+
+[luci]                            # i fari: a scomparsa, e non celebri [S]
+portata = 38                      # m a cui la luce si dimezza
+apertura = 0.40                   # tangente di mezzo fascio
+quota = 0.66                      # m da terra
+
+[gomme]
+ant = "225/50 VR 15"              # [F11]
+post = "345/35 VR 15"             # [F11]
+raggio_ant = 0.294                # m, sotto carico [C]
+raggio_post = 0.302               # [C]
+mu = 0.97                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.10                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 7.0                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.11          # rapporto di scorrimento al picco [S]
+pressione = [2.4, 2.4]            # bar a freddo [S]
+sterrato = 0.57                   # fattore di aderenza su terra [S]
+ghiaccio = 0.13                   # [S]
+erba = 0.41                       # [S]
+bagnato = 0.72                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 1.6                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; i 345 dietro galleggiano prima di tutti
+
+[sospensioni]
+frequenza_ant = 1.80              # Hz, oscillazione della massa sospesa [S]
+frequenza_post = 1.95             # [S]
+smorzamento = 0.42                # rapporto di smorzamento [S]
+corsa = 0.14                      # m, totale [S]
+antirollio = 0.45                 # frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.55             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Ruote posteriori da camion su due molle per lato: pesano, e sul mosso si sentono tutte. Sterzo senza aiuti.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-0.6, -1.2]        # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [20, 20]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.0, 0.20]         # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [-1.5, 1.0]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.03, 0.09]      # m da terra [S]
+anti = [0.10, 0.20]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.05, 0.0]         # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 4.5                   # gradi [S]
+non_sospese = [46, 62]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S] ruote da 12 pollici dietro
+gomma = [215, 330]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 5500                   # Nm per grado fra avantreno e retrotreno [S] traliccio di tubi
+
+[freni]
+coppia_massima = 5700.0           # Nm sulle quattro ruote [C] 1,15 volte la coppia di bloccaggio
+ripartizione = 0.60               # frazione all'anteriore [S]
+abs = false                       # [S] nessuna fonte lo cita
+capacita_termica = 15.0           # kJ/K dei quattro dischi [C] dischi da 300 e 284 mm [F11], spessori [S]
+
+[sterzo]
+angolo_massimo = 25.5             # gradi alla ruota, media fra le due [C] dal diametro di volta di 13 m [F11]
+rapporto = 22.2                   # giri di volante per giro di ruota [C] da 3,15 giri [T31]
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T31]
+
+[aspetto]
+colore = "rosso"                  # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "cuneo"                   # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Due radiatori dietro i finestrini e la benzina nei sottoporta: il suo punto debole sono i fianchi, non il muso; scalda più delle altre.
+
+[struttura]
+telaio = "traliccio di tubi d'acciaio, pannelli d'alluminio non portanti"   # [D3]
+muso = 0.90                       # m, sbalzo anteriore
+cabina = [1.12, 1.98, 2.75, 3.05]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [42.0, 300.0]
+fianco = [36.0, 440.0]
+post   = [60.0, 380.0]
+tetto  = [32.0, 320.0]
+fondo  = [195.0, 1100.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["vetroresina", 2.8]
+cofano         = ["kevlar", 2.0]
+parafanghi_ant = ["alluminio", 1.2]
+porte          = ["alluminio", 1.2]
+fiancate       = ["alluminio", 1.2]
+cofano_post    = ["kevlar", 2.0]
+coda           = ["vetroresina", 2.8]
+tetto          = ["alluminio", 1.2]
+fondo          = ["vetroresina", 4.0]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.45, 2.95], regge = 24.0, strappo = 18.0 }
+raffreddamento = { dove = [[-0.74, 0.60, 3.05], [0.74, 0.60, 3.05]], regge = 7.0, strappo = 11.0 }
+lubrificazione = { dove = [0.00, 0.20, 2.95], regge = 7.0, strappo = 14.0 }
+scarico        = { dove = [0.00, 0.30, 3.95], regge = 12.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.40, 2.35], regge = 14.0, strappo = 17.0 }
+cambio         = { dove = [0.00, 0.38, 2.00], regge = 16.0, strappo = 18.0 }
+trasmissione   = { dove = [0.00, 0.30, 3.40], regge = 14.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.28, 0.85], regge = 14.0, strappo = 13.0 }
+serbatoio      = { dove = [[-0.80, 0.32, 2.45], [0.80, 0.32, 2.45]], regge = 12.0, strappo = 16.0 }
+impianto       = { dove = [0.35, 0.45, 0.40], regge = 16.0, strappo = 12.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 18.0, strappo = 17.0, botta = 6.9 }
+freni = { regge = 22.0, strappo = 18.0, limite = 660.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 17.0, strappo = 17.0, botta = 7.6 }
+gomme = { regge = 20.0, strappo = 18.0, botta = 8.4, a_terra = 1.00, usura = 60.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 17.0
+olio = 17.5
+benzina = 120.0                    # serbatoio pieno; si parte con mezzo
+margine = 0.88                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Una macchina da salone con un motore da corsa: si regola poco e si sente molto. Il problema vero è il calore, e l'ala che piaceva a tutti toglie venti all'ora.
+[assetto]
+altezza = [-25, 30]
+campanatura_ant = [-2.0, 0.75]
+campanatura_post = [-1.5, 1.0]      # dodici pollici di cerchio: se si inclina troppo poggia su una striscia
+barra_ant = [-60, 100]
+barra_post = [-60, 100]
+
+[[assetto.scelta]]
+id = "alettone"
+nome = "Ala posteriore"
+nota = "L'ala a freccia che si pagava a parte e che quasi tutti volevano. Incolla il retro, e costa quasi venti chilometri orari."
+posizioni = ["senza", "montata"]
+effetti = [{}, { cz_post = -0.21, cz_ant = 0.03, cx = 0.055, massa = 12 }]
+
+[[assetto.scelta]]
+id = "prese"
+nome = "Prese dei radiatori"
+nota = "Feritoie più larghe e ventole sempre accese: per chi la porta forte in agosto."
+posizioni = ["di serie", "allargate"]
+effetti = [{}, { raffredda = 1.22, cx = 0.012 }]
+
+[[assetto.pronto]]
+nome = "Manifesto in camera"
+nota = "Con l'ala, bassa e larga come sul poster: ferma nelle curve veloci, più lenta sul dritto."
+voci = { alettone = 1, altezza = -15, molle = 15, campanatura_ant = -1, barra_ant = -40, prese = 1 }
+
+[[assetto.pronto]]
+nome = "Trecento all'ora"
+nota = "Senza ala, gomme dure, muso basso: i trecento li vede solo in discesa, ma ci va più vicino di chiunque."
+voci = { pressione = 0.2, altezza_ant = -20, altezza_post = -10, finale = -2, benzina = -30 }
+
+[[assetto.pronto]]
+nome = "Tornanti"
+nota = "Davanti tiene di più, dietro gira: finalmente si può puntare la curva senza pregare."
+voci = { barra_ant = -40, barra_post = 40, campanatura_ant = -1, molle_ant = -10, finale = 6 }

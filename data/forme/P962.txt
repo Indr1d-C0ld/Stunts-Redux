@@ -1,0 +1,79 @@
+# Porsche 962 IMSA GTP 1988: parafanghi alti e tondi, cupola arretrata, fiancate squadrate
+sbalzo 0.98
+occhi 1.98 0.86 -0.30
+gomme 0.310 0.370
+cerchio stella 5 11.5 0.205 0.205
+incavo 0.060 0.110
+archi 0.345 0.375
+spigolo 38
+tondo 0.70 0.72
+interno NERO GRIGIO
+alto 0:0.255 0.10:0.310 0.3:0.405 0.6:0.490 1.0:0.560 1.40:0.60 1.40:0.60 1.64:0.82 1.90:0.96 2.15:1.03 2.5:1.015 3.0:0.90 3.6:0.80 4.4:0.755 4.77:0.73
+cintura 0:0.225 0.10:0.275 0.3:0.420 0.6:0.625 0.85:0.715 0.98:0.725 1.20:0.690 1.45:0.60 2.2:0.585 2.9:0.65 3.6:0.755 4.4:0.735 4.77:0.70
+fianco 0:0.16 0.5:0.38 1:0.46 2:0.38 3.7:0.48 4.77:0.52
+fondo 0:0.075 1:0.065 3.6:0.065 4.3:0.16 4.77:0.30
+largo 0:0.76 0.12:0.87 0.4:0.945 0.98:0.975 1.6:0.965 2.4:0.965 3.2:0.975 3.75:0.98 4.3:0.97 4.77:0.94
+largo_cintura 0:0.68 0.12:0.77 0.5:0.83 0.98:0.88 1.5:0.87 2.4:0.88 3.4:0.88 3.75:0.89 4.77:0.86
+largo_tetto 0:0.5 1.4:0.56 1.9:0.44 2.5:0.40 3.2:0.42 4.77:0.6
+spalla 0.05:0 0.30:0.075 0.60:0.150 0.98:0.160 1.30:0.070 1.55:0 3.0:0 3.6:0.025 4.2:0
+muso_tondo 0.30 0.80 2.4
+coda_tondo 0.04 0.60 3
+parafanghi 0.012 0.012 0.14
+# la cupola
+sopra VETRO 1.45 0 1.45 0.54 1.90 0.40 1.90 0
+riga_sopra NERO 0.018 1.42 0 1.42 0.58 1.92 0.44
+riga_sopra NERO 0.022 1.50 0.10 1.76 0.14
+lato VETRO 1.62 0.640 1.74 0.77 1.96 0.92 2.40 0.93 2.52 0.67
+riga_lato NERO 0.011 2.14 0.65 2.14 0.93
+# le strisce
+[livrea=0] sopra SECONDA 0.10 0.0 1.38 0.13
+[livrea=0] sopra SECONDA 1.95 0 4.70 0.10
+[livrea=0] sopra TERZA 0.10 0.15 1.38 0.19
+[livrea=0] sopra TERZA 1.95 0.12 4.70 0.16
+[livrea=0] lato SECONDA 1.38 0.17 3.28 0.17 3.28 0.31 1.38 0.29
+[livrea=0] lato TERZA 1.38 0.31 3.28 0.33 3.28 0.38 1.38 0.35
+[livrea=0] lato SECONDA 4.16 0.24 4.77 0.36
+[livrea=0] lato TERZA 4.16 0.38 4.77 0.43
+[numero=0] lato LACCA 1.72 0.38 2.30 0.57
+[numero=0] lato BIANCO 1.94 0.405 2.10 0.545
+[numero=0] lato LACCA 1.985 0.430 2.055 0.465
+[numero=0] lato LACCA 1.985 0.487 2.055 0.522
+riga_lato NERO 0.011 1.52 0.60 1.50 0.22 2.36 0.20 2.56 0.64
+# prese e sfoghi
+lato NERO 2.62 0.39 2.60 0.57 3.05 0.62 3.09 0.42
+lato GRIGLIA 2.66 0.41 2.64 0.55 3.02 0.60 3.05 0.44
+sopra NERO 2.58 0.18 2.92 0.36
+sopra LAMELLE 2.60 0.20 2.90 0.34
+riga_sopra NERO 0.012 3.14 0 3.14 0.78
+riga_sopra NERO 0.011 1.34 0 1.34 0.42
+sopra LAMELLE 0.84 0.62 1.18 0.78
+sopra LAMELLE 3.45 0.60 4.05 0.80
+sopra NERO 3.24 0.10 3.40 0.30
+lato NERO 1.36 0.46 1.42 0.62
+# i fari a coppie, dentro i parafanghi
+sopra NERO 0.20 0.44 0.18 0.70 0.42 0.80 0.62 0.76 0.54 0.48
+disco LENTE GRIGIO 0.35 0.505 0.535 0.080 0.74 0.62 0.06 0.014
+disco LENTE GRIGIO 0.39 0.510 0.705 0.080 0.74 0.62 0.14 0.014
+# davanti e dietro
+muso NERO 0 0.080 0.72 0.110
+muso NERO 0.30 0.130 0.66 0.190
+[livrea=0] muso SECONDA 0 0.120 0.13 0.30
+coda NERO 0 0.0 0.95 0.69
+coda RETE 0 0.42 0.50 0.64
+coda STOP 0.72 0.52 0.86 0.60
+coda STOP 0.56 0.52 0.70 0.60
+coda FRECCIA 0.72 0.44 0.86 0.50
+prisma NERO -0.46 0.46 4.30 0.10 4.30 0.13 4.96 0.36 4.96 0.33
+prisma NERO 0.22 0.235 4.34 0.12 4.34 0.34 4.94 0.38 4.94 0.34
+prisma NERO 0.45 0.465 4.34 0.12 4.34 0.34 4.94 0.38 4.94 0.34
+scarico CROMO 4.60 4.88 0.340 0.60 0.060
+# coda corta: ala alta e staccata; coda lunga: ala bassa, in coda alla carrozzeria
+[coda=0] ala_post VERNICE -0.90 0.90 4.52 0.98 4.54 1.03 4.86 1.05 4.86 1.01
+[coda=0] prisma NERO 0.30 0.32 4.40 0.70 4.56 1.00 4.80 1.02 4.76 0.70
+[coda=1] ala_post VERNICE -0.88 0.88 4.74 0.77 4.76 0.80 5.08 0.82 5.08 0.79
+[coda=1] prisma VERNICE -0.86 0.86 4.60 0.56 4.60 0.71 5.00 0.66 5.00 0.60
+[coda=0] prisma SECONDA 0.90 0.93 4.40 0.70 4.44 1.09 4.90 1.09 4.90 0.70
+[coda=1] prisma SECONDA 0.88 0.91 4.50 0.56 4.60 0.87 5.10 0.87 5.10 0.56
+# specchi
+sfera VERNICE 1.36 0.840 0.840 0.080 0.055 0.075 3
+prisma NERO 0.80 0.83 1.33 0.66 1.34 0.81 1.40 0.81 1.41 0.66

@@ -1,0 +1,58 @@
+# LM002: parete verticale di radica, pelle color noce, ghiere cromate, leve delle ridotte
+curve 0.35
+gemello solido pelle LEGNO 6 8 0 -30 -30 92 -30 92 26 72 26 42 26 40 54 19 381 20 398 36 404 -30 404
+gemello cucitura LEGNO 10 30 34 8 396
+solido pelle LEGNO 7.4 7 0 -30 -30 990 -30 990 26 -30 26
+gemello solido pelle LEGNO 6 9 16 110 -20 364 -20 360 36 118 36
+specchio 386 30 188 36
+solido pelle LEGNO 8.4 18 0 -30 386 160 380 480 377 800 380 990 386 990 416 -30 416
+cucitura LEGNO 11 -10 408 990 408
+solido radica LEGNO 5.6 4 4 -20 412 980 412 980 500 -20 500
+filo GRIGIO 12 2 -20 412 980 412
+filo GRIGIO 11 2 -20 500 980 500
+solido pelle LEGNO 7.8 10 8 -30 503 990 503 990 590 -30 590
+cucitura LEGNO 10 -10 513 990 513
+# il quadro
+solido pelle LEGNO 8.4 18 22 226 590 235 388 264 363 480 360 696 363 725 388 734 590
+cucitura LEGNO 11 246 394 272 374 480 371 688 374 714 394
+incavo radica LEGNO 5 7 14 250 590 256 396 272 383 480 381 688 383 704 396 710 590
+bocchetta GRIGIO 3 22 428 96 32 2
+bocchetta GRIGIO 3 866 428 78 32 1
+bottone GRIGIO 3 132 430 18 26
+bottone GRIGIO 3 154 430 18 26
+bottone GRIGIO 3 176 430 18 26
+bottone ROSSO 6 198 430 18 26
+bottone GRIGIO 3 132 464 18 26
+bottone GRIGIO 3 154 464 18 26
+bottone GRIGIO 3 176 464 18 26
+bottone ARANCIO 7 198 464 18 26
+clima manopole 40 508
+strumenti cromata
+orologio lancette 768 456 21
+quadrante kmh 410 446 52 0 260 20 999 -135 135 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 km/h
+quadrante giri 550 446 52 0 8000 1000 7000 -135 135 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 x1000
+quadrante olio_p 480 412 17 0 8 4 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 OLIO
+quadrante acqua 480 468 17 40 130 45 115 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 H2O
+quadrante benzina 284 414 20 0 1 0.5 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 F
+quadrante volt 676 414 20 10 16 3 99 -120 120 GRIGIO 0.8 GRIGIO 13 ARANCIO 11 V
+spia olio 467 440 ROSSO
+spia batteria 480 440 ROSSO
+spia freno 493 440 ROSSO
+spia riserva 276 446 ARANCIO
+# ridotte e bloccaggio del centrale
+tubo alluminio GRIGIO 9 3 770 560 764 520
+manopola GRIGIO 2.6 764 514 11 0
+tubo alluminio GRIGIO 9 3 928 560 934 520
+manopola GRIGIO 2.6 934 514 11 0
+cambio griglia GRIGIO 9
+leva 850 497 1 LEGNO GRIGIO
+volante 480 533 172 14 3 LEGNO 5.4 pelle ARANCIO 9
+mozzo pulsante 42 LEGNO 4.6
+razze metallo 17 90 -90 180
+bordo 364
+pilota pelle LEGNO 4.6 LEGNO 9 CEMENTO 7 LEGNO 5
+fianco stradale LEGNO 6.5 LEGNO 8.5 -0.33 0.24 0.74 -0.30 1
+interno pelle pelle pelle LEGNO 7 LEGNO 13 liscio
+portiera radica alzavetri altoparlante tasca
+luce VERDE 9
+tergi 2

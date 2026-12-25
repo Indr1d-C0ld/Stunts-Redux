@@ -1,0 +1,37 @@
+# Chi si incontra in campagna.
+folla 0.95
+veste contadino peso=4 cappello=paglia:cemento:13:tinta:legno:5 sopra=camicia:blu:8:scacchi:grigio:13 sotto=pantaloni:blu:5 scarpe=legno:4
+veste contadina peso=3 alto=1.63 cappello=foulard:rosso:9:fiori:grigio:14 sopra=maglietta:grigio:13 sotto=gonna:blu:7:fiori:arancio:12 scarpe=legno:5
+veste nonno peso=2 alto=1.66 cappello=coppola:legno:5 sopra=gilet:legno:6 sotto=pantaloni:cemento:6 scarpe=legno:3
+veste ciclista peso=2 cappello=berretto:grigio:14 sopra=maglietta:rosa:11 sotto=corti:grigio:2 scarpe=grigio:12 porta=bibita
+veste gitante peso=2 alto=1.68 cappello=paglia:cemento:14:tinta:rosso:8 sopra=maglietta:rosso:8:righe:grigio:14 sotto=gonna:cemento:12 scarpe=legno:8 porta=macchina
+veste cacciatore peso=1 cappello=tirolese:verde:4 sopra=giacca:verde:5 sotto=pantaloni:legno:5 scarpe=legno:3 porta=binocolo
+veste tifoso peso=2 cappello=berretto:tifo:9 sopra=maglietta:tifo:9 sotto=pantaloni:blu:5 porta=bandiera
+veste bimba peso=1.5 alto=1.12 cappello=niente sopra=maglietta:arancio:12 sotto=gonna:verde:8 scarpe=rosso:7 porta=palloncino
+veste banda peso=1 cappello=berretto:rosso:6 sopra=giacca:rosso:7:fasce:arancio:13 sotto=pantaloni:grigio:3 porta=tromba
+commissario ufficiale cappello=berretto:arancio:9 sopra=gilet:arancio:9:fasce:grigio:15 sotto=pantaloni:blu:4 scarpe=legno:4
+barriera balla balla cassette
+roba ombrellone cassette balla striscione tenda falo@notte
+mezzo trattore 2 lavora
+mezzo trattore 1
+mezzo pickup 2
+mezzo corriera 1
+mezzo tv 1
+animale pecora 4 5 10
+animale mucca 3 3 6
+animale cavallo 2 1 3
+animale maiale 2 2 5
+animale gallina 4 3 7 giorno
+animale oca 3 3 5 giorno
+animale lepre 3 1 2
+animale cane 2 1 1
+animale volpe 2 1 1 notte
+animale cicogna 2 1 2 giorno
+stormo rondine 5 3 7 giorno
+stormo corvo 2 3 5
+cielo mongolfiera 4
+cielo aquilone 2
+cielo elicottero 1
+suono uccelli 0.8
+suono cicale 0.5
+suono grilli 0.9

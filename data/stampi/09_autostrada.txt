@@ -1,0 +1,10 @@
+# Due carreggiate divise da uno spartitraffico alberato.
+stampo Tratto di autostrada
+misure 1 7
+pezzo 04 0 0
+pezzo 6f 0 1
+pezzo 6d 0 2
+pezzo 6d 0 3
+pezzo 6d 0 4
+pezzo 71 0 5
+pezzo 04 0 6

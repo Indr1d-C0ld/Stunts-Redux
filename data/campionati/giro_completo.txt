@@ -1,0 +1,26 @@
+titolo Il Giro Completo
+motto Tutte e sedici le piste nate con questo gioco, dalla prima curva all'ultimo applauso. Ottanta chilometri, tutti i climi e quasi tutte le ore.
+icona serto ; scacchi 0 0 *0.7
+livello 6
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 10
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa PRIMO_GIRO
+tappa LUNGOMARE
+tappa STRADA_BIANCA
+tappa CENTRO_STORICO pioviggine
+tappa CANYON sabbia
+tappa PASSO_DEL_LUPO
+tappa ANELLO_VELOCE
+tappa ACQUEDOTTO tramonto
+tappa CAVATAPPI
+tappa PONTI_DI_NEVE neve
+tappa TRE_CORONE nuvoloso
+tappa LUNA_PARK notte
+tappa GRAN_CORNICHE pioggia
+tappa PISTA_DEI_CARRI
+tappa CRESTA_BIANCA nebbia
+tappa GRAN_TEATRO tramonto

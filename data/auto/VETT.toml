@@ -1,0 +1,218 @@
+# Chevrolet Corvette ZR-1 (C4), motore LT5, 6 marce
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+
+[identita]
+id = "VETT"                       # codice dell'auto in Stunts
+nome = "Chevrolet Corvette ZR-1"
+breve = "Corvette ZR-1"
+anno = 1990                       # [F69]
+categoria = "stradale"            # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V8 90° 5.7 aspirato LT5, 32 valvole"
+scheda = "Motore anteriore longitudinale, trazione posteriore"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 5.1                  # s, 0-100 km/h [C] dallo 0-60 mph in 4,9 s di C&D e Motor Trend [F72]
+velocita_massima = 283.0          # km/h, misurati da C&D (176 mph) [F72]; circa 290 secondo [F74]
+quattrocento_metri = 13.2         # s, 0-400 m da fermo [C] dallo 0-100 mph in 11,2-11,8 s [F72]; simulazione 13,1 [F76]
+frenata_100 = 38.5                # m, da 100 km/h a 0 [S]
+laterale = 0.94                   # g, Road & Track [F73]; C&D non supera 0,89 sulle C4
+
+[massa]
+totale = 1619.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 1572 kg col pieno [F70], [F69]
+anteriore = 0.50                  # frazione del peso sull'asse anteriore [F69]
+baricentro = 0.46                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.506                 # [F70]
+larghezza = 1.88                  # [F69] (74,0 pollici)
+altezza = 1.189                   # [F70]
+passo = 2.443                     # [F70]
+carreggiata_ant = 1.514           # [F70]
+carreggiata_post = 1.572          # [F69]
+luce = 0.120                      # m, altezza da terra [F70]
+
+[aerodinamica]
+cx = 0.34                         # [F76], [F72]
+area = 2.00                       # m2, area frontale con la coda allargata [S]
+cz_ant = 0.06                     # portanza sull'asse anteriore, positiva verso l'alto [S]
+cz_post = 0.05                    # [S]
+
+[motore]
+cilindrata = 5727                 # cm3 [F70]
+sovralimentato = false
+minimo = 700                      # giri/min [S]
+limitatore = 7200                 # giri/min, zona rossa [F75]
+inerzia = 0.26                    # kg m2, volano e albero [S]
+coppia = [[700, 340], [1500, 400], [2500, 444], [3500, 480], [4800, 502], [5500, 477], [6000, 445], [6600, 390], [7200, 325]]   # giri/min, Nm: 502 Nm a 4800 [F72], [F76] e 375 hp SAE a 6000 [S sul regime: 5800 o 6000 secondo le fonti]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [2.68, 1.80, 1.29, 1.00, 0.75, 0.50]   # ZF a sei marce [F71]; terza 1,31 secondo [F69]
+retromarcia = 2.29                # [F69]; 2,50 è quella del cambio automatico
+finale = 3.45                     # [F71]; 3,33 è il ponte della L98 manuale [F69]
+rendimento = 0.84                 # [S]
+cambiata = 0.36                   # s, coppia interrotta durante la cambiata [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 0.35                # autobloccante a frizioni [S]
+
+[luci]                            # i fari: a scomparsa [S]
+portata = 48                      # m a cui la luce si dimezza
+apertura = 0.36                   # tangente di mezzo fascio
+quota = 0.62                      # m da terra
+
+[gomme]
+ant = "275/40 ZR 17"              # [F69]
+post = "315/35 ZR 17"             # [F69]
+raggio_ant = 0.316                # m, sotto carico [C]
+raggio_post = 0.316               # [C]
+mu = 1.04                         # aderenza di picco al carico statico su asfalto asciutto [S]
+sensibilita = 0.10                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 6.5                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.11          # rapporto di scorrimento al picco [S]
+pressione = [2.4, 2.4]            # bar a freddo: 35 psi [A18]
+sterrato = 0.55                   # fattore di aderenza su terra [S]
+ghiaccio = 0.12                   # [S]
+erba = 0.39                       # [S]
+bagnato = 0.75                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 2.3                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; Gatorback, col disegno a freccia
+
+[sospensioni]
+frequenza_ant = 1.75              # Hz, oscillazione della massa sospesa [S]
+frequenza_post = 1.70             # [S]
+smorzamento = 0.48                # rapporto di smorzamento: ammortizzatori regolabili a comando elettronico [F72], valore [S]
+corsa = 0.16                      # m, totale [S]
+antirollio = 0.50                 # frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.60             # quota delle barre sull'avantreno [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Balestre trasversali di vetroresina e bracci d'alluminio su un telaio che si torce: piatta in curva, disturbata dalle buche.
+schema = ["quadrilateri", "multilink"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [0.5, 0.0]          # gradi da ferma, negativa se la ruota pende verso l'interno [T18]
+recupero = [24, 20]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.0, 0.0]          # gradi per ruota, positiva se le punte si chiudono [T18]
+sterzo_corsa = [-1.0, 0.5]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.05, 0.10]      # m da terra [S]
+anti = [0.20, 0.35]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.05, 0.01]        # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 6.0                   # gradi [T18]
+non_sospese = [40, 46]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S]
+gomma = [255, 285]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 4000                   # Nm per grado fra avantreno e retrotreno [S] tetto apribile e soglie alte
+
+[freni]
+coppia_massima = 6000.0           # Nm sulle quattro ruote [C] 1,15 volte la coppia di bloccaggio
+ripartizione = 0.64               # frazione all'anteriore [S]
+abs = true                        # [F69]
+capacita_termica = 15.5           # kJ/K dei quattro dischi [C] dischi da 12-13 pollici [F69], spessori [S]
+
+[sterzo]
+angolo_massimo = 27.0             # gradi alla ruota [S]
+rapporto = 13.0                   # giri di volante per giro di ruota [T22]
+servo = 0.5                       # quanto della fatica toglie il servosterzo, da 0 a 1 [S]
+
+[aspetto]
+colore = "giallo"                 # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "coupe"                   # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# La vetroresina non si ammacca: rimbalza, e poi si crepa e vola via a pezzi; benzina dietro l'asse posteriore.
+
+[struttura]
+telaio = "telaio perimetrale d'acciaio, pannelli in vetroresina non portanti"   # [D11]
+muso = 1.05                       # m, sbalzo anteriore
+cabina = [1.72, 2.40, 3.05, 4.12]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [48.0, 340.0]
+fianco = [34.0, 410.0]
+post   = [58.0, 290.0]
+tetto  = [30.0, 300.0]
+fondo  = [185.0, 1050.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["plastica", 3.5]
+cofano         = ["vetroresina", 2.8]
+parafanghi_ant = ["vetroresina", 2.8]
+porte          = ["vetroresina", 2.8]
+fiancate       = ["vetroresina", 2.8]
+cofano_post    = ["vetroresina", 2.8]
+coda           = ["plastica", 3.5]
+tetto          = ["vetroresina", 3.0]
+fondo          = ["acciaio", 1.0]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.50, 1.15], regge = 24.0, strappo = 18.0 }
+raffreddamento = { dove = [0.00, 0.40, 0.42], regge = 8.0, strappo = 12.0 }
+lubrificazione = { dove = [0.00, 0.22, 1.15], regge = 8.0, strappo = 15.0 }
+scarico        = { dove = [0.00, 0.25, 3.90], regge = 10.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.35, 1.70], regge = 14.0, strappo = 18.0 }
+cambio         = { dove = [0.00, 0.35, 2.00], regge = 16.0, strappo = 18.0 }
+trasmissione   = { dove = [0.00, 0.33, 3.49], regge = 14.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.30, 0.90], regge = 14.0, strappo = 14.0 }
+serbatoio      = { dove = [0.00, 0.50, 4.00], regge = 14.0, strappo = 16.0 }
+impianto       = { dove = [-0.50, 0.45, 1.45], regge = 14.0, strappo = 13.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 18.0, strappo = 17.0, botta = 7.0 }
+freni = { regge = 22.0, strappo = 18.0, limite = 700.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 17.0, strappo = 17.0, botta = 7.8 }
+gomme = { regge = 20.0, strappo = 18.0, botta = 8.4, a_terra = 1.00, usura = 62.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 14.0
+olio = 11.4
+benzina = 76.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.00                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Due balestre di plastica di traverso al posto delle molle: si cambiano, ma non quanto si vuole. In cambio ha gli ammortizzatori a comando e una chiave per spegnere metà motore.
+[assetto]
+molle = [-20, 40]
+altezza = [-25, 25]
+campanatura = [-2.5, 0.5]
+
+[[assetto.scelta]]
+id = "fx3"
+nome = "Ammortizzatori FX3"
+nota = "Il comando sul tunnel: un motorino gira la valvola in cima a ogni ammortizzatore."
+posizioni = ["Sport", "Touring", "Performance"]
+effetti = [{}, { ammortizzatori = 0.75 }, { ammortizzatori = 1.40 }]
+
+[[assetto.scelta]]
+id = "chiave"
+nome = "Chiave del custode"
+nota = "Con la chiave del parcheggiatore metà delle valvole resta chiusa e il motore si ferma a poco più di duecento cavalli."
+posizioni = ["piena potenza", "custode"]
+effetti = [{}, { coppia = 0.96, coppia_alta = 0.58 }]
+
+[[assetto.scelta]]
+id = "abs_motore"
+nome = "ABS"
+nota = "Un Bosch a tre canali. Escluso, coi freni che ha, si va lunghi se il piede è pesante."
+posizioni = ["inserito", "escluso"]
+effetti = [{}, { abs = 0 }]
+
+[[assetto.pronto]]
+nome = "Autocross del parcheggio"
+nota = "Come la mettono i soci la domenica fra i birilli: inclinata, barra dura dietro, FX3 su Performance."
+voci = { fx3 = 2, campanatura_ant = -2, campanatura_post = -1.25, barra_post = 40, molle = 15, ripartizione = -3 }
+
+[[assetto.pronto]]
+nome = "Interstate"
+nota = "FX3 su Touring e gomme morbide: mille miglia al giorno senza accorgersene."
+voci = { fx3 = 1, molle = -15, barra = -30, pressione = -0.15 }
+
+[[assetto.pronto]]
+nome = "Drag strip"
+nota = "Il trucco è allungare, non accorciare: coi rapporti lunghi la seconda arriva a cento all'ora senza cambiare. Muso alto e ponte più bloccato, per scaricare a terra."
+voci = { finale = -12, altezza_ant = 20, altezza_post = -10, blocco_post = 35, compressione_post = -20 }

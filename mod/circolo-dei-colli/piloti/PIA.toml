@@ -1,0 +1,41 @@
+# Pia Marmitta, presidente del Circolo dei colli. Personaggio, velocità e battute sono inventati da noi.
+
+[identita]
+id = "PIA"
+numero = 4                         # la forza, da 1 a 9: solo per farsi un'idea
+nome = "Pia Marmitta"
+soprannome = "La presidente"
+eta = 71
+esperienza = "53 anni"
+forte = "salite, curve strette, terra"
+debole = "i rettilinei lunghi la annoiano"
+profilo = ["Presiede il Circolo dei colli dal 1974, sempre rieletta per timore.", "Frena tardi, parla poco e fa la torta migliore del paddock."]
+colori = ["verde", "bianco"]        # il secondo si usa se chi gioca ha già il primo
+
+[originale]                        # velocità a cui mira su ogni pezzo, in miglia orarie
+rettilineo = [140, 125, 90]        # asfalto, terra, ghiaccio
+curva_stretta = [48, 34, 21]
+curva_larga = [92, 72, 42]
+parabolica = 140
+rampa = 112
+slalom = 48
+chiocciola = 46
+chicane = 120
+giro_della_morte = 128
+tubo = 50                          # anche l'avvitamento
+
+[guida]
+margine = 0.89                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.95                    # 1: ogni curva uguale alla precedente
+reazione = 0.24                    # s, dal verde al gas
+corpo_a_corpo = 0.40               # 0 gira al largo, 1 si appoggia
+difesa = 0.70                      # quanto copre la linea a chi la insegue
+
+[voci]
+via = ["Su, che ho il forno acceso.", "Allaccia bene, giovane."]
+sorpassa = ["Permesso.", "Attento al gomito, caro."]
+superato = ["Vai, vai. Ci vediamo in salita.", "Che fretta."]
+contatto = ["Quella la paghi.", "Ho la carrozzeria più dura di te."]
+incidente = ["Cose che capitano dal '53.", "Il fosso si è spostato."]
+vince = ["La torta è per chi arriva secondo.", "Rinnovi la tessera?"]
+perde = ["Bravo. Adesso lavi la macchina.", "L'anno prossimo ti bocciano in assemblea."]

@@ -1,0 +1,76 @@
+# Chevrolet Corvette ZR-1 1990
+sbalzo 1.05
+occhi 2.55 1.00 -0.36
+gomme 0.275 0.315
+cerchio turbina 15 12.6 0.216 0.216
+incavo 0.020 0.055
+spigolo 38
+tondo 0.70 0.55
+interno NERO GRIGIO
+targa LT5-375
+# il volume: cofano lunghissimo, cupola di vetro, coda larga e bombata
+alto 0:0.475 0.06:0.515 0.6:0.665 1.2:0.785 1.72:0.855 1.72:0.855 2.05:1.02 2.40:1.15 2.70:1.189 3.05:1.17 3.05:1.17 3.7:1.0 4.12:0.905 4.12:0.905 4.40:0.885 4.506:0.865
+cintura 0:0.44 0.06:0.485 0.6:0.640 1.05:0.74 1.7:0.80 2.6:0.81 3.4:0.835 4.12:0.85 4.506:0.825
+fianco 0:0.38 1:0.50 2:0.50 3.5:0.53 4.506:0.55
+fondo 0:0.17 0.3:0.14 3.9:0.15 4.506:0.27
+largo 0:0.80 0.10:0.845 0.6:0.880 1.05:0.885 2.0:0.875 3.0:0.895 3.49:0.920 4.2:0.915 4.506:0.88
+largo_cintura 0:0.74 0.10:0.79 1.05:0.81 2.0:0.80 3.0:0.82 3.49:0.845 4.506:0.81
+largo_tetto 0:0.6 1.72:0.72 2.4:0.57 3.05:0.54 4.12:0.66 4.506:0.72
+spalla 0.35:0 0.70:0.035 1.05:0.055 1.45:0.020 1.75:0 3.1:0 3.5:0.025 4.0:0
+muso_tondo 0.30 0.95 2.2
+muso_profilo 0.14:0.09 0.22:0.02 0.30:0 0.40:0 0.45:0.03 0.52:0.09
+coda_tondo 0.12 0.70 2.6
+coda_profilo 0.25:0.14 0.36:0.02 0.44:0 0.70:0 0.84:0.02 0.90:0.05
+parafanghi 0.018 0.018 0.18
+# vetri: parabrezza molto inclinato, tetto asportabile, lunotto enorme
+sopra VETRO 1.76 0 1.76 0.69 2.38 0.53 2.38 0
+riga_sopra NERO 0.02 1.73 0 1.73 0.72 2.42 0.56
+riga_sopra NERO 0.018 1.80 -0.04 1.98 0.44
+sopra VETRO 3.10 0 3.10 0.50 4.08 0.62 4.08 0
+riga_sopra NERO 0.018 3.07 0 3.07 0.53 4.12 0.65 4.12 0
+riga_sopra NERO 0.011 2.46 0 2.46 0.54
+riga_sopra NERO 0.011 3.02 0 3.02 0.53
+sopra ROSSO 2.96 0 3.00 0.14
+lato VETRO 1.94 0.835 2.44 1.08 3.00 1.11 3.02 0.845
+lato VETRO 3.10 0.85 3.12 1.10 3.74 0.94 3.84 0.87
+# fari a scomparsa, le nervature del cofano, lo stemma
+riga_sopra NERO 0.011 0.36 0.36 0.34 0.74 0.62 0.77 0.64 0.38 0.36 0.36
+riga_sopra NERO 0.010 0.78 0.26 1.24 0.30 1.70 0.38
+riga_sopra NERO 0.011 0.24 0 0.24 0.30 0.30 0.78
+sopra ARGENTO 0.14 0 0.18 0.030
+# il fianco: conchiglia del cofano, porta, branchie dietro la ruota
+riga_lato NERO 0.011 1.46 0.655 1.88 0.700
+riga_lato NERO 0.011 1.92 0.815 1.88 0.50 1.94 0.27 2.98 0.26 3.06 0.46 3.06 0.825
+lato SCURA 1.50 0.345 1.84 0.345 1.84 0.645 1.56 0.645
+lato NERO 1.53 0.385 1.84 0.420
+lato NERO 1.54 0.560 1.84 0.595
+lato NERO 2.84 0.765 2.98 0.790
+riga_lato NERO 0.024 0.04 0.490 0.66 0.490
+riga_lato NERO 0.024 1.46 0.490 3.10 0.490
+riga_lato NERO 0.024 3.90 0.490 4.506 0.490
+lato FRECCIA 0.16 0.400 0.32 0.450
+lato ROSSO 4.14 0.400 4.28 0.445
+lato NERO 1.44 0.13 3.08 0.18
+# davanti: niente bocca, solo la fascia scura coi fendinebbia
+muso NERO 0.34 0.330 0.80 0.330 0.80 0.420 0.34 0.420
+muso FRECCIA 0.58 0.342 0.78 0.408
+muso FARO 0.37 0.342 0.56 0.408
+muso SCURA 0.0 0.330 0.30 0.420
+riga_muso NERO 0.018 0 0.488 0.86 0.488
+muso NERO 0 0.150 0.70 0.210
+# dietro: la coda bombata coi quattro fanali quadrati, propria della ZR-1
+coda SCURA 0.31 0.555 0.79 0.735
+coda STOP 0.33 0.570 0.54 0.720
+coda STOP 0.565 0.570 0.775 0.720
+coda RETRO 0.20 0.400 0.32 0.445
+riga_coda NERO 0.022 0 0.490 0.9 0.490
+coda SCURA 0 0.555 0.24 0.735
+coda NERO 0 0.0 0.9 0.330
+targa_coda 0.645 0.19
+prisma CROMO 0.30 0.40 4.34 0.275 4.34 0.335 4.50 0.335 4.50 0.275
+prisma CROMO 0.42 0.52 4.34 0.275 4.34 0.335 4.50 0.335 4.50 0.275
+prisma NERO 0.315 0.385 4.44 0.288 4.44 0.322 4.505 0.322 4.505 0.288
+prisma NERO 0.435 0.505 4.44 0.288 4.44 0.322 4.505 0.322 4.505 0.288
+# gli specchi
+sfera VERNICE 2.06 0.915 0.915 0.085 0.055 0.080 3.2
+prisma VERNICE 0.78 0.88 2.00 0.81 2.00 0.88 2.10 0.88 2.12 0.82

@@ -1,0 +1,16 @@
+titolo Il Gran Baraccone
+motto Sei piste a testa in giù. Chi arriva intero ha già fatto metà del lavoro, e una corsa pulita vale quanto un quarto posto.
+icona loop ; coppa 0 6 *0.5
+livello 4
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 6
+punti 10 7 5 4 3 2 1
+pulita 4
+tappa CANYON
+tappa ACQUEDOTTO
+tappa TRE_CORONE
+tappa CAVATAPPI tramonto
+tappa LUNA_PARK notte
+tappa GRAN_TEATRO

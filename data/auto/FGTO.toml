@@ -1,0 +1,225 @@
+# Ferrari GTO (tipo F114, detta 288 GTO)
+# Natura dei numeri: [F1], [F2]... fonte con quel numero in docs/ricerca/01_undici_auto.md, [C] calcolato, [S] stima dichiarata.
+# Unità SI salvo dove è scritto altro.
+
+[identita]
+id = "FGTO"                       # codice dell'auto in Stunts
+nome = "Ferrari GTO (288 GTO)"
+breve = "GTO"
+anno = 1984                       # [F23]
+categoria = "stradale"            # stradale | rally | fuoristrada | endurance | monoposto
+motore = "V8 90° 2.9 biturbo, 32 valvole"
+scheda = "Motore centrale longitudinale, trazione posteriore"
+
+[attese]                          # prestazioni pubblicate: le prove automatiche le confrontano col simulatore
+zero_cento = 4.9                  # s, 0-100 km/h, dato della casa [F23]
+velocita_massima = 305.0          # km/h, dato della casa [F23]; 303 misurati da ams [F26], 290 R&T, 282 C&D [F24]
+quattrocento_metri = 13.2         # s, 0-400 m da fermo [C] fra 12,7 della casa [F23] e 14,1 di R&T [F28], dallo 0-160 in 10,2-11,0 s
+frenata_100 = 42.0                # m, da 100 km/h a 0 [C] dalla 70-0 mph in 175 ft [F24]
+laterale = 0.87                   # g, accelerazione laterale stabile [S]
+
+[massa]
+totale = 1337.0                   # kg con pilota (75 kg) e mezzo serbatoio [C] da 1306 kg col pieno, pesata C&D [F24], [F25]; 1160 a secco [F23]
+anteriore = 0.46                  # frazione del peso sull'asse anteriore [F24]; 0,47 secondo [F26]
+baricentro = 0.46                 # m, altezza dal suolo [S]
+
+[dimensioni]
+lunghezza = 4.29                  # [F23]
+larghezza = 1.91                  # [F23]
+altezza = 1.12                    # [F23]
+passo = 2.45                      # [F23]
+carreggiata_ant = 1.559           # [F23]
+carreggiata_post = 1.562          # [F23]
+luce = 0.120                      # m, altezza da terra [F23]
+
+[aerodinamica]
+cx = 0.34                         # [F25]; altrove 0,31
+area = 1.85                       # m2, area frontale [S]
+cz_ant = 0.06                     # portanza sull'asse anteriore, positiva verso l'alto [S]
+cz_post = 0.02                    # con il labbro in coda [S]
+
+[motore]
+cilindrata = 2855                 # cm3 [F23]
+sovralimentato = true
+minimo = 1000                     # giri/min [S]
+limitatore = 7800                 # giri/min, zona rossa [F25]
+inerzia = 0.17                    # kg m2, volano e albero piatto [S]
+coppia = [[1000, 190], [2000, 270], [3000, 420], [3800, 496], [4600, 490], [5500, 466], [6300, 434], [7000, 401], [7800, 328]]   # giri/min, Nm a pressione piena: 496 Nm a 3800 e 294 kW a 7000 [F23], forma [S]
+
+[turbo]
+pressione = 0.8                    # bar [A7]
+soglia = 2700                     # giri/min da cui la sovralimentazione diventa sensibile [S]
+piena = 3800                      # giri/min a cui è piena [C] regime di coppia massima; due IHI a 0,8 bar [F22]
+ritardo = 0.60                    # s, costante di tempo della risposta a pieno gas: due turbine piccole [S]
+base = 0.50                       # frazione della coppia massima disponibile senza sovralimentazione (compressione 7,6:1) [S]
+
+[trasmissione]
+trazione = "posteriore"           # posteriore | integrale
+marce = [3.69, 2.30, 1.64, 1.28, 1.02]   # tabella C&D [F24], [F25]
+retromarcia = 3.282               # [F23]
+finale = 2.90                     # [F23], [F24]
+rendimento = 0.87                 # [S]
+cambiata = 0.38                   # s, coppia interrotta durante la cambiata, griglia metallica [S]
+quota_ant = 0.0                   # frazione di coppia all'anteriore: trazione posteriore [C]
+blocco_ant = 0.0                  # 0 differenziale libero, 1 bloccato; qui non c'è [C]
+blocco_centro = 0.0               # non c'è [C]
+blocco_post = 0.40                # autobloccante a lamelle [S]
+
+[luci]                            # i fari: a scomparsa [S]
+portata = 46                      # m a cui la luce si dimezza
+apertura = 0.36                   # tangente di mezzo fascio
+quota = 0.66                      # m da terra
+
+[gomme]
+ant = "225/55 VR 16"              # [F23], [F27]
+post = "265/50 VR 16"             # [F23], [F27]
+raggio_ant = 0.317                # m, sotto carico [C]
+raggio_post = 0.326               # [C]
+mu = 0.96                         # aderenza di picco al carico statico su asfalto asciutto, Goodyear NCT [S]
+sensibilita = 0.10                # quanto mu cala raddoppiando il carico [S]
+deriva_picco = 7.8                # gradi, angolo di deriva al picco [S]
+scorrimento_picco = 0.12          # rapporto di scorrimento al picco [S]
+pressione = [2.4, 2.5]            # bar a freddo [S]
+sterrato = 0.60                   # fattore di aderenza su terra [S]
+ghiaccio = 0.14                   # [S]
+erba = 0.43                       # [S]
+bagnato = 0.76                     # quanta aderenza resta sull'asfalto bagnato [S]
+drena = 2.2                        # mm d'acqua che il battistrada manda via a 85 km/h [S]; Goodyear NCT, nate per la pioggia
+
+[sospensioni]
+frequenza_ant = 1.70              # Hz, oscillazione della massa sospesa [S]
+frequenza_post = 1.85             # [S]
+smorzamento = 0.42                # rapporto di smorzamento [S]
+corsa = 0.16                      # m, totale [S]
+antirollio = 0.45                 # frazione di rigidezza in più dovuta alle barre [S]
+antirollio_ant = 0.58             # quota delle barre sull'avantreno: tende al sottosterzo nel lento [F26], valore [S]
+
+[geometria]                       # davanti, dietro. Fonti [T1]..[T55] in docs/ricerca/05_telaio_e_sospensioni.md.
+# Quadrilateri leggeri su un telaio di tubi che cede: calma in strada, nervosa quando arriva il turbo.
+schema = ["quadrilateri", "quadrilateri"] # quadrilateri | mcpherson | bracci_obliqui | multilink | semiassi | ponte_rigido
+campanatura = [-0.7, -1.3]        # gradi da ferma, negativa se la ruota pende verso l'interno [S]
+recupero = [22, 24]               # gradi per metro: quanto si inclina verso l'interno salendo [S]
+convergenza = [0.0, 0.20]         # gradi per ruota, positiva se le punte si chiudono [S]
+sterzo_corsa = [-1.5, 0.5]        # gradi per metro: quanto si chiude da sola salendo [S]
+centro_rollio = [0.03, 0.07]      # m da terra [S]
+anti = [0.10, 0.15]               # quota del beccheggio che si scarica nei bracci [S]
+cedevolezza = [0.05, 0.01]        # gradi per kN nelle boccole: davanti + sottosterza, dietro + stabilizza [S]
+incidenza = 5.0                   # gradi [S]
+non_sospese = [38, 46]            # kg per ruota: cerchio, gomma, freno, mozzo, mezzo braccio [S] portamozzi d'alluminio [T35]
+gomma = [215, 260]                # kN/m, la molla verticale del pneumatico [S]
+torsione = 5000                   # Nm per grado fra avantreno e retrotreno [S] traliccio di tubi
+
+[freni]
+coppia_massima = 4650.0           # Nm sulle quattro ruote [C] 1,15 volte la coppia di bloccaggio
+ripartizione = 0.61               # frazione all'anteriore [S]
+abs = false                       # [S] nessuna fonte lo cita
+capacita_termica = 16.5           # kJ/K dei quattro dischi [C] dischi da 309 e 310 mm [F23], spessori [S]
+
+[sterzo]
+angolo_massimo = 27.5             # gradi alla ruota, media fra le due [C] dal diametro di volta di 12 m [F23]
+rapporto = 19.0                   # giri di volante per giro di ruota [C] da 2,9 giri [T36]
+servo = 0.0                       # quanto della fatica toglie il servosterzo, da 0 a 1 [T36]
+
+[aspetto]
+colore = "rosso"                  # rosso | bianco | nero | argento | giallo | blu | verde
+forma = "berlinetta"              # cuneo | berlinetta | coupe | due_volumi | fuoristrada | prototipo | monoposto
+
+# ---- danni: di che cosa è fatta e quanto regge ----------------------------------------------------------------------
+# Fonti [D1]..[D12] e metodo in docs/ricerca/03_danni.md. Le misure senza sigla sono stime dichiarate [S].
+# Due turbine in coda, vicino al paraurti: un tamponamento le raggiunge prima del motore.
+
+[struttura]
+telaio = "telaio di tubi d'acciaio, carrozzeria in vetroresina e kevlar, porte d'acciaio"   # [D4]
+muso = 0.94                       # m, sbalzo anteriore
+cabina = [1.30, 1.98, 2.55, 2.80]   # m dal muso: base e cima del parabrezza, fine del tetto, base del lunotto
+# schiacciamento secondo Campbell [D12]: kN per metro di fronte per cominciare a piegarsi, e quanti in più per ogni metro di rientro
+ant    = [44.0, 310.0]
+fianco = [32.0, 400.0]
+post   = [62.0, 350.0]
+tetto  = [30.0, 300.0]
+fondo  = [170.0, 1000.0]
+
+[pannelli]                        # materiale e spessore in millimetri
+muso           = ["vetroresina", 2.8]
+cofano         = ["kevlar", 2.0]
+parafanghi_ant = ["vetroresina", 2.8]
+porte          = ["acciaio", 0.8]
+fiancate       = ["vetroresina", 2.8]
+cofano_post    = ["vetroresina", 2.5]
+coda           = ["vetroresina", 2.8]
+tetto          = ["vetroresina", 2.5]
+fondo          = ["alluminio", 1.2]
+parabrezza     = ["stratificato", 5.5]
+lunotto        = ["temprato", 4.0]
+vetri          = ["temprato", 4.0]
+fari           = ["vetro", 4.0]
+fanali         = ["plexiglas", 3.0]
+specchi        = ["plastica", 2.5]
+
+[meccanica]                       # dove: x dalla mezzeria (+ destra), altezza, distanza dal muso, in m; regge: cm di schiacciamento da quando è toccato a quando è distrutto; strappo: m/s persi in un colpo oltre cui cedono gli attacchi
+motore         = { dove = [0.00, 0.45, 2.75], regge = 22.0, strappo = 18.0 }
+raffreddamento = { dove = [0.00, 0.38, 0.30], regge = 7.0, strappo = 12.0 }
+lubrificazione = { dove = [0.00, 0.22, 2.80], regge = 8.0, strappo = 14.0 }
+turbo          = { dove = [[-0.32, 0.50, 3.35], [0.32, 0.50, 3.35]], regge = 9.0, strappo = 14.0 }
+scarico        = { dove = [0.00, 0.40, 4.02], regge = 12.0, strappo = 14.0 }
+frizione       = { dove = [0.00, 0.40, 3.85], regge = 13.0, strappo = 16.0 }
+cambio         = { dove = [0.00, 0.40, 3.55], regge = 16.0, strappo = 17.0 }
+trasmissione   = { dove = [0.00, 0.35, 3.39], regge = 14.0, strappo = 17.0 }
+sterzo         = { dove = [0.00, 0.28, 0.90], regge = 14.0, strappo = 14.0 }
+serbatoio      = { dove = [[-0.55, 0.45, 2.50], [0.55, 0.45, 2.50]], regge = 14.0, strappo = 16.0 }
+impianto       = { dove = [0.40, 0.50, 0.45], regge = 16.0, strappo = 13.0 }
+
+[ruote]                           # botta: m/s di caduta fermati da quella ruota sola in un colpo, oltre cui qualcosa cede (guidando bene non si passano i 6, LM002 8)
+sospensioni = { regge = 18.0, strappo = 17.0, botta = 6.8 }
+freni = { regge = 22.0, strappo = 18.0, limite = 680.0 }       # °C oltre i quali si consumano le pastiglie
+cerchi = { regge = 17.0, strappo = 17.0, botta = 7.4 }
+gomme = { regge = 20.0, strappo = 18.0, botta = 8.0, a_terra = 1.00, usura = 55.0 }    # a_terra: quanto pesa correre sgonfi; usura: MJ strisciati per finirla
+
+[liquidi]                         # litri
+acqua = 18.0
+olio = 12.0
+benzina = 120.0                    # serbatoio pieno; si parte con mezzo
+margine = 1.00                    # quanto basta il raffreddamento: 1 è giusto
+
+# ---- assetto: che cosa si può regolare nel garage --------------------------------------------------------------------
+# Fonti [A1]..[A28] e metodo in docs/ricerca/06_assetto.md. Campi rispetto alla serie; le voci che mancano hanno i campi soliti di questo tipo d'auto.
+# Nata per un Gruppo B mai corso: sotto c'è già l'Evoluzione. Basta alzare la pressione, e trovare come raffreddarla.
+[assetto]
+turbo = [-0.3, 0.6]                 # fino a 1,4 bar, quelli dell'Evoluzione [A8]
+blocco_post = [-40, 60]
+
+[[assetto.scelta]]
+id = "scambiatori"
+nome = "Scambiatori"
+nota = "Radiatori dell'aria e dell'olio più grandi. Con la pressione alta non sono un lusso."
+posizioni = ["di serie", "maggiorati"]
+effetti = [{}, { raffredda = 1.35, massa = 14, cx = 0.006 }]
+
+[[assetto.scelta]]
+id = "evoluzione"
+nome = "Carrozzeria"
+nota = "I profili dell'Evoluzione: labbro davanti, ala dietro, pannelli in kevlar."
+posizioni = ["GTO", "alla Evoluzione"]
+effetti = [{}, { massa = -120, cz_ant = -0.10, cz_post = -0.17, cx = 0.035 }]
+
+[[assetto.scelta]]
+id = "turbine"
+nome = "Turbine"
+nota = "Le due IHI di serie, o altre più piccole che si svegliano prima e in alto si strozzano."
+posizioni = ["IHI di serie", "piccole"]
+effetti = [{}, { ritardo = 0.55, coppia_alta = 0.92 }]
+
+[[assetto.pronto]]
+nome = "Gruppo B"
+nota = "Quello che sarebbe stata: 1,2 bar, scambiatori grandi, carrozzeria leggera, bassa e dura."
+voci = { turbo = 0.4, scambiatori = 1, evoluzione = 1, altezza = -15, molle = 25, barra = 30, campanatura = -0.75, estensione = 20 }
+
+[[assetto.pronto]]
+nome = "Senza schiaffi"
+nota = "Turbine piccole e retro morbido: il calcio arriva prima, ed è una spinta."
+voci = { turbine = 1, molle_post = -15, barra_post = -30, blocco_post = 10 }
+
+[[assetto.pronto]]
+nome = "Nardò"
+nota = "Rapporti lunghi, gomme dure e un po' di pressione in più, per la pista ad anello."
+voci = { finale = -6, turbo = 0.15, pressione = 0.2, altezza = -10 }

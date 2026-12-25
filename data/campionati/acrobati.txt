@@ -1,0 +1,17 @@
+titolo Circo Volante
+motto Salti, giri della morte, avvitamenti e tubi, sempre di più. Una corsa pulita vale quanto un podio: qui si vince stando sulla strada.
+icona loop ; auto:PMIN_lato 0 -1 *0.45 ; stella 11 -11 *0.35
+livello 4
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 6
+punti 10 7 5 4 3 2 1
+pulita 5
+tappa CTRACK05
+tappa CTRACK03
+tappa EVRYJUMP
+tappa FUNISLES
+tappa SCHPASS
+tappa JUMP
+tappa ALLJUMPS

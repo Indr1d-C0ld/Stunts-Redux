@@ -1,0 +1,16 @@
+# Notte in città. Ogni rampa va dal buio alla luce; ciò che non si scrive resta com'è nel gioco.
+nome notte in città
+cielo #030208 #0c0818 #1c102e #361e40 #644a5c
+prato #060a14 #10182a #20304a #3c4e6a #74869c
+suolo #0c0a16 #201c30 #3a364e #5e5a72 #9896a8
+chioma #040812 #0a1624 #162a3a #2c4656 #5c7886
+roccia #080616 #181432 #342c56 #5a5080 #948cb0
+acqua #04061a #0c1038 #24285e #544e8c #a090bc
+# da dove viene la luce: est, altezza, nord
+sole -0.55 0.58 -0.45
+ambiente 0.27
+diretta 0.46
+visibilita 1500
+nubi 0.7
+stelle 0.45
+astro luna

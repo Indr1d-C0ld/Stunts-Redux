@@ -1,0 +1,14 @@
+# Due salti di fila e poi, ancora in volo col pensiero, una curva sopraelevata.
+stampo Salto e parabolica
+misure 4 12
+pezzo 04 0 0
+pezzo 04 0 1
+pezzo 26 0 2
+pezzo 22 0 4
+pezzo 27 0 6
+pezzo 04 0 7
+pezzo 04 0 8
+pezzo 28 0 9
+pezzo 34 0 11
+pezzo 2f 2 11
+pezzo 05 3 11

@@ -1,0 +1,16 @@
+# Vibrano anche i grilletti: si sente la ruota che blocca sotto il dito che frena.
+nome Xbox One
+famiglia xbox
+riconosce 045e:02d1
+riconosce 045e:02dd
+riconosce 045e:02e3
+riconosce 045e:02ea
+riconosce 045e:02fd
+riconosce 045e:0b00
+riconosce 045e:0b05
+schema classico
+sterzo 0.11 0.98 0.55
+gas 0.03 0.98 0
+freno 0.03 0.98 0.30
+prontezza 10
+vibra 0.75 0.5 0.8 0.8 1

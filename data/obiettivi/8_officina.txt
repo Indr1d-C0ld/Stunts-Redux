@@ -1,0 +1,93 @@
+categoria officina | Officina | dentato | rombi | legno
+
+serie costruite
+conta costruite/pista:*
+gradi 1 5 15 40
+nomi Prima pietra | Geometra | Architetto | Urbanista
+dice Salva {n} piste costruite da te.
+uno Salva una pista costruita da te.
+icone mattone_pista | squadra ; matita 7 -4 *0.65 | progetto ; compasso 5 -3 *0.65 | mappa_citta
+
+serie pezzi
+conta pezzi_posati
+gradi 50 500 2500 10000
+nomi Mattoncini | Rullo compressore | Grande opera | Muraglia
+dice Posa {n} pezzi nel cantiere.
+icone mattoncini | rullo | gru | muraglia
+
+serie collaudi
+conta prove_pista
+gradi 3 30 120 400
+nomi Collaudo | Caschetto giallo | Cavia | Collaudatore capo
+dice Prova {n} volte una pista dal cantiere.
+icone mattone_pista 0 5 *0.8 ; auto:ANSX_muso 0 -5 *0.55 | elmetto | cavia | elmetto 0 -5 *0.8 ; cronometro 0 7 *0.6
+
+serie mie
+conta arrivi_mie
+gradi 1 10 40 120
+nomi Tagliata la mia | Padrone di casa | Progettista e pilota | Mondo su misura
+dice Finisci {n} corse su piste tue o di altri giocatori.
+uno Finisci una corsa su una pista tua o di un altro giocatore.
+icone forbici ; drappo:rosso 6 -6 *0.5 | casa ; volante 7 7 *0.4 | progetto 0 -3 *0.9 ; casco 0 7 *0.6 | globo ; chiave_inglese 0 0 *0.8
+
+serie assetti
+conta salvati/assetto:*
+gradi 1 5 15 40
+nomi Due giri di chiave | Messa a punto | Il taccuino dell'ingegnere | Ingegnere di pista
+dice Salva {n} assetti.
+uno Salva un assetto.
+icone officina | molla ; cacciavite 8 0 *0.7 | taccuino ; molla 8 5 *0.5 | cuffia ; quadrante 0 6 *0.5
+
+serie su_misura
+conta arrivi_assetto
+gradi 5 40 150 500
+nomi Su misura | Sartoria | Telemetrista | Reparto corse
+dice Finisci {n} corse con un'auto regolata da te.
+icone metro ; molla 0 0 *0.7 | ago -5 0 *0.8 ; auto:FGTO_lato 4 7 *0.6 | grafico | scatola_attrezzi 0 7 *0.7 ; bandiere 0 -6 *0.8
+
+serie replay
+conta replay_visti
+gradi 1 15 60 250
+nomi Moviola | Popcorn | Cineteca | Alla regia
+dice Guarda {n} replay.
+uno Guarda un replay.
+icone schermo_replay | popcorn | pellicola | ciak ; sedia 7 7 *0.5
+
+serie foto
+conta foto
+gradi 1 15 60 250
+nomi Sorridi | Album | Paparazzo | Mostra personale
+dice Scatta {n} fotografie (F12).
+uno Scatta una fotografia (F12).
+icone macchina_foto | foto -4 -3 *0.8 @-10 ; foto 5 5 *0.7 @8 | macchina_foto 0 2 *0.9 ; flash 7 -8 *0.6 | cornice ; auto:COUN_muso 0 0 *0.55
+
+serie pad
+conta km_pad
+gradi 5 100 500 2000
+unita km
+nomi Pollici caldi | Calli | Analogico | Due levette e via
+dice Percorri {n} km col gamepad.
+icone pad | pollice 0 0 *0.9 ; cerotto 6 -8 *0.4 | pad 0 4 *0.9 ; onda_segnale 0 -9 *0.7 | pad:oro 0 4 ; ali 0 -7 *0.7
+
+serie mod
+conta corse_mod
+gradi 1 20 100 400
+nomi Fuori serie | Contrabbando | Carrozziere | Universo parallelo
+dice Parti per {n} corse con auto o avversari di una mod.
+uno Parti per una corsa con un'auto o un avversario di una mod.
+icone puzzle_pezzo ; ruota 6 6 *0.45 | cassa ; punto_domanda 0 1 *0.5 | martello 4 -3 *0.9 ; parafango -4 6 *0.7 | portale
+
+serie condivise
+conta condivise
+gradi 1 5 20 60
+nomi Ecco a te | Passaparola | Editore | Patrimonio dell'umanità
+dice Esporta {n} cose da dare agli altri: piste, assetti, mod.
+uno Esporta qualcosa da dare agli altri: una pista, un assetto, una mod.
+icone pacco | megafono | libri ; busta 7 6 *0.5 | colonna_antica 0 -1 *0.85 ; serto
+
+serie bacheca
+conta obiettivi
+gradi 25 100 200 350
+nomi Mensola | Bacheca | Sala trofei | Museo
+dice Raggiungi {n} obiettivi.
+icone mensola ; coppa 0 -5 *0.6 | teca ; medaglia:1/argento 0 0 *0.6 | trofeo -7 1 *0.6 ; trofeo:argento 7 1 *0.6 ; trofeo 0 -4 *0.75 | museo

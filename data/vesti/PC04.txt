@@ -1,0 +1,83 @@
+# Porsche 911 Carrera 4 1989: la stessa forma, un'altra vita
+# Le tinte portano nomi d'epoca o alla maniera d'epoca, ma i valori sono nostri, scelti a occhio: non sono campioni di fabbrica.
+# Livree, squadre e vesti pronte sono inventate. Parole e quote sono quelle delle forme: vedi docs/MOD.md, "Le vesti".
+tinta argento Polare | #a8aeb2 | metallizzata
+tinta rosso Guardia | #c0181c
+tinta nero | #101116
+tinta bianco Gran Prix | #ecebe6
+tinta blu Notte | #162040
+tinta turchese Tahoe | #1c7078 | metallizzata
+tinta verde menta | #88bc98
+tinta rubino Stella | #a01c54
+tinta blu Maritime | #1a3cb0
+tinta grigio Ardesia | #585c5c | metallizzata
+tinta viola Ametista | #4c1c4c | metallizzata
+seconda rosso
+terza nero
+casco bianco rosso
+numero_lato 1.84 0.640 0.165
+numero_sopra 0.74 0 0.17
+scritta_lato 2.08 0.315 0.080
+
+cerchi fuchs | a foglia, bordo lucido | petali 5 4.6
+cerchi coppa | della Coppa, cinque razze | stella 5 12.6
+cerchi telefono | a disco di telefono | fori 7 12.4
+cerchi rete | a rete dei preparatori | rete 14 11.4
+
+livrea coppa | trofeo monomarca, nastri in coda
+lato SECONDA 2.40 0.20 4.25 0.20 4.25 0.70 3.30 0.52 2.60 0.30
+lato TERZA 2.60 0.30 3.30 0.52 4.25 0.70 4.25 0.76 3.26 0.57 2.54 0.33
+sopra SECONDA 3.46 0 4.25 0.70
+riga_sopra TERZA 0.020 3.44 0 3.44 0.70
+fine
+livrea psichedelica | psichedelica, onde da ventiquattr'ore
+lato SECONDA 0 0.16 0.60 0.36 1.10 0.30 1.70 0.50 2.40 0.34 3.00 0.58 3.60 0.44 4.25 0.62 4.25 0.16
+lato TERZA 0 0.16 0.60 0.36 1.10 0.30 1.70 0.50 2.40 0.34 3.00 0.58 3.60 0.44 4.25 0.62 4.25 0.70 3.60 0.53 3.00 0.68 2.40 0.43 1.70 0.60 1.10 0.39 0.60 0.46 0 0.26
+sopra SECONDA 0.10 0.0 0.50 0.16 0.90 0.06 1.28 0.24 1.28 0.0
+sopra TERZA 0.10 0.0 0.50 0.16 0.90 0.06 1.28 0.24 1.28 0.32 0.90 0.13 0.50 0.24 0.10 0.07
+fine
+livrea targa | filo sottoporta col nome
+lato SECONDA 1.24 0.250 2.90 0.360
+riga_lato TERZA 0.010 1.24 0.375 2.90 0.375
+fine
+livrea polizia | pattuglia dell'autostrada
+lato SECONDA 1.30 0.18 2.41 0.18 2.41 0.90 1.30 0.90
+sopra SECONDA 0.10 0 1.30 0.50
+riga_lato TERZA 0.016 1.28 0.18 1.28 0.86
+riga_lato TERZA 0.016 2.43 0.18 2.43 0.90
+fine
+
+accessorio tetto | sul tetto
+posizione portasci
+prisma NERO -0.50 0.50 1.92 1.335 1.92 1.365 1.97 1.365 1.97 1.335
+prisma NERO -0.50 0.50 2.72 1.310 2.72 1.350 2.77 1.350 2.77 1.310
+prisma FRECCIA 0.10 0.17 1.50 1.42 1.56 1.370 3.30 1.355 3.30 1.370 1.57 1.385 1.51 1.435
+prisma BIANCO 0.24 0.31 1.50 1.42 1.56 1.370 3.30 1.355 3.30 1.370 1.57 1.385 1.51 1.435
+posizione cestello con le valigie
+prisma CROMO 0.44 0.46 1.86 1.36 1.86 1.40 2.76 1.38 2.76 1.34
+prisma CROMO -0.46 0.46 1.86 1.36 1.86 1.40 1.88 1.40 1.88 1.36
+prisma CROMO -0.46 0.46 2.74 1.34 2.74 1.38 2.76 1.38 2.76 1.34
+prisma PELLE -0.38 0.10 1.96 1.355 1.96 1.53 2.34 1.53 2.34 1.350
+prisma ROSSO -0.34 0.32 2.40 1.345 2.40 1.46 2.70 1.46 2.70 1.335
+posizione lampeggiante blu
+sfera BLU 2.10 1.375 0.0 0.075 0.070 0.075 3
+prisma NERO -0.10 0.10 2.00 1.305 2.00 1.325 2.20 1.325 2.20 1.305
+fine
+accessorio fari | fari supplementari
+posizione due gialli, davanti al cofano
+disco FRECCIA NERO 0.06 0.560 0.18 0.070 1 0 0 0.016
+posizione due bianchi, davanti al cofano
+disco LENTE NERO 0.06 0.560 0.18 0.070 1 0 0 0.016
+fine
+accessorio cinghie | cinghie di cuoio sul cofano
+posizione marroni
+sopra PELLE 0.18 0.30 1.27 0.335
+posizione nere
+sopra NERO 0.18 0.30 1.27 0.335
+fine
+
+pronta coppa | Trofeo | Bianca, nastri rossi, numero 17. | tinta=#ecebe6 livrea=sua.coppa seconda=rosso terza=notte numero=17 cerchi=sua.coppa cerchi_colore=bianco scritta=TROFEO scritta_dove=parasole parasole=rosso scritta_colore=bianco
+pronta onda | Ventiquattr'ore a colori | Viola e verde: non c'è modo di non vederla. | tinta=#4c1c4c livrea=sua.psichedelica seconda=prato terza=bianco numero=3 cerchi=sua.fuchs bordo=lucido
+pronta rubino | Rubino | Il colore che tutti odiavano, e poi no. | tinta=#a01c54 sedili=nero cerchi=sua.coppa cerchi_colore=perla
+pronta alpi | Passo chiuso | Turchese, sci sul tetto, fari gialli. | tinta=#1c7078 finitura=metallizzata pezzo.tetto=1 fari=gialli pezzo.fari=1 cerchi=sua.fuchs bordo=lucido sedili=cuoio interno=cioccolato
+pronta pattuglia | Autostrada, corsia di sinistra | Bianca e verde, lampeggiante. | tinta=#ecebe6 livrea=sua.polizia seconda=verde terza=verde pezzo.tetto=3 numero=964 tabella=nessuna numero_colore=bianco numero_dove=cofano

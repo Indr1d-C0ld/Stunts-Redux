@@ -1,0 +1,32 @@
+# Zanzara: lamiera verniciata a vista, un contagiri enorme al centro e il resto dove capitava.
+# Lo schermo è 960 x 540. Colori: rampa e tono da 0 a 15.
+# quadrante TIPO x y raggio min max passo rosso da a FONDO TACCHE LANCETTA etichetta (gradi orari da nord)
+specchiato GRIGIO 3 1.6 0.4 0 0 70 0 26 392 0 392 0 230
+orlo GRIGIO 0 2 70 0 26 392
+orlo GRIGIO 0 2 890 0 934 392
+pannello GRIGIO 5 4 0.4 0 0 960 0 960 24 0 24
+orlo GRIGIO 0 2 0 24 960 24
+specchio 408 28 144 30
+# il ripiano sopra, poi la lamiera del colore dell'auto
+pannello GRIGIO 4.4 2.2 0.7 0 392 250 378 710 378 960 392 960 540 0 540
+orlo GRIGIO 9 2 0 393 250 379 710 379 960 393
+pannello VERNICE 10 7 0.5 0 402 250 390 710 390 960 402 960 482 0 482
+orlo VERNICE 13 1 0 403 250 391 710 391 960 403
+orlo GRIGIO 1 2 0 482 960 482
+pannello GRIGIO 2.2 1.2 0.3 0 484 960 484 960 540 0 540
+bottone ROSSO 9 208 426 26 16
+bottone ARANCIO 9 208 450 26 16
+bottone GRIGIO 9 726 426 26 16
+bottone GRIGIO 9 726 450 26 16
+griglia 70 424 90 34
+quadrante giri 480 452 62 0 9000 1000 8200 -140 140 GRIGIO 14 GRIGIO 1 ROSSO 10 x1000
+quadrante kmh 352 452 40 0 200 40 999 -135 135 GRIGIO 14 GRIGIO 1 ROSSO 10 km/h
+quadrante olio_p 600 430 19 0 8 4 99 -120 120 GRIGIO 14 GRIGIO 1 ROSSO 10 OLIO
+quadrante olio_t 650 430 19 40 160 60 140 -120 120 GRIGIO 14 GRIGIO 1 ROSSO 10 T.O
+quadrante benzina 600 474 19 0 1 0.5 99 -120 120 GRIGIO 14 GRIGIO 1 ROSSO 10 F
+quadrante acqua 650 474 19 40 130 45 112 -120 120 GRIGIO 14 GRIGIO 1 ROSSO 10 H2O
+leva 836 500 0 GRIGIO GRIGIO
+volante 480 616 208 12 3 LEGNO 9 forato ARANCIO 10
+bordo 378
+pilota pelle LEGNO 5 LEGNO 9 VERDE 7 GRIGIO 7
+fianco stradale VERNICE 7 GRIGIO 4 -0.16 0.18 0.62 -0.26 0

@@ -1,0 +1,118 @@
+categoria rivali | Rivali | scudo | maglie | rosso
+
+serie vinte
+conta vinte
+gradi 1 25 100 300
+nomi Primo sgarbo | Abitudine | Centurione | Imperatore
+dice Vinci {n} duelli.
+uno Vinci un duello.
+icone guantone | medaglia ; medaglia:1/argento 7 4 *0.6 | elmo_romano | statua 0 0 *0.9 ; serto:oro
+
+serie tutti
+conta vinte/pilota:*
+gradi 2 3 5 6
+nomi Due su sei | Mezza griglia | Ne manca uno | Tutti e sei
+dice Batti almeno una volta {n} avversari diversi.
+icone casco:rosso -6 0 *0.65 ; casco:blu 7 2 *0.65 | casco:verde -8 -5 *0.5 ; casco:giallo 8 -5 *0.5 ; casco:rosso 0 6 *0.6 | podio ; punto_domanda 9 -8 *0.5 | podio 0 3 ; corona 0 -9 *0.7
+
+serie fila
+conta max/serie_vinte
+gradi 2 5 10 20
+nomi Uno-due | Manita | Dieci in fila | Invincibile
+dice Vinci {n} duelli di seguito.
+icone pugno -5 0 *0.8 ; pugno 7 3 *0.6 | mano:pelle | medaglie_fila | scudo_oro ; fulmine 0 0 *0.7
+
+serie puliti_duello
+conta vinte_pulite
+gradi 1 10 50 150
+nomi Guanti bianchi | Cavaliere | Galateo | Corpo diplomatico
+dice Vinci {n} duelli senza un contatto.
+uno Vinci un duello senza un contatto.
+icone guanto:bianco | cavaliere_scacchi | bicchiere -6 0 *0.75 ; cravatta 7 0 *0.75 | valigetta ; piuma 6 -5 *0.65
+
+serie sorpassi
+conta sorpassi
+gradi 3 30 120 400
+nomi Permesso | Freccia a sinistra | Corsia di sorpasso | Nessuno davanti
+dice Sorpassa l'avversario {n} volte.
+icone fumetto:PSST ; auto:ANSX_coda 0 10 *0.55 | frecciona:arancio ~ | strada ; auto:JAGU_coda -5 2 *0.45 ; auto:VETT_coda 6 9 *0.5 | strada 0 0 ; aquila 0 -5 *0.7
+
+serie contatti
+conta contatti
+gradi 5 50 200 800
+nomi Scusi | Constatazione amichevole | Autoscontro | L'assicuratore piange
+dice Tocca l'auto dell'avversario {n} volte.
+icone auto:FGTO_muso -7 3 *0.55 ~ ; auto:AUDI_muso 8 3 *0.55 ; esplosione 0 -6 *0.4 | foglio ; stretta 0 3 *0.7 | autoscontro | faccia ; goccia:ciano 8 4 *0.4
+
+serie scia
+conta scia
+gradi 10 90 400 1800
+unita secondi
+nomi Nel vuoto d'aria | Ciclista furbo | Calamita | Ombra
+dice Resta in scia per {n} secondi.
+icone auto:P962_coda 5 3 *0.7 ; vento -8 -2 *0.7 | bicicletta | calamita ; auto:PMIN_coda 0 9 *0.55 | auto:LM02_lato 5 4 *0.75 ; auto:VETT_lato -3 -5 *0.7
+
+serie davanti
+conta davanti
+gradi 1 20 120 400
+unita minuti
+nomi Vista libera | Lo specchietto è pieno | Lepre | Prendetemi
+dice Resta davanti all'avversario per {n} minuti.
+uno Resta davanti all'avversario per un minuto.
+icone binocolo | specchietto ; auto:COUN_muso -1 -1 *0.45 | coniglio ; vento -9 7 *0.5 | bandiera_vento ; auto:P962_coda 0 7 *0.8
+
+serie perse
+conta perse
+gradi 1 10 50 150
+nomi Esperienza | Carattere | Incassatore | Vero sportivo
+dice Perdi {n} duelli.
+uno Perdi un duello.
+icone faccia | incudine | cerotto ; guantone:blu 7 5 *0.5 | stretta ; cuore 0 -9 *0.45
+
+serie bernie
+conta vinte/pilota:BR
+gradi 1 5 15 40
+nomi Lezione di guida | Foglio rosa | Bocciato in parcheggio | Promosso sul campo
+dice Batti Bernie Rubber {n} volte.
+uno Batti Bernie Rubber.
+icone ritratto:BR_neutro | ritratto:BR_lieto -4 0 *0.85 ; foglio:rosa 9 6 *0.5 | ritratto:BR_cupo 3 0 *0.85 ; birillo -10 7 *0.5 | ritratto:BR_lieto ; tocco 0 -12 *0.6
+
+serie cherry
+conta vinte/pilota:CC
+gradi 1 5 15 40
+nomi Ciliegina | Alza il piede | Arriva una curva | Torta intera
+dice Batti Cherry Chassis {n} volte.
+uno Batti Cherry Chassis.
+icone ritratto:CC_neutro ; ciliegie 9 8 *0.45 | ritratto:CC_lieto -4 -1 *0.85 ; acceleratore 9 7 *0.5 | ritratto:CC_cupo 4 -1 *0.85 ; curva_cartello -9 7 *0.5 | ritratto:CC_cupo 0 -4 *0.8 ; torta 0 9 *0.65
+
+serie helen
+conta vinte/pilota:HW
+gradi 1 5 15 40
+nomi Vernice altrui | Paraurti nuovo | Autoscontro chiuso | Tregua armata
+dice Batti Helen Wheels {n} volte.
+uno Batti Helen Wheels.
+icone ritratto:HW_neutro ; graffi 9 7 *0.5 | ritratto:HW_lieto -4 -2 *0.85 ; guardrail 5 9 *0.5 | ritratto:HW_cupo -3 -3 *0.8 ; autoscontro 6 8 *0.5 ; divieto 6 8 *0.35 | ritratto:HW_neutro 0 -3 *0.85 ; spade 0 10 *0.55
+
+serie joe
+conta vinte/pilota:JS
+gradi 1 5 15 40
+nomi Apertura di pedone | Arrocco | Scacco | Scacco matto
+dice Batti Joe Stallin {n} volte.
+uno Batti Joe Stallin.
+icone ritratto:JS_neutro -4 0 *0.9 ; pedone 9 6 *0.55 | ritratto:JS_lieto 4 0 *0.85 ; torre_scacchi -9 6 *0.55 | ritratto:JS_cupo -4 0 *0.85 ; cavaliere_scacchi 9 5 *0.55 | ritratto:JS_cupo 0 -3 *0.85 ; re_scacchi 0 9 *0.6 @80
+
+serie otto
+conta vinte/pilota:OP
+gradi 1 5 15 40
+nomi Buongiorno, professore | Interrogazione | Centodieci e lode | In cattedra
+dice Batti Otto Partz {n} volte.
+uno Batti Otto Partz.
+icone ritratto:OP_neutro ; mela -9 8 *0.45 | lavagna 0 -5 *0.9 ; ritratto:OP_neutro 0 4 *0.7 | ritratto:OP_lieto -3 -1 *0.85 ; pergamena 8 8 *0.5 | ritratto:OP_cupo 0 -2 *0.9 ; libri 0 11 *0.55
+
+serie skid
+conta vinte/pilota:SV
+gradi 1 5 15 40
+nomi Ha battuto le ciglia | Allora si può | Mi firmi il casco? | Il nuovo fuoriclasse
+dice Batti Skid Vicious {n} volte.
+uno Batti Skid Vicious.
+icone ritratto:SV_neutro | ritratto:SV_cupo -3 0 *0.9 ; fulmine 9 -5 *0.5 | ritratto:SV_lieto -5 -2 *0.8 ; casco 8 6 *0.5 ; piuma 11 0 *0.4 | ritratto:SV_cupo 0 2 *0.9 ; corona 0 -12 *0.65

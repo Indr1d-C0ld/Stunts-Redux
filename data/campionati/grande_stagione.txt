@@ -1,0 +1,50 @@
+titolo La Grande Stagione
+motto Tutte le piste del gioco, quaranta tappe, da mezzo minuto a un quarto d'ora. Si salva da sola e si riprende quando si vuole: è un viaggio, non una serata.
+icona calendario ; alloro 0 4 *0.6
+livello 6
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 20
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa DEFAULT
+tappa CLEANER
+tappa EXERCISE
+tappa CTRACK01 tramonto
+tappa CTRACK02
+tappa HIRNRISS
+tappa CTRACK03
+tappa CTRACK04 pioggia
+tappa FAST
+tappa CTRACK05
+tappa MEGAJUMP
+tappa CTRACK06 nuvoloso
+tappa CTRACK07
+tappa THE_EDGE
+tappa CTRACK08 notte
+tappa HEAVY
+tappa EVRYJUMP
+tappa CTRACK09 nebbia alba
+tappa CTRACK10
+tappa HEIZ!
+tappa CTRACK11 scroscio
+tappa WHAT_THE
+tappa FUNISLES
+tappa HEIZ2! sabbia
+tappa TRICKY
+tappa SCHPASS
+tappa MONSTER notte
+tappa JTK
+tappa HEIZ3
+tappa JUMP tramonto
+tappa HELL
+tappa ALLJUMPS
+tappa FAST2
+tappa HELL3 notte
+tappa FUNHILLS
+tappa HELL2
+tappa JUMP&JOY alba
+tappa HELL5
+tappa TRY_IT
+tappa HELL4

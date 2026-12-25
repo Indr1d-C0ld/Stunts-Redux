@@ -1,0 +1,30 @@
+# Chi si incontra in città.
+folla 1.3
+veste impiegato peso=3 cappello=niente sopra=giacca:grigio:4 sotto=pantaloni:grigio:4 scarpe=grigio:2
+veste impiegata peso=3 alto=1.67 cappello=niente sopra=giacca:rosso:7 sotto=gonna:grigio:3 scarpe=grigio:2 porta=macchina
+veste felpa peso=3 cappello=berretto:rosso:8 sopra=giacca:cemento:9 sotto=pantaloni:blu:6 scarpe=grigio:14 porta=bibita
+veste punk peso=1.5 cappello=fascia:rosa:9 sopra=gilet:grigio:2 sotto=pantaloni:grigio:3 scarpe=grigio:3
+veste righe peso=2 alto=1.68 cappello=niente sopra=maglietta:grigio:14:righe:blu:6 sotto=pantaloni:rosso:6 scarpe=grigio:3
+veste impermeabile peso=2 alto=1.78 cappello=coppola:cemento:7 sopra=cappotto:cemento:9 sotto=pantaloni:grigio:3 scarpe=legno:3
+veste operaio peso=2 cappello=elmetto:arancio:12 sopra=gilet:arancio:9 sotto=pantaloni:blu:5 scarpe=legno:6
+veste tifoso peso=2.5 cappello=berretto:tifo:9 sopra=maglietta:tifo:9 sotto=pantaloni:blu:5 scarpe=grigio:14 porta=bandiera
+veste ragazzo peso=1.6 alto=1.35 cappello=berretto:blu:8 sopra=maglietta:arancio:12 sotto=corti:blu:6 scarpe=grigio:14 porta=cartello
+veste signora peso=1 alto=1.60 cappello=foulard:vetro:8 sopra=cappotto:rosa:7 sotto=gonna:grigio:4 scarpe=grigio:2
+commissario ufficiale cappello=elmetto:grigio:14 sopra=giacca:blu:5:fasce:arancio:13 sotto=pantaloni:blu:5:fasce:arancio:13
+barriera transenna transenna gomme
+roba striscione cassette bidone faro@notte
+mezzo taxi 5
+mezzo tv 2
+mezzo corriera 2
+mezzo gelati 1
+animale piccione 8 5 12 giorno
+animale corvo 3 2 4
+animale cane 4 1 2
+animale gatto 5 1 2
+stormo piccione 3 5 9 giorno
+stormo corvo 2 3 6
+cielo dirigibile 1
+cielo aereo 1
+cielo elicottero 1
+suono citta 0.7
+suono uccelli 0.2

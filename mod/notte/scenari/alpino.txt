@@ -1,0 +1,16 @@
+# Notte fra i monti. Ogni rampa va dal buio alla luce; ciò che non si scrive resta com'è nel gioco.
+nome notte fra i monti
+cielo #02030a #060c20 #101e3e #24405e #587892
+prato #060e18 #10202e #223c4c #40606c #809ca4
+suolo #0a0c16 #1c2032 #383f56 #606a82 #a0a8ba
+chioma #03080e #08161e #142c34 #2a4a50 #5c7e80
+roccia #0a0f20 #202a46 #48587a #8496b4 #d8e4f4
+acqua #020614 #08182e #163a5a #3a6e90 #90bcd0
+# da dove viene la luce: est, altezza, nord
+sole 0.46 0.62 0.52
+ambiente 0.27
+diretta 0.46
+visibilita 1500
+nubi 0.2
+stelle 1.0
+astro luna

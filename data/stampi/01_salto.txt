@@ -1,0 +1,9 @@
+# Tre celle di rincorsa, una rampa, un vuoto di una cella, una rampa per atterrare.
+stampo Salto con rincorsa
+misure 1 7
+pezzo 04 0 0
+pezzo 04 0 1
+pezzo 04 0 2
+pezzo 26 0 3
+pezzo 27 0 5
+pezzo 04 0 6

@@ -1,0 +1,157 @@
+categoria carrozzeria | Carrozzeria | goccia | righe | arancio
+
+serie vestite
+conta vestite/auto:*
+gradi 1 4 8 11
+nomi Prima mano | Mezzo garage | Atelier | Collezione completa
+dice Vesti {n} auto diverse.
+uno Vesti un'auto a modo tuo.
+icone barattolo | appendiabiti ; auto:LANC_lato 0 8 *0.6 | appendiabiti ; auto:FGTO_lato 0 8 *0.6 ; stella 9 -9 *0.4 | appendiabiti:oro ; auto:P962_lato 0 8 *0.6 ; serto 0 0 *0.95
+
+serie livree
+conta livree/livrea:*
+gradi 1 8 25 50
+nomi Nastro e giornale | Decoratore | Mano ferma | Enciclopedia dei disegni
+dice Metti addosso {n} livree diverse.
+uno Metti addosso una livrea.
+icone pennello | auto:PC04_muso 0 3 *0.6 ; pennello 7 -7 *0.6 | campionario | libri ; pennello:blu 6 -7 *0.7
+
+serie finiture
+conta finiture/finitura:*
+gradi 1 2 4 6
+nomi Non solo lucida | Perla o metallo | Maestro di forno | Tutte le facce della luce
+dice Prova {n} finiture diverse della vernice.
+uno Prova una finitura della vernice diversa da quella lucida.
+icone bomboletta | gemma ; barattolo:viola 6 7 *0.5 | spruzzatore 4 2 *0.85 ; spruzzo 5 2 *0.85 | sfera_cristallo ; spruzzo:magenta 10 6 *0.6 ; spruzzo:ciano 30 6 *0.6 ~
+
+serie cerchi
+conta cerchi/cerchi:*
+gradi 1 8 20 45
+nomi Scarpe nuove | Vetrina del gommista | Le razze le conto a occhio | Il signore degli anelli
+dice Monta {n} cerchi diversi.
+uno Monta un cerchio diverso da quello di serie.
+icone cerchio_razze | cerchio_razze -5 -4 *0.7 ; cerchio_rete 6 5 *0.7 | cerchio_rete ; occhio 0 0 *0.4 | cerchio_rete:oro 0 2 *0.9 ; corona 0 -12 *0.5
+
+serie numeri
+conta numeri/numero:*
+gradi 1 5 15 40
+nomi Iscritto | Ne ho provati un po' | Tombola | Elenco telefonico
+dice Prova {n} numeri diversi sulle portiere.
+uno Dai un numero alla tua auto.
+icone tabella | tabella:1 -6 -5 *0.65 ; tabella:27 6 5 *0.65 | tabella:13 -7 -6 *0.55 ; tabella:99 7 -6 *0.55 ; tabella:27 0 7 *0.6 | telefono ; tabella 9 8 *0.45
+
+serie pronte
+conta pronte/pronta:*
+gradi 1 10 25 45
+nomi Pronto moda | Cambio di guardaroba | Sfilata | Tutto il campionario
+dice Indossa {n} vesti pronte diverse.
+uno Indossa una veste pronta.
+icone appendiabiti ; stella 0 5 *0.6 | appendiabiti 0 -6 *0.7 ; appendiabiti:rosso 0 1 *0.7 ; appendiabiti:blu 0 8 *0.7 | auto:VETT_muso 0 4 *0.6 ; flash 8 -9 *0.5 ; flash -8 -9 *0.4 | campionario ; coccarda 8 8 *0.5
+
+serie vesti
+conta vesti_salvate/veste:*
+gradi 1 5 15 40
+nomi Questa la tengo | Guardaroba | Stilista | Casa di moda
+dice Salva {n} vesti tue.
+uno Salva una veste tua.
+icone cuore 0 1 *0.8 ; pennello 6 -6 *0.6 | scaffale ; barattolo 0 -1 *0.35 | matita -4 0 *0.8 ; auto:COUN_lato 3 8 *0.6 | forbici 0 -2 *0.8 ; corona:oro 8 -10 *0.45 ; campionario -6 8 *0.4
+
+serie sorprese
+conta a_sorpresa
+gradi 1 20 100 400
+nomi Bendato | Lancio di dadi | Il caso ha gusto | Astrattismo
+dice Chiedi {n} vesti a sorpresa.
+uno Chiedi una veste a sorpresa.
+icone punto_domanda ; pennello 7 5 *0.6 | barattolo 0 2 *0.8 ; punto_domanda 0 4 *0.4 | trottola | cornice ; spruzzo:rosso 14 -1 *0.7 ; spruzzo:blu 20 7 *0.7 ; spruzzo:giallo 22 4 *0.6
+
+serie corse_vestite
+conta corse_vestite
+gradi 5 50 200 800
+nomi In passerella | Si riconosce da lontano | I tuoi colori | Una leggenda, vista da dietro
+dice Parti per {n} corse con un'auto vestita da te.
+icone ^asfalto ; auto:AUDI_lato 0 2 *0.8 ; spruzzo:giallo 32 0 *0.6 | binocolo ; tabella:27 8 8 *0.4 | bandiere ; barattolo:blu 0 7 *0.5 | ^asfalto ; auto:JAGU_coda 0 2 *0.75 ; serto 0 0 *0.9
+
+serie accessori
+conta accessoriate/auto:*
+gradi 1 3 7 11
+nomi Optional | Lista della spesa | Tutto compreso | Allestimento speciale
+dice Monta un accessorio suo a {n} auto.
+uno Monta a un'auto un accessorio fatto per lei.
+icone cacciavite ; specchietto 6 5 *0.6 | taccuino ; faro 7 6 *0.5 | scatola_attrezzi 0 5 *0.8 ; ala 0 -8 *0.6 | auto:LM02_lato 0 3 *0.8 ; faro -4 -9 *0.4 ; faro 5 -9 *0.4
+
+impresa tinta_tua
+metallo bronzo
+se @tinte_proprie >= 1
+nome Questo colore non esiste
+dice Fai una tinta che la casa non ha a catalogo.
+icona tavolozza
+
+impresa targa_tua
+metallo bronzo
+se @targhe >= 1
+nome Immatricolata
+dice Scrivi la targa della tua auto.
+icona targa ; matita 8 -8 *0.6
+
+impresa scritta_tua
+metallo bronzo
+se @scritte >= 1
+nome Spazio pubblicitario
+dice Scrivi qualcosa sulla carrozzeria.
+icona scritta_fianco
+
+impresa da_capo
+metallo argento
+se @vestita_da_capo >= 1
+nome Da capo a piedi
+dice Vesti un'auto cambiando almeno quindici voci.
+icona spruzzatore 5 -3 *0.6 ; auto:PC04_lato 0 8 *0.7
+
+impresa completa
+metallo argento
+se @completa >= 1
+nome Il catalogo intero
+dice Monta insieme tutti gli accessori di un'auto.
+icona libro ; ala 0 -9 *0.5 ; faro 8 8 *0.4
+
+impresa numero_uno
+metallo argento
+se numero_porta = 1 e primato = 1
+nome Il numero uno
+dice Fai un primato col numero 1 sulle portiere.
+icona tabella:1 0 2 *0.9 ; corona 0 -12 *0.5
+
+impresa tredici
+metallo oro
+se numero_porta = 13 e arrivo = 1 e intatta = 1 e salti >= 3
+nome Non sono superstizioso
+dice Col 13 sulle portiere finisci una corsa senza un graffio, dopo almeno tre salti.
+icona gatto_nero 0 3 *0.75 ; tabella:13 7 -8 *0.5
+
+impresa ventisette
+metallo argento
+se numero_porta = 27 e vinta = 1
+nome Febbre
+dice Batti un avversario col 27 sulle portiere.
+icona termometro -6 0 *0.9 ; tabella:27 5 3 *0.65
+
+impresa stile
+metallo oro
+se vestita = 1 e pilota = SV e vinta = 1
+nome Vince chi ha stile
+dice Batti Skid Vicious con un'auto vestita da te.
+icona ritratto:SV_cupo 0 -2 ; pennello 9 9 *0.5
+
+impresa infangata
+metallo argento
+se vestita = 1 e arrivo = 1 e terra >= 1500 e bagnato >= 1500
+nome Appena lavata
+dice Finisci una corsa sotto l'acqua, con un chilometro e mezzo di sterrato, su un'auto vestita da te.
+icona ^terra ; auto:LANC_lato 0 0 *0.8 ; goccia 9 -9 *0.4 ; spruzzo:marrone 26 8 *0.7
+
+impresa ritocco
+metallo argento
+se vestita = 1 e arrivo = 1 e carrozzeria <= 50
+nome Da rifare tutta
+dice Arriva in fondo con metà carrozzeria da buttare, su un'auto vestita da te.
+icona scocca_nuda ; barattolo 8 8 *0.45

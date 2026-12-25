@@ -1,0 +1,48 @@
+# 911 (964): cinque quadranti in fila sotto un arco, plancia verticale, chiave a sinistra
+curve 0.9
+gemello solido tessuto GRIGIO 3.4 8 0 -30 -30 158 -30 158 16 138 16 82 16 72 69 19 377 14 412 46 418 -30 418
+gemello filo GRIGIO 5 2 158 16 138 16 82 16 72 69 19 377 14 412 46 418
+solido tessuto GRIGIO 4 6 0 -30 -30 990 -30 990 15 -30 15
+gemello solido tessuto GRIGIO 5 8 16 150 -20 372 -20 368 25 158 25
+specchio 394 20 172 32
+# il bordo alto con la feritoia dello sbrinatore, poi l'arco degli strumenti
+solido pelle GRIGIO 3.4 18 0 -30 404 200 396 480 392 760 396 990 404 990 580 -30 580
+gemello incavo plastica GRIGIO 1 2 2 30 403 196 401 196 406 30 408
+solido pelle GRIGIO 4.6 24 0 190 580 204 440 232 392 310 368 480 362 650 368 728 392 756 440 770 580
+cucitura GRIGIO 8 216 440 242 400 314 377 480 371 646 377 718 400 744 440
+incavo plastica GRIGIO 1.2 9 0 220 580 230 444 254 404 326 383 480 377 634 383 706 404 730 444 740 580
+# la fascia piatta con comandi e bocchette
+gemello solido pelle BLU 2.4 7 10 -20 430 120 426 216 428 208 478 -20 478
+gemello solido pelle BLU 2.2 6 6 -20 482 208 482 200 590 -20 590
+gemello cucitura BLU 7 -10 490 200 490
+gemello filo GRIGIO 11 1 -20 480 206 479
+bocchetta GRIGIO 3 24 436 86 24 1
+bocchetta GRIGIO 3 850 436 86 24 1
+serratura 168 448
+manopola GRIGIO 3.6 136 448 9 20
+autoradio cassetta 30 490
+manopola GRIGIO 3.6 212 512 8 -30
+strumenti nera
+quadrante benzina 286 452 34 0 1 0.5 99 -120 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 F
+quadrante olio_t 372 440 40 40 160 20 140 -125 125 GRIGIO 0.8 GRIGIO 14 ROSSO 10 olio
+quadrante giri 480 434 52 0 8000 1000 6800 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 x1000
+quadrante kmh 588 440 42 0 300 50 999 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 km/h
+orologio lancette 674 452 33
+spia olio 424 490 ROSSO
+spia batteria 440 490 ROSSO
+spia freno 456 490 ROSSO
+spia abs 504 490 ARANCIO
+spia riserva 520 490 ARANCIO
+spia slitta 536 490 ARANCIO
+cambio cuffia GRIGIO 3
+leva 838 498 0 GRIGIO GRIGIO
+volante 480 532 170 14 4 GRIGIO 2.8 pelle ARANCIO 10
+mozzo imbottito 46 GRIGIO 3.2
+razze pelle 17 76 -76 128 -128
+bordo 366
+pilota pelle GRIGIO 3 GRIGIO 9 LEGNO 5.6 GRIGIO 5
+fianco stradale BLU 2.6 GRIGIO 4.6 -0.29 0.18 0.72 -0.24 1
+interno pelle pelle tessuto GRIGIO 4 BLU 9 costine
+portiera alzavetri altoparlante tasca
+luce GRIGIO 13
+tergi 2

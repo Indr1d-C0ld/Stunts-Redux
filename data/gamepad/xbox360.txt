@@ -1,0 +1,14 @@
+# Levette dure e zona morta larga: quella consigliata da Microsoft è 0,24, qui si parte più bassi perché lo sterzo la sente.
+nome Xbox 360
+famiglia xbox
+riconosce 045e:028e
+riconosce 045e:028f
+riconosce 045e:0291
+riconosce 045e:0719
+riconosce 045e:02a1
+schema classico
+sterzo 0.14 0.97 0.55
+gas 0.08 0.98 0
+freno 0.08 0.98 0.25
+prontezza 9
+vibra 0.8 0.5 0.8 0.7 1

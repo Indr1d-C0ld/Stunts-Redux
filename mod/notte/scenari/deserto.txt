@@ -1,0 +1,16 @@
+# Notte nel deserto. Ogni rampa va dal buio alla luce; ciò che non si scrive resta com'è nel gioco.
+nome notte nel deserto
+cielo #01030a #040b1e #0a1838 #162c54 #3e5c84
+prato #0a0c18 #1a1e34 #333a56 #5a627c #98a0b0
+suolo #080a16 #181a2e #303450 #565c78 #929ab0
+chioma #040a14 #0a1a26 #18303c #324e58 #6c8a8c
+roccia #0a0818 #1e1834 #3a3256 #625c7e #9a98b0
+acqua #020814 #06182e #123654 #34688c #88b8d0
+# da dove viene la luce: est, altezza, nord
+sole 0.42 0.72 -0.40
+ambiente 0.27
+diretta 0.46
+visibilita 1500
+nubi 0.25
+stelle 1.0
+astro luna

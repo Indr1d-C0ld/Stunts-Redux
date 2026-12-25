@@ -1,0 +1,9 @@
+# Due coppie di sbarramenti.
+stampo Slalom
+misure 1 6
+pezzo 04 0 0
+pezzo 73 0 1
+pezzo 04 0 2
+pezzo 04 0 3
+pezzo 73 0 4
+pezzo 04 0 5

@@ -1,0 +1,44 @@
+# Bernie Rubber, avversario numero 1 di Stunts. Carattere e testi sono nostri; le velocità sono la tabella dell'originale.
+
+[identita]
+id = "BR"
+numero = 1
+nome = "Bernie Rubber"
+soprannome = "L'apprendista"
+eta = 23
+esperienza = "2 anni"
+forte = "la buona volontà"
+debole = "tutto il resto"
+profilo = ["Vorrebbe fare lo stuntman, ma ha ancora paura del gas.", "Alza il piede in curva e a volte sbaglia i conti."]
+colori = ["giallo", "verde"]          # il secondo si usa se il giocatore ha già il primo
+
+[originale]                        # velocità bersaglio in miglia orarie, dalla risorsa "sped" del file OPP1.PRE
+rettilineo = [120, 75, 50]     # asfalto, terra, ghiaccio
+curva_stretta = [40, 30, 20]
+curva_larga = [60, 40, 20]
+parabolica = 90
+rampa = 115
+slalom = 20
+chiocciola = 30
+chicane = 70
+giro_della_morte = 80
+tubo = 50                          # anche l'avvitamento
+
+[guida]                            # la parte nuova: come usa la stessa fisica del giocatore
+margine = 0.80                     # quota di aderenza che osa chiedere alle gomme
+costanza = 0.35                    # 1: ogni curva uguale alla precedente; più bassa: stime sbagliate e linee sporche
+reazione = 0.55                    # s, dal verde al gas
+corpo_a_corpo = 0.00               # 0 gira al largo, 1 si appoggia
+difesa = 0.00                      # quanto copre la linea a chi lo insegue
+
+[veste]                            # la sua livrea, su qualunque auto corra: le stesse voci del garage (docs/MOD.md, "Le vesti")
+voci = "livrea=scacchi seconda=nero terza=bianco numero=1 tabella=quadra casco=giallo casco_fascia=verde tuta=verde"
+
+[voci]
+via = ["Piano, ho appena fatto il pieno.", "Mi ricordi qual è il freno?"]
+sorpassa = ["Sono davanti? Davvero?", "Scusa, non volevo."]
+superato = ["Vai pure, io guardo come fai.", "Ecco, lo sapevo."]
+contatto = ["Scusa! Era il mio parafango?", "L'assicurazione è scaduta."]
+incidente = ["Si può rimettere la ruota?", "Questa curva ieri non c'era."]
+vince = ["Ho vinto io? Controllate il cronometro.", "Mamma non ci crederà."]
+perde = ["Però sono arrivato fino in fondo.", "La prossima volta tolgo il freno a mano."]

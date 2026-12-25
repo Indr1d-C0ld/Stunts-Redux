@@ -1,0 +1,18 @@
+titolo Otto Volanti
+motto Otto tappe, otto auto, il tempo che capita. Non si può essere bravi con una macchina sola: qui le tocca guidare tutte, anche quelle che non si sopportano.
+icona globo ; volante 0 2 *0.6
+livello 4
+auto tutte
+rivali uguali
+assetto libero
+ripartenze 5
+punti 10 7 5 4 3 2 1
+pulita 1
+tappa PRIMO_GIRO sorpresa auto=VETT
+tappa STRADA_BIANCA sorpresa auto=LANC
+tappa CENTRO_STORICO sorpresa auto=ANSX
+tappa PISTA_DEI_CARRI sorpresa auto=LM02
+tappa ANELLO_VELOCE sorpresa auto=P962
+tappa PONTI_DI_NEVE sorpresa auto=AUDI
+tappa GRAN_CORNICHE sorpresa auto=FGTO
+tappa TRE_CORONE sorpresa auto=PMIN

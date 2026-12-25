@@ -1,0 +1,14 @@
+# I grilletti ZL e ZR sono interruttori: gas e freno salgono a tempo, come con la tastiera. Chi vuole dosarli usa lo schema levette.
+nome Nintendo Switch Pro
+famiglia nintendo
+note ZL e ZR non si dosano: per gas e freno graduali prova lo schema levette.
+riconosce 057e:2009
+riconosce 057e:200e
+schema classico
+sterzo 0.11 0.93 0.50
+gas 0.10 0.95 0
+freno 0.10 0.95 0.25
+prontezza 9
+vibra 0.8 0.4 0.8 0.7 1
+grilletti scatto
+conferma est

@@ -1,0 +1,10 @@
+# Quattro celle per prendere velocità, poi la strada gira su se stessa.
+stampo Avvitamento
+misure 1 8
+pezzo 04 0 0
+pezzo 04 0 1
+pezzo 04 0 2
+pezzo 04 0 3
+pezzo 55 0 5
+pezzo 04 0 6
+pezzo 04 0 7

@@ -1,0 +1,47 @@
+# 962: cruscotto nero raggrinzito zeppo di strumenti, contagiri al centro, pannello dei salvamotori, tubi a vista
+curve 0.7
+gemello solido crespo GRIGIO 2.6 8 0 -30 -30 230 -30 230 14 210 14 166 14 149 53 18 375 8 400 32 406 -30 406
+gemello tubo vernice CEMENTO 11 10 184 -20 22 400
+gemello tubo tessuto BLU 5 13 132 104 84 224
+solido crespo GRIGIO 3 6 0 -30 -30 990 -30 990 14 -30 14
+specchio 660 40 120 30
+solido crespo GRIGIO 2.8 16 0 -30 424 130 412 226 392 310 376 480 371 650 376 734 392 830 412 990 424 990 590 -30 590
+solido crespo GRIGIO 3.8 10 0 232 590 240 420 262 388 370 381 480 379 590 381 698 388 720 420 728 590
+gemello solido alluminio GRIGIO 8 4 4 24 442 218 434 218 590 24 590
+vite 34 452 208 444 752 444 926 452 256 398 704 398 262 470 698 470
+bottone ROSSO 8 38 462 20 24
+nastro ROSSO 7 48 492 FUOCO
+levetta 80 476 1
+levetta 104 476 1
+levetta 128 476 0
+levetta 152 476 1
+bottone ARANCIO 9 176 462 20 24
+nastro ARANCIO 9 186 492 POMPA
+nastro GRIGIO 2 92 492 ACC
+nastro GRIGIO 2 140 492 FARI
+interruttori 44 512 7 24
+interruttori 44 530 7 24
+manopola ROSSO 7 908 512 15 40
+nastro ROSSO 7 908 482 BAR
+strumenti incassata
+quadrante giri 480 440 50 0 10000 1000 8200 -150 120 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 x1000
+strumenti nera
+quadrante benzina 378 416 24 0 1 0.5 99 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 F
+quadrante olio_p 582 416 24 0 8 2 99 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 OLIO
+quadrante testa 312 424 24 50 300 50 260 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 TESTE
+quadrante olio_t 648 424 24 40 160 40 140 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 T.O
+quadrante kmh 782 486 28 0 400 100 999 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 km/h
+quadrante turbo 848 486 28 0 1 0.25 0.95 -130 130 GRIGIO 0.8 GRIGIO 14 ARANCIO 13 BAR
+spia olio 420 482 ROSSO
+spia batteria 420 494 ROSSO
+spia cambiata 540 482 ROSSO
+spia riserva 540 494 ARANCIO
+volante 480 530 156 13 3 GRIGIO 2.4 camoscio ARANCIO 10
+mozzo nudo 38 GRIGIO 3
+razze nere 17 90 -90 180
+bordo 376
+pilota corsa GRIGIO 4 ARANCIO 9.5 BLU 5.4 ARANCIO 10
+fianco corsa GRIGIO 4 GRIGIO 7 -0.19 0.13 0.86 -0.20 0
+interno crespo alluminio crespo GRIGIO 3 GRIGIO 8 corsa
+luce GRIGIO 11
+tergi 1

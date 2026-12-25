@@ -1,0 +1,84 @@
+# Ferrari GTO 1984 (288)
+sbalzo 0.94
+occhi 2.02 0.98 -0.37
+gomme 0.235 0.285
+cerchio stella 5 12.2 0.213 0.213
+incavo 0.055 0.105
+spigolo 34
+tondo 0.62 0.45
+interno NERO PELLE
+targa MO-288
+alto 0:0.545 0.05:0.570 0.45:0.645 0.9:0.715 1.30:0.785 1.30:0.785 1.98:1.085 2.20:1.12 2.55:1.11 2.55:1.11 2.80:1.03 3.2:0.945 3.75:0.90 4.0:0.905 4.18:0.955 4.29:0.985
+cintura 0:0.525 0.05:0.545 0.5:0.625 0.9:0.69 1.3:0.745 2.2:0.795 3.0:0.84 3.39:0.865 3.8:0.855 4.1:0.875 4.29:0.93
+fianco 0:0.38 0.9:0.46 2.0:0.47 3.3:0.53 4.29:0.56
+fondo 0:0.155 0.3:0.140 3.5:0.15 4.29:0.27
+largo 0:0.83 0.12:0.855 0.5:0.885 0.94:0.890 1.5:0.875 2.3:0.875 3.0:0.905 3.39:0.910 4.0:0.895 4.29:0.86
+largo_cintura 0:0.79 0.12:0.81 0.94:0.82 1.5:0.80 2.4:0.80 3.0:0.84 3.39:0.85 4.29:0.79
+largo_tetto 0:0.5 1.3:0.68 2.0:0.54 2.55:0.52 3.1:0.60 4.29:0.72
+spalla 0.30:0 0.60:0.045 0.94:0.075 1.25:0.030 1.45:0 2.8:0 3.1:0.035 3.40:0.050 3.8:0.020 4.05:0
+muso_tondo 0.24 0.80 2.3
+muso_profilo 0.12:0.02 0.20:0 0.30:0.04 0.42:0.06 0.52:0.03 0.545:0 0.60:0.03
+coda_tondo 0.08 0.70 3
+coda_profilo 0.25:0.16 0.36:0.03 0.42:0 0.78:0
+parafanghi 0.045 0.045 0.20
+# vetri
+sopra VETRO 1.34 0 1.34 0.65 1.96 0.50 1.96 0
+riga_sopra NERO 0.02 1.31 0 1.31 0.70 2.0 0.53
+riga_sopra NERO 0.018 1.38 0.02 1.56 0.36
+sopra VETRO 2.60 0 2.60 0.40 2.78 0.42 2.78 0
+lato VETRO 1.52 0.80 2.04 1.03 2.44 1.035 2.42 0.83
+riga_lato NERO 0.012 1.80 0.80 1.80 0.92
+lato VETRO 2.50 0.84 2.50 1.03 2.60 1.005 2.84 0.87
+# cofano: fari a scomparsa, sfoghi del radiatore; dietro, la griglia del motore e i due sfoghi
+riga_sopra NERO 0.011 0.22 0.34 0.22 0.66 0.44 0.70 0.46 0.36 0.22 0.34
+riga_sopra NERO 0.011 0.52 0 0.52 0.72
+sopra NERO 0.66 0.06 1.02 0.36
+sopra LAMELLE 0.68 0.08 1.00 0.34
+sopra GIALLO 0.09 0 0.13 0.018
+sopra LAMELLE 2.95 0 3.62 0.40
+riga_sopra NERO 0.011 2.86 0 2.86 0.58 3.80 0.62 3.86 0
+sopra NERO 3.10 0.46 3.40 0.56
+riga_sopra NERO 0.011 1.24 0 1.26 0.68
+# il fianco: la porta scavata che finisce nella presa, le tre branchie dietro
+riga_lato NERO 0.011 1.50 0.785 1.46 0.50 1.54 0.28 2.42 0.27 2.50 0.42 2.50 0.80
+lato SCURA 1.86 0.655 2.58 0.735 2.58 0.560 2.30 0.590
+lato NERO 2.58 0.545 2.58 0.745 2.80 0.755 2.88 0.700 2.80 0.560
+lato NERO 2.30 0.755 2.42 0.775
+riga_lato NERO 0.020 3.84 0.56 3.90 0.74
+riga_lato NERO 0.020 3.94 0.56 4.00 0.74
+riga_lato NERO 0.020 4.04 0.56 4.10 0.74
+lato GIALLO 1.36 0.60 1.42 0.68
+lato NERO 1.28 0.60 1.30 0.68
+riga_lato NERO 0.016 0.06 0.415 0.58 0.415
+riga_lato NERO 0.016 1.32 0.415 2.96 0.415
+riga_lato NERO 0.016 3.84 0.440 4.29 0.440
+lato FRECCIA 0.34 0.475 0.40 0.510
+lato NERO 1.30 0.13 2.96 0.175
+# la bocca nera sotto lo spigolo, coi quattro fari
+muso NERO 0 0.400 0.84 0.530
+muso GRIGLIA 0.02 0.410 0.44 0.520
+muso FARO 0.47 0.412 0.62 0.518
+muso FARO 0.64 0.412 0.74 0.518
+muso FRECCIA 0.755 0.412 0.83 0.518
+muso NERO 0 0.195 0.46 0.270
+muso SCURA 0.54 0.205 0.72 0.265
+muso ARGENTO 0 0.440 0.05 0.490
+# la coda: griglia, quattro fanali tondi, paraurti nero, quattro scarichi
+coda NERO 0 0.560 0.82 0.815
+coda GRIGLIA 0 0.570 0.38 0.805
+disco FRECCIA NERO 4.290 0.690 0.685 0.074 -1 0 0 0.014
+disco STOP NERO 4.290 0.690 0.500 0.074 -1 0 0 0.014
+coda NERO 0 0.0 0.88 0.440
+riga_coda SCURA 0.014 0 0.445 0.88 0.445
+targa_coda 0.505 0.24
+scarico CROMO 4.02 4.24 0.300 0.24 0.040
+scarico CROMO 4.02 4.24 0.300 0.34 0.040
+# i profili dell'Evoluzione: ala fra due pinne, labbro e sfoghi dell'aria
+[evoluzione=1] prisma VERNICE 0.84 0.87 3.70 0.80 3.92 1.13 4.34 1.15 4.30 0.80
+[evoluzione=1] prisma VERNICE -0.85 0.85 4.00 1.10 4.00 1.135 4.32 1.16 4.32 1.12
+[evoluzione=1] prisma NERO -0.88 0.88 -0.07 0.10 -0.07 0.125 0.18 0.16 0.18 0.11
+[evoluzione=1] prisma NERO 0.86 0.99 0.30 0.30 0.30 0.33 0.50 0.40 0.50 0.36
+# gli specchi alti sui loro steli
+sfera VERNICE 1.56 0.985 0.905 0.090 0.055 0.070 4
+prisma VERNICE 0.80 0.835 1.50 0.77 1.54 0.95 1.60 0.95 1.58 0.77
+prisma VERNICE 0.82 0.90 1.54 0.935 1.54 0.955 1.60 0.955 1.60 0.935

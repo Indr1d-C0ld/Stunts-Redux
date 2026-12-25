@@ -1,0 +1,35 @@
+# IndyCar: guscio stretto di carbonio, parabrezza basso, contagiri a 14000, volante piccolo scamosciato. Ricostruita: descrizioni non se ne trovano
+curve 0.9
+gemello solido vernice BLU 7 14 30 -30 590 -30 508 120 474 232 458 262 590
+gemello filo CEMENTO 13 3 -30 515 120 481 230 465
+solido carbonio GRIGIO 3 20 0 184 590 210 480 262 420 336 374 410 358 480 355 550 358 624 374 698 420 750 480 776 590
+solido vernice VETRO 7 4 0 300 396 350 354 420 342 480 340 540 342 610 354 660 396 642 396 594 366 540 354 480 352 420 354 366 366 318 396
+filo GRIGIO 13 1 302 394 350 354 420 342 480 340 540 342 610 354 658 394
+solido alluminio GRIGIO 5 6 0 304 590 316 440 344 390 410 367 480 364 550 367 616 390 644 440 656 590
+incavo crespo GRIGIO 1 6 0 314 590 326 444 354 398 416 377 480 374 544 377 606 398 634 444 646 590
+vite 346 402 614 402 322 480 638 480
+barra led 413 372 10
+strumenti nera
+quadrante giri 480 424 42 0 14000 2000 11500 -150 120 GRIGIO 0.8 GRIGIO 14 ROSSO 10 x1000
+quadrante turbo 402 418 22 0 1 0.25 0.95 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 BAR
+quadrante olio_p 558 418 22 0 8 2 99 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 OLIO
+quadrante acqua 358 462 19 40 130 30 110 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 H2O
+quadrante olio_t 602 462 19 40 160 40 140 -130 130 GRIGIO 0.8 GRIGIO 14 ROSSO 10 T.O
+digitale marcia 698 474 ARANCIO 12
+spia olio 268 452 ROSSO
+spia acqua 692 452 ARANCIO
+levetta 250 498 1
+nastro ROSSO 7 250 514 FUOCO
+levetta 284 474 1
+nastro GRIGIO 2 284 490 ACC
+manopola ROSSO 7 712 508 12 30
+nastro ROSSO 7 712 524 BAR
+volante 480 556 120 13 3 GRIGIO 2.6 corsa ROSSO 8
+mozzo nudo 34 GRIGIO 3
+razze nere 18 90 -90 180
+bordo 372
+pilota corsa GRIGIO 4.2 ROSSO 8 ROSSO 6.6 CEMENTO 12
+fianco aperto BLU 6 GRIGIO 12 -0.17 0 0.9 -0.3 0
+interno vernice carbonio carbonio GRIGIO 3 GRIGIO 8 corsa
+luce ROSSO 9
+tergi 0
