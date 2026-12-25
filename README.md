@@ -8,7 +8,11 @@
 
 Il gioco è completo così com'è: **non serve il gioco originale** e non ne contiene i file.
 
-[Scaricare](#scaricare) · [Giocare](#giocare) · [Le piste](#le-piste) · [Campionato](#campionato-e-classifiche) · [La fisica](#come-si-muove-lauto) · [Le auto](#le-auto) · [Le mod](#le-mod) · [Compilare](#compilare) · [**English**](#english)
+**Per cominciare:** [Scaricare](#scaricare) · [Giocare](#giocare) · [Il gamepad](#il-gamepad) · [**English**](#english)
+
+**Il gioco:** [Le piste](#le-piste) · [Il cantiere](#il-cantiere-costruire-piste) · [Gli avversari](#gli-avversari) · [Campionato e classifiche](#campionato-e-classifiche) · [Le auto](#le-auto) · [La fisica](#come-si-muove-lauto) · [L'assetto](#lassetto) · [La carrozzeria](#la-carrozzeria-vestire-lauto) · [Gli interni](#gli-interni) · [I danni](#i-danni) · [Ora e tempo](#ora-e-tempo) · [Attorno alla pista](#la-vita-attorno-alla-pista) · [Replay e fantasma](#replay-e-fantasma) · [Registro e obiettivi](#registro-statistiche-e-obiettivi)
+
+**Per chi ci mette le mani:** [Le mod](#le-mod) · [Compilare](#compilare) · [Cartelle](#cartelle) · [Prove](#prove) · [File originali](#file-originali) · [Licenza](#licenza)
 
 | | |
 |---|---|
@@ -45,6 +49,21 @@ sudo apt install ./stunts-redux_1.0.0_amd64.deb
 `SHA256SUMS.txt` contiene le impronte dei tre file. `stunts.exe` non ha una firma digitale: la prima volta Windows può mostrare l'avviso di SmartScreen.
 
 Primati, replay, piste, assetti e mod di chi gioca stanno in una cartella a parte, che disinstallare non tocca: `%APPDATA%\melchior\stunts` su Windows, `~/.local/share/melchior/stunts` su Linux.
+
+### Che cosa serve
+
+- Un computer a 64 bit con Windows 10 (1903 o successivo), Windows 11, Debian 13 o un altro Linux recente. Il disegno lo fa tutto il processore: non serve una scheda grafica particolare.
+- Circa 25 MB di disco, più replay e registro. Nessuna connessione: il gioco non usa la rete.
+- Tastiera, oppure un gamepad. Il mouse serve nel cantiere.
+
+### Limiti noti
+
+- La versione per Windows supera le stesse prove di quella per Linux, ma finora solo con Wine: su un Windows vero non è ancora stata provata.
+- La difficoltà degli otto campionati sulle piste comprese è stimata facendoli correre agli avversari, non giocandoli.
+- Non c'è musica: si sentono motori, gomme, vento, urti e pubblico.
+- Il gioco parte in italiano: l'inglese si accende dalla schermata *Mod*, e resta acceso.
+
+Se qualcosa non va: [segnalazioni](https://github.com/Indr1d-C0ld/Stunts-Redux/issues). La presentazione è nel [diario di Balthasar](https://timrouter.dns.army/?post=225); gli altri nostri giochi sono su [Scenario 12](https://timrouter.dns.army/scenario12/).
 
 ## Giocare
 
@@ -171,6 +190,28 @@ In gara: distacco sempre visibile, frecce ai lati quando l'altra auto è accanto
 
 Questi vanno dalla Coppa d'Esordio in quattro tappe alla Grande Stagione in quaranta: la marcia delle LM002, le integrali fra pioggia, neve e sabbia, i prototipi di notte, undici auto in undici tappe, le cinque piste Hell con una sola ripartenza.
 
+| Campionato | Livello | Tappe | Auto | Ripartenze | Piste |
+|---|---|---|---|---|---|
+| Primi Chilometri | ●○○○○○ | 4 | tutte | libere | comprese |
+| Coppa della Riviera | ●●○○○○ | 5 | COUN, FGTO, PC04, ANSX, VETT | 5 | comprese |
+| Fuori dall'Asfalto | ●●●○○○ | 5 | AUDI, LANC, LM02 | 5 | comprese |
+| I Nottambuli | ●●●○○○ | 6 | tutte | 4 | comprese |
+| Il Gran Baraccone | ●●●●○○ | 6 | tutte | 6 | comprese |
+| Otto Volanti | ●●●●○○ | 8 | tutte | 5 | comprese |
+| Fine Corsa | ●●●●●○ | 6 | P962, JAGU, PMIN | 2 | comprese |
+| Il Giro Completo | ●●●●●● | 16 | tutte | 10 | comprese |
+| Coppa d'Esordio | ●○○○○○ | 4 | tutte | libere | del 1990 |
+| La Marcia degli Elefanti | ●●○○○○ | 5 | LM02 | libere | del 1990 |
+| Trofeo Gran Turismo | ●●○○○○ | 7 | COUN, FGTO, PC04, ANSX, VETT | 5 | del 1990 |
+| Coppa delle Quattro Ruote | ●●●○○○ | 7 | AUDI, LANC, LM02 | 5 | del 1990 |
+| Circo Volante | ●●●●○○ | 7 | tutte | 6 | del 1990 |
+| Il Trofeo dell'Ombrello | ●●●●○○ | 7 | tutte | 4 | del 1990 |
+| Notti di Durata | ●●●●○○ | 6 | P962, JAGU | 3 | del 1990 |
+| Undici Volanti | ●●●●●○ | 11 | tutte | 5 | del 1990 |
+| Mondiale Monoposto | ●●●●●○ | 8 | PMIN | 3 | del 1990 |
+| La Grande Stagione | ●●●●●● | 40 | tutte | 20 | del 1990 |
+| Cinque Gironi | ●●●●●● | 5 | tutte | 1 | del 1990 |
+
 - **Si corre in sette, davvero.** Un avversario è accanto; gli altri cinque fanno la stessa tappa in disparte mentre si guida, con la stessa fisica. La posizione in gara è quella vera, punto per punto della strada. Nessun tempo è tirato a sorte.
 - **Fra una tappa e l'altra** si prova la pista, si cambia l'assetto dove è ammesso e si sceglie chi avere accanto. Le ripartenze possono essere contate.
 - **Il Giornale dello stuntman** racconta ogni tappa a partire da quello che è successo.
@@ -180,6 +221,7 @@ Questi vanno dalla Coppa d'Esordio in quattro tappe alla Grande Stagione in quar
 | | |
 |---|---|
 | ![La classifica di una pista](docs/immagini/classifica_pista.png) | ![La classifica del mondo](docs/immagini/classifica_generale.png) |
+| ![Le classifiche auto per auto](docs/immagini/classifica_auto.png) | ![L'albo d'oro](docs/immagini/campionato_albo.png) |
 
 Le **classifiche** mettono i propri tempi accanto a quelli dei sei avversari: per pista, per auto e in generale. I loro tempi sono 3762 corse guidate davvero, ogni pilota con ogni auto su ogni pista, comprese quelle del 1990.
 
@@ -261,6 +303,7 @@ Nel garage, con `V` (o Y sul gamepad), si apre la carrozzeria. L'auto vera sta s
 | | |
 |---|---|
 | ![Gli accessori della Delta](docs/immagini/carrozzeria_accessori.png) | ![Dentro: casco, volante, guanti](docs/immagini/carrozzeria_dentro.png) |
+| ![Le vesti: salvare, confrontare, copiare, portare su un'altra auto](docs/immagini/carrozzeria_altro.png) | ![Scegliere il disegno della livrea](docs/immagini/carrozzeria.png) |
 
 | Tasti nella carrozzeria | |
 |---|---|
@@ -305,6 +348,7 @@ Dalla scelta della pista o dell'avversario, tasto `C` (X sul Muta), oppure dalla
 | | |
 |---|---|
 | ![Pioggia di notte](docs/immagini/notte_pioggia.png) | ![Neve, Delta integrale](docs/immagini/neve.png) |
+| ![Di notte con la Porsche 962](docs/immagini/notte_962.png) | ![Guidare la 962 di giorno](docs/immagini/abitacolo_962.png) |
 | ![Temporale di notte, dall'abitacolo](docs/immagini/notte_abitacolo.png) | ![Dopo la pioggia, l'arcobaleno](docs/immagini/arcobaleno.png) |
 | ![Alba](docs/immagini/alba.png) | ![Tramonto](docs/immagini/tramonto.png) |
 | ![Nebbia](docs/immagini/nebbia.png) | ![Strisciate sull'asfalto](docs/immagini/strisciate.png) |
@@ -331,6 +375,10 @@ Attorno alle piste c'è gente, e non è la stessa dappertutto. Ogni scenario ha 
 Non tocca la guida: la corsa è identica bit per bit con e senza nessuno attorno, e i primati sono gli stessi. Dalla pausa si sceglie *Pubblico e animali: nessuno, pochi, tutti*.
 
 ![Il taccuino degli avvistamenti](docs/immagini/vita_taccuino.png)
+
+Per la vita attorno alla pista ci sono 58 obiettivi, con le loro icone:
+
+![Le icone degli obiettivi della vita attorno alla pista](docs/immagini/vita_obiettivi.png)
 
 Nel registro c'è il **taccuino**: 35 abitanti da avvistare, con la loro nota. Finché non si incontrano resta la sagoma. Ci sono 58 obiettivi in più, e le mod possono cambiare gli abitanti di ogni scenario. Dettagli: [docs/ricerca/11_vita_attorno_alla_pista.md](docs/ricerca/11_vita_attorno_alla_pista.md).
 
@@ -392,6 +440,8 @@ Come funziona e come sono state scelte le soglie: [docs/ricerca/08_registro_e_ob
 |---|---|
 | ![NSX colpita davanti e di fianco](docs/immagini/danni_nsx.png) | ![Rapporto dei danni della Countach](docs/immagini/danni_rapporto.png) |
 
+![Una Countach ridotta male, da quattro lati](docs/immagini/danni_countach.png)
+
 Ogni auto è divisa in parti, da 41 a 50: pannelli, vetri, luci e ali, organi meccanici, e per ogni ruota sospensione, freno, cerchio e gomma. Ogni pannello ha materiale e spessore, ogni organo un posto preciso nell'auto e una resistenza. Un urto schiaccia la struttura di tanto quanto serve ad assorbirne l'energia, e si rompe ciò che quello schiacciamento raggiunge. Così la 911 teme i tamponamenti, perché ha il motore a sbalzo; la Countach i colpi di fianco, dove ha i radiatori; la Sport quattro le testate.
 
 - **Si vede.** La lamiera si piega dove è stata colpita, la vetroresina si crepa e vola via, sotto compaiono telaio e motore, il parabrezza si incrina davanti agli occhi, il radiatore fuma.
@@ -403,7 +453,21 @@ Materiali, resistenze, fonti e misure: [docs/ricerca/03_danni.md](docs/ricerca/0
 
 ## Le auto
 
-Honda NSX, Audi Sport quattro, Lamborghini Countach 25° Anniversario, Ferrari 288 GTO, Jaguar XJR-9, Lancia Delta integrale, Lamborghini LM002, Porsche 962, Porsche 911 Carrera 4, March-Porsche Indy, Corvette ZR-1. Ognuna ha massa, motore, cambio, gomme, freni, aerodinamica, carrozzeria, abitacolo, suono, punti deboli e guanti del pilota suoi. I dati sono in `data/auto/*.toml`, con le fonti in [docs/ricerca/01_undici_auto.md](docs/ricerca/01_undici_auto.md).
+| Auto | | Motore | CV | 0-100 | 400 m | Massima | 100-0 | Tenuta |
+|---|---|---|---|---|---|---|---|---|
+| **Honda NSX 3.0 (Acura NSX)**, 1990 | `ANSX` | V6 90° 3.0 aspirato, 24 valvole VTEC | 274 | 6,3 s | 14,3 s | 277 km/h | 38 m | 0,91 g |
+| **Audi Sport quattro**, 1984 | `AUDI` | 5 cilindri in linea 2.1 turbo, 20 valvole | 306 | 5,4 s | 13,8 s | 253 km/h | 40 m | 0,87 g |
+| **Lamborghini Countach 25° Anniversario**, 1988 | `COUN` | V12 60° 5.2 aspirato, 48 valvole | 455 | 5,4 s | 13,4 s | 295 km/h | 40 m | 0,85 g |
+| **Ferrari GTO (288 GTO)**, 1984 | `FGTO` | V8 90° 2.9 biturbo, 32 valvole | 400 | 5,7 s | 13,4 s | 303 km/h | 40 m | 0,85 g |
+| **Jaguar XJR-9 IMSA**, 1988 | `JAGU` | V12 60° 6.0 aspirato, 24 valvole | 628 | 2,8 s | 10,2 s | 311 km/h | 25 m | 1,41 g |
+| **Lancia Delta HF integrale 16v**, 1989 | `LANC` | 4 cilindri in linea 2.0 turbo, 16 valvole | 200 | 6,9 s | 15,2 s | 219 km/h | 41 m | 0,85 g |
+| **Lamborghini LM002**, 1986 | `LM02` | V12 60° 5.2 aspirato, 48 valvole | 450 | 9,5 s | 17,0 s | 203 km/h | 52 m | 0,67 g |
+| **Porsche 962 IMSA GTP**, 1988 | `P962` | 6 cilindri boxer 3.0 turbo, raffreddato ad aria | 649 | 3,0 s | 10,2 s | 337 km/h | 25 m | 1,26 g |
+| **Porsche 911 Carrera 4 (964)**, 1989 | `PC04` | 6 cilindri boxer 3.6 aspirato, raffreddato ad aria | 250 | 6,5 s | 14,8 s | 262 km/h | 39 m | 0,88 g |
+| **March 90P-Porsche IndyCar**, 1990 | `PMIN` | V8 90° 2.65 turbo a metanolo, 32 valvole | 738 | 2,9 s | 9,7 s | 299 km/h | 22 m | 1,52 g |
+| **Chevrolet Corvette ZR-1**, 1990 | `VETT` | V8 90° 5.7 aspirato LT5, 32 valvole | 380 | 5,7 s | 13,7 s | 289 km/h | 37 m | 0,91 g |
+
+Sono le prestazioni che le auto hanno davvero in gioco, misurate dal banco (`banco prestazioni`), che le confronta con quelle pubblicate. Ognuna ha massa, motore, cambio, gomme, freni, aerodinamica, carrozzeria, abitacolo, suono, punti deboli e guanti del pilota suoi. I dati sono in `data/auto/*.toml`, con le fonti in [docs/ricerca/01_undici_auto.md](docs/ricerca/01_undici_auto.md).
 
 Le undici carrozzerie sono ridisegnate una per una guardando le foto delle auto vere (della March non ne abbiamo trovate: segue le misure e la sagoma delle IndyCar del tempo). Parafanghi che si allargano, fughe incise, cerchi con una profondità, vetri trasparenti con sedili, volante e pilota. Ognuna ha i suoi segni: la cupola nera e l'ala fusa ai fianchi della NSX, le tre branchie e i fanali tondi della GTO, la conchiglia del cofano e i quattro fanali quadrati della ZR-1, i quattro fari e la bocca bordata di rosso della Delta, il cassone con la ruota di scorta della LM002. Livree e targhe sono inventate. Quando un assetto cambia la forma si vede: l'ultima in basso è la Jaguar da Le Mans, con le ruote dietro coperte.
 
@@ -515,6 +579,8 @@ Fino a dicembre 2026 qui c'era un compagno per il gioco DOS, scritto in Python, 
 - **Sixteen tracks** in five settings, with jumps, loops, corkscrews, pipes, dirt and ice, plus a full track editor.
 - **Nineteen championships**: eight run on the included tracks, eleven need the original 1990 track files.
 - Replays and ghosts, setups, paint shop, damage, weather, time of day, a living trackside, telemetry, 668 achievements, gamepad profiles and an open, data-only mod platform.
+
+![The championship newspaper with the English mod](docs/immagini/campionato_inglese.png)
 
 **Install.** Get the package for your system from the [latest release](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest). On Windows 10 or 11, extract the whole zip and open `stunts.exe`; it is not code-signed, so SmartScreen may warn you the first time. On Debian 13, run `sudo apt install ./stunts-redux_1.0.0_amd64.deb`. On other x86-64 Linux systems, extract the tar.gz and run `./stunts`.
 
