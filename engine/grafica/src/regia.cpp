@@ -310,7 +310,9 @@ void Regia::disegna(Tela& t) {
   if (pulita) return;
   if (informazioni) { informa(t); if (mostra.cielo) che_tempo_fa(t); }
   if (duello_) { if (informazioni && mostra.frecce) vicinanza(t); rivale(t); }
+  if (informazioni && mostra.spettacolo) spettacolo(t);
   if (duello_ && !replay && gara_->fase == Fase::arrivo) verdetto(t); else centro(t);
+  if (mostra.spettacolo) giudizio(t);
   segnali(t);
   if (informazioni && mostra.guasti) stato_danni(t);
   if (rapporto == 1) scheda_danni(t); else if (rapporto == 2) scheda_telaio(t);
@@ -479,6 +481,7 @@ void Regia::centro(Tela& t) const {
     std::snprintf(b, sizeof b, "media %.0f km/h   massima %.0f km/h", media, g.velocita_massima);
     f_->medio.disegna(t, cx, 210, b, bianco, Allinea::centro);
     std::snprintf(b, sizeof b, "salti %d   volo più lungo %.1f s   rimesse %d", g.salti, g.volo_piu_lungo, g.rimesse);
+    for (char* c = b; *c; ++c) if (*c == '.') *c = ',';
     f_->medio.disegna(t, cx, 230, b, bianco, Allinea::centro);
     std::string col_fantasma;                      // di quanto lo si è battuto, o quanto è mancato
     if (fant_noto_ && mostra_fantasma) col_fantasma = "     fantasma " + distacco_testo(fant_distacco_, 2);

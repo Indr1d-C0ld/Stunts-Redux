@@ -73,11 +73,36 @@ void Sfide::segna(const std::string& p, bool vinta) {
   std::filesystem::rename(prov, file_, e);
 }
 
+// ---- spettacolo ----------------------------------------------------------------------------------------------------
+Spettacoli::Spettacoli(std::string file) : file_(std::move(file)) {
+  std::ifstream f(file_);
+  std::string riga, p, a;
+  while (std::getline(f, riga)) { std::istringstream r(riga); Voto v; if (r >> p >> a >> v.punti >> v.medaglia && v.punti > 0 && v.medaglia >= -1 && v.medaglia < 4) { v.auto_ = a; v_[p + " " + a] = v; } }
+}
+Spettacoli::Voto Spettacoli::di(const std::string& p, const std::string& a) const { const auto i = v_.find(p + " " + a); return i == v_.end() ? Voto{} : i->second; }
+Spettacoli::Voto Spettacoli::migliore(const std::string& p) const {
+  Voto m;
+  for (auto i = v_.lower_bound(p + " "); i != v_.end() && i->first.compare(0, p.size() + 1, p + " ") == 0; ++i) if (i->second.auto_.find('~') == std::string::npos && i->second.punti > m.punti) m = i->second;
+  if (!m.auto_.empty() && m.auto_.back() == '*') m.auto_.pop_back();
+  return m;
+}
+bool Spettacoli::segna(const std::string& p, const std::string& a, double punti, int medaglia) {
+  auto& q = v_[p + " " + a];
+  if (punti <= q.punti) return false;
+  q = {punti, medaglia, a};
+  if (file_.empty()) return true;
+  const std::string prov = file_ + ".nuovo";
+  { std::ofstream f(prov); for (const auto& [k, v] : v_) if (v.punti > 0) f << k << ' ' << std::llround(v.punti) << ' ' << v.medaglia << '\n'; if (!f) return true; }
+  std::error_code e;
+  std::filesystem::rename(prov, file_, e);
+  return true;
+}
+
 // ---- la vetrina ----------------------------------------------------------------------------------------------------
 
 Gioco::Gioco(std::string dati, std::string piste, std::string primati, comandi::Banco* banco, Servizi servizi, const ConMod& mod)
     : dati_(std::move(dati)), cartella_piste_(std::move(piste)), casa_(primati.empty() ? "" : std::filesystem::path(primati).parent_path().string()), strati_(dati_), banco_(banco), servizi_(std::move(servizi)), f_(Caratteri::carica(strati_)), assetti_(casa_), vesti_(casa_), primati_(primati),
-      sfide_(primati.empty() ? "" : (std::filesystem::path(primati).parent_path() / "sfide.txt").string()), nastri_(casa_), registro_(casa_), campionati_(casa_), rivali_(TempiRivali::leggi(dati_ + "/tempi/rivali.txt")) {
+      sfide_(primati.empty() ? "" : (std::filesystem::path(primati).parent_path() / "sfide.txt").string()), spettacoli_(casa_.empty() ? "" : casa_ + "/spettacolo.txt"), nastri_(casa_), registro_(casa_), campionati_(casa_), rivali_(TempiRivali::leggi(dati_ + "/tempi/rivali.txt")) {
   servizi_.conta = [this](const std::string& che, double quanto) { if (quanto > 0) registro_.conta(che, quanto); else registro_.segna(che); };
   if (!banco_) { banco_mio_ = std::make_unique<comandi::Banco>(dati_ + "/gamepad", casa_.empty() ? "" : casa_ + "/gamepad"); banco_ = banco_mio_.get(); }
   schermo_comandi_ = std::make_unique<SchermoComandi>(*banco_, f_);
@@ -124,10 +149,13 @@ void Gioco::leggi_tutto(const Strati& s) {
   auto album = std::make_unique<Album>(s, sigle);
   auto caratteri = Caratteri::carica(s);
   Obiettivi obiettivi(s);
+  Listino listino = Listino::leggi(s.file("spettacolo/listino.txt"));
   auto icone = std::make_unique<Icone>(s);
   if (garage.empty()) throw std::runtime_error("nessuna auto");
   carica_scenari(s);
   Testi::carica(s);
+  { const std::string q = listino.impronta(); listino_mod_ = q == Listino::leggi(dati_ + "/spettacolo/listino.txt").impronta() ? "" : q; }
+  listino_ = std::move(listino);
   registro_.obiettivi(std::move(obiettivi)); icone_ = std::move(icone); schermo_registro_.reset(); schermo_campionato_.reset(); schermo_classifiche_.reset(); griglia_.reset(); griglia_di_.clear();
   // da qui niente può più fallire: si scambia, e chi si era scelto resta scelto se c'è ancora
   const std::string a = scelta_ < garage_.size() ? garage_[scelta_].id : "COUN", r = rivale_ && rivale_ <= piloti_.size() ? piloti_[rivale_ - 1].id : "", sua = auto_sua_ >= 0 && static_cast<size_t>(auto_sua_) < garage_.size() ? garage_[static_cast<size_t>(auto_sua_)].id : "";
@@ -424,6 +452,7 @@ void Gioco::chiudi_replay(bool guida) {
     corsa_->pilota->ripresa();
     aiuti_ = corsa_->gara->auto_.aiuti; severita_ = corsa_->gara->auto_.danni.severita;
     { using impostazioni::V; scelte_.metti(V::cambio, aiuti_.cambio_automatico); scelte_.metti(V::abs, aiuti_.antibloccaggio); scelte_.metti(V::trazione, aiuti_.antislittamento); scelte_.metti(V::sterzo, aiuti_.sterzo_assistito); }
+    corsa_->regia->giuria = nullptr;               // ha visto un'altra corsa: su questa non dà punti
     schermo_replay_->chiudi(); schermo_replay_.reset();
     corsa_->regia->vista = vista_; corsa_->regia->salta();
     attesa_ = 2.5; accumulo_ = 0; cambiata_ = true;
@@ -640,6 +669,9 @@ void Gioco::passo(const Tasti& t, double dt) {
         corsa_->regia->dimostrazione = demo_;
         corsa_->regia->assetto = corsa_->nome_assetto;
         if (!prova_) corsa_->regia->migliore = primati_.di(corsa_->chiave, corsa_->chiave_auto);
+        corsa_->giuria = Giuria(listino_);
+        if (!corsa_->via.via.empty()) { corsa_->regia->giuria = &corsa_->giuria; corsa_->regia->soglie = soglie_spettacolo(corsa_->via, listino_); }
+        if (!prova_) corsa_->regia->spettacolo_migliore = spettacoli_.di(corsa_->chiave, chiave_spettacolo()).punti;
         corsa_->regia->rivedibile = true;
         corsa_->regia->campionato = !corsa_->camp.empty();
         corsa_->regia->mostra_fantasma = vedi_fantasma_;
@@ -741,6 +773,9 @@ void Gioco::daccapo() {
     corsa_->segno = 0; corsa_->regia->posto.clear(); corsa_->regia->posto_da.clear();
   }
   scrivi_corsa(); conserva();
+  corsa_->giuria.da_capo(); corsa_->regia->spettacolo_primato = false;
+  if (!corsa_->via.via.empty()) corsa_->regia->giuria = &corsa_->giuria;
+  if (!prova_) corsa_->regia->spettacolo_migliore = spettacoli_.di(corsa_->chiave, chiave_spettacolo()).punti;
   corsa_->cronista.da_capo(); corsa_->attorno.clear(); corsa_->scritta = corsa_->primato = corsa_->batte_fantasma = false; corsa_->limatura = corsa_->col_pad = corsa_->in_corsa = 0;
   corsa_->carta.seme = std::random_device{}();
   if (corsa_->duello) corsa_->duello->ricomincia(corsa_->carta.seme); else corsa_->gara->ricomincia();
@@ -800,7 +835,7 @@ void Gioco::corri(const Tasti& t, double dt) {
   interruttore(t.trazione, a.antislittamento, "controllo della trazione");
   interruttore(t.sterzo, a.sterzo_assistito, "sterzo assistito");
   if (g.fase == Fase::incidente) fermo_ += dt; else fermo_ = 0;
-  if ((t.rimetti && g.fase == Fase::corsa) || (t.conferma && g.fase == Fase::incidente) || (demo_ && fermo_ > 1.6) || (scelte_.si(impostazioni::V::rimetti) && fermo_ > 2 * scelte_.di(impostazioni::V::rimetti))) { corsa_->ripresa->rimetti(); corsa_->cronista.rimessa(); corsa_->pilota->ripresa(); r.azzera(); accumulo_ = 0; if (g.saltato) avviso("ripartenza oltre l'ostacolo"); else if (g.riparazione > 0.05) avviso("officina: +" + virgola(g.riparazione, 1) + " s"); }
+  if ((t.rimetti && g.fase == Fase::corsa) || (t.conferma && g.fase == Fase::incidente) || (demo_ && fermo_ > 1.6) || (scelte_.si(impostazioni::V::rimetti) && fermo_ > 2 * scelte_.di(impostazioni::V::rimetti))) { corsa_->ripresa->rimetti(); corsa_->cronista.rimessa(); corsa_->giuria.rimessa(); corsa_->pilota->ripresa(); r.azzera(); accumulo_ = 0; if (g.saltato) avviso("ripartenza oltre l'ostacolo"); else if (g.riparazione > 0.05) avviso("officina: +" + virgola(g.riparazione, 1) + " s"); }
   else if (t.conferma && g.fase == Fase::arrivo) daccapo();
   if (attesa_ > 0) {                               // si riprende da un replay: un momento per mettere le mani sul volante
     attesa_ -= dt; accumulo_ = 0;
@@ -824,6 +859,7 @@ void Gioco::corri(const Tasti& t, double dt) {
     else c.sterzo = accompagna(corsa_->via, g.auto_, g.indice, t.guida.sterzo);          // nell'avvitamento le mani tengono la strada (F9 per farne a meno)
     c = corsa_->ripresa->passo(c);
     corsa_->cronista.passo(campo, c);
+    corsa_->giuria.passo(campo);
     c.cambio = 0;
     urto_ = std::max(urto_, g.auto_.urto());
     // chi ha finito non aspetta: la corsa dell'avversario va avanti svelta fino al suo arrivo
@@ -831,6 +867,7 @@ void Gioco::corri(const Tasti& t, double dt) {
       for (int k = 0; k < 11 && due->lui.fase != Fase::arrivo; ++k) { const Comandi u{0, 0.35, 0, false, 0}; corsa_->ripresa->passo(u); corsa_->cronista.passo(campo, u); }
   }
   if (g.fase == Fase::arrivo && !registrato_ && vale() && !corsa_->chiave.empty()) { registrato_ = true;
+    r.spettacolo_primato = spettacoli_.segna(chiave_tempo(), chiave_spettacolo(), corsa_->giuria.totale(), medaglia(r.soglie, corsa_->giuria.totale()));
     const std::string& k = corsa_->chiave_auto;
     const std::string dove = chiave_tempo();
     const double era = primati_.di(dove, k);
@@ -895,6 +932,11 @@ Referto Gioco::referto() const {
   if (!c.trk.empty() && !c.chiave.empty()) r.n["pista_mia"] = 1;
   if (!c.chiave.empty() && nucleo::valore(registro_.contatori(), "arrivi/pista:" + c.carta.pista) <= 0) r.n["prima_volta"] = 1;
   if (c.primato) r.n["primato"] = 1;
+  if (listino_mod_.empty() && !c.via.via.empty()) {      // con il listino di una mod i punti non entrano nella carriera
+    c.giuria.referto(r);
+    if (g.fase == Fase::arrivo) r.n["medaglia"] = medaglia(c.regia->soglie, c.giuria.totale()) + 1;      // 1 bronzo, 4 platino; 0 nessuna
+    if (c.regia->spettacolo_primato) r.n["primato_spettacolo"] = 1;
+  }
   if (c.ritmo < 100) r.n["lento"] = c.ritmo; else if (scelte_.di(impostazioni::V::velocita) > 100) r.n["svelto"] = scelte_.di(impostazioni::V::velocita);
   for (const char* k : {"applausi", "ovazioni", "spaventi", "abbattuti"}) r.n[k] = nucleo::valore(c.attorno, k);
   r.n["specie"] = static_cast<double>(std::count_if(c.attorno.begin(), c.attorno.end(), [](const auto& k) { return k.first.rfind("avvistati/", 0) == 0; }));
@@ -1180,8 +1222,9 @@ void Gioco::disegna_piste(Tela& t) {
   riga("scenario", nome_scenario(a.scenario));
   if (a.difetto.empty()) riga("lunghezza", virgola(a.lunghezza / 1000, 2) + " km");
   riga("curve", std::to_string(a.curve)); riga("salti", std::to_string(a.salti)); riga("giri della morte", std::to_string(a.giri)); riga("avvitamenti", std::to_string(a.viti)); riga("tubi", std::to_string(a.tubi));
-  y += 12;
   const std::string id = chiave_qui();
+  if (const auto v = spettacoli_.migliore(id); v.punti > 0) { t.disco(765, y + 6, 6, NERO); t.disco(765, y + 6, 5, tinta_medaglia(v.medaglia)); f_.medio.disegna(t, 776, y, "spettacolo", SPENTO); f_.medio.disegna(t, 924, y, punti_testo(v.punti), BIANCO, Allinea::destra); y += 14; f_.piccolo.disegna(t, 924, y, v.auto_, CHIARO, Allinea::destra); y += 4; }
+  y += 12;
   if (sorpresa_ || !cielo_qui().asciutto()) { f_.piccolo.disegna(t, 760, y - 10, sorpresa_ ? "tempo a sorpresa" : detto_cielo(), tinta(VETRO, 13)); y += 6; }
   f_.medio.disegna(t, 760, y, garage_[scelta_].breve, ORO); y += 20;
   f_.piccolo.disegna(t, 760, y - 4, nome_assetto_, assetti_mia_.di_serie() ? SPENTO : CHIARO); y += 9;

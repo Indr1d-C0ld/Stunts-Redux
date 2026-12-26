@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(stunts VERSION 1.1.0 LANGUAGES C CXX)
+project(stunts VERSION 1.2.0 LANGUAGES C CXX)
 
 #   nucleo       simulazione deterministica a passo fisso, senza grafica né SDL
 #   grafica      tela 960x540 a 256 colori indicizzati, modelli, mondo, cruscotto (senza SDL)
@@ -30,7 +30,7 @@ endif()
 
 add_library(nucleo STATIC nucleo/src/scheda.cpp nucleo/src/veste.cpp nucleo/src/assetto.cpp nucleo/src/maglia.cpp nucleo/src/veicolo.cpp nucleo/src/rilievo.cpp nucleo/src/meteo.cpp nucleo/src/campionato.cpp nucleo/src/danni.cpp nucleo/src/sportelli.cpp nucleo/src/pista.cpp
   nucleo/src/bozza.cpp nucleo/src/percorso.cpp nucleo/src/pilota.cpp nucleo/src/gara.cpp nucleo/src/stile.cpp nucleo/src/duello.cpp
-  nucleo/src/strati.cpp nucleo/src/pacco.cpp nucleo/src/nastro.cpp nucleo/src/replay.cpp nucleo/src/cronista.cpp nucleo/src/obiettivi.cpp)
+  nucleo/src/strati.cpp nucleo/src/pacco.cpp nucleo/src/nastro.cpp nucleo/src/replay.cpp nucleo/src/cronista.cpp nucleo/src/spettacolo.cpp nucleo/src/obiettivi.cpp)
 target_include_directories(nucleo PUBLIC nucleo/include)
 target_include_directories(nucleo SYSTEM PRIVATE terzi/tomlplusplus)
 target_compile_definitions(nucleo PUBLIC STUNTS_VERSIONE="${PROJECT_VERSION}")

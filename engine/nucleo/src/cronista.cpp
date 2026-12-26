@@ -319,6 +319,9 @@ Contatori contatori(const Referto& r) {
   piu("officina", r.num("officina") / 60); piu("gas_pieno", r.num("gas_pieno") / 60);
   for (const auto& [k, v] : r.n) if (k.rfind("rotto:", 0) == 0) piu("rotti/pezzo:" + k.substr(6), v); else if (k.rfind("perso:", 0) == 0) piu("persi/pezzo:" + k.substr(6), v);
   if (r.num("pad") > 0) piu("km_pad", km);
+  piu("spettacolo", r.num("spettacolo")); piu("figure", r.num("figure")); piu("serie_perse", r.num("serie_perse")); piu("atterraggi_puliti", r.num("puliti")); piu("firme", r.num("firme"));
+  if (r.num("firme") > 0) piu("firme/auto:" + auto_, r.num("firme"));
+  for (const auto& [k, v] : r.n) if (k.rfind("figura:", 0) == 0) piu("figure/" + k, v);
   if (arrivo) {
     piu("arrivi/auto:" + auto_, 1); if (!pista.empty()) piu("arrivi/pista:" + pista, 1); piu("arrivi_mie", r.num("pista_mia")); piu("arrivi/scenario:" + std::to_string(static_cast<int>(r.num("scenario"))), 1);
     if (!cielo.empty()) piu("arrivi/cielo:" + cielo, 1);
@@ -326,6 +329,10 @@ Contatori contatori(const Referto& r) {
     piu("puliti", r.num("rimesse") <= 0); piu("intatte", r.num("intatta")); piu("senza_aiuti", r.num("senza_aiuti")); piu("manuali", r.num("manuale")); piu("arrivi_assetto", assetto);
     piu("primati", r.num("primato")); if (r.num("primato") > 0 && !pista.empty()) piu("primati/pista:" + pista, 1);
     piu("fantasmi", r.num("fantasma"));
+    static constexpr const char* METALLI[4] = {"spett_bronzo", "spett_argento", "spett_oro", "spett_platino"};
+    for (int i = 0; i < 4 && i < static_cast<int>(r.num("medaglia")); ++i) if (!pista.empty()) piu(std::string(METALLI[i]) + "/pista:" + pista, 1);      // chi ha l'oro ha anche l'argento
+    if (r.num("medaglia") >= 3) piu("spett_oro/auto:" + auto_, 1);
+    piu("primati_spettacolo", r.num("primato_spettacolo"));
   }
   if (r.num("duello") > 0 && (vinta || r.num("persa") > 0 || r.num("pari") > 0)) {
     piu("sfide", 1); piu("vinte", vinta); piu("perse", r.num("persa")); piu("pari", r.num("pari"));
@@ -333,7 +340,7 @@ Contatori contatori(const Referto& r) {
     if (vinta && r.num("bagnato") > 0) piu("vinte_bagnato", 1);
     if (vinta) { piu("vinte/pilota:" + pilota, 1); piu("vinte/auto:" + auto_, 1); if (!pista.empty()) piu("vinte/pista:" + pista, 1); piu("vinte_pulite", r.num("contatti") <= 0); }
   }
-  for (const char* k : {"vmax", "gmax", "g_curva", "g_frenata", "volo", "volo_metri", "botta", "atterraggio", "due_ruote", "deriva", "deriva_angolo", "freni_max", "testa_kmh", "capriola", "salti", "giri_max", "gomme_max", "acquaplaning"}) if (r.num(k) > 0) c[std::string("max/") + k] = r.num(k);
+  for (const char* k : {"vmax", "gmax", "g_curva", "g_frenata", "volo", "volo_metri", "botta", "atterraggio", "due_ruote", "deriva", "deriva_angolo", "freni_max", "testa_kmh", "capriola", "salti", "giri_max", "gomme_max", "acquaplaning", "spettacolo", "serie", "diverse"}) if (r.num(k) > 0) c[std::string("max/") + k] = r.num(k);
   if (arrivo && r.num("rimesse") <= 0 && r.num("vmedia") > 0) c["max/vmedia"] = r.num("vmedia");
   for (const char* k : {"cento", "duecento", "quattrocento"}) if (r.num(k) > 0) { c[std::string("min/") + k] = r.num(k); c[std::string("min/") + k + "/auto:" + auto_] = r.num(k); }
   if (r.num("vmax") > 0) c["max/vmax/auto:" + auto_] = r.num("vmax");

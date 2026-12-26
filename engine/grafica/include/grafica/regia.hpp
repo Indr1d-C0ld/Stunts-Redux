@@ -15,6 +15,7 @@
 #include "nucleo/duello.hpp"
 #include "nucleo/gara.hpp"
 #include "nucleo/nastro.hpp"
+#include "nucleo/spettacolo.hpp"
 
 namespace grafica {
 
@@ -32,7 +33,7 @@ class Regia {
 
   Vista vista = Vista::abitacolo;
   bool informazioni = true, note = true, specchietto = true;
-  struct Mostra { bool cronometro = true, mappa = true, tachimetro = true, spinte = true, guasti = true, cielo = true, distacco = true, radio = true, frecce = true; } mostra;      // uno per uno, quando le informazioni sono accese
+  struct Mostra { bool cronometro = true, mappa = true, tachimetro = true, spinte = true, guasti = true, cielo = true, distacco = true, radio = true, frecce = true, spettacolo = true; } mostra;      // uno per uno, quando le informazioni sono accese
   struct Occhi { double campo = 0, testa = 1, distanza = 1, quota = 1; } occhi;      // gradi in più o in meno; quanto si muove la testa; la telecamera che insegue
   int nuvole = 1;                                  // fumo, polvere e spruzzi: 0 pochi, 1 come sempre, 2 tanti
   int ritmo = 100;                                 // velocità di gioco, per cento: se non è 100 si scrive accanto al tempo
@@ -44,6 +45,12 @@ class Regia {
   int rapporto = 0;                                // 1 la scheda completa dei danni, 2 la telemetria del telaio: si guida con lei accesa
   std::string assetto;                             // il nome dell'assetto montato; vuoto se è di serie
   std::string bilancio;                            // "3 vinte, 1 persa": lo scrive il gioco nel pannello finale
+
+  // lo spettacolo: chi giudica, e con che cosa si confronta. nullptr: nessuno guarda (nei replay, e dopo aver ripreso a guidare da uno)
+  const nucleo::Giuria* giuria = nullptr;
+  std::array<double, 4> soglie{};                  // bronzo, argento, oro, platino
+  double spettacolo_migliore = 0;
+  bool spettacolo_primato = false;
 
   // campionato: a che posto si è adesso, contando chi corre in disparte
   bool campionato = false, posto_bene = false;
@@ -125,6 +132,8 @@ class Regia {
   void ricorda(double dt);                         // e la loro memoria, per i grafici
   void rivale(Tela& t) const;                      // distacco e radio
   void vicinanza(Tela& t) const;                   // frecce ai lati quando l'altro è accanto e non si vede
+  void spettacolo(Tela& t) const;                  // la figura appena fatta, la serie aperta, i punti (regia_spettacolo.cpp)
+  void giudizio(Tela& t) const;                    // e all'arrivo, quanto è piaciuta
   void verdetto(Tela& t) const;                    // pannello finale del duello
 
   const nucleo::Pista* pista_;
@@ -170,6 +179,9 @@ class Regia {
   bool fant_noto_ = false, fant_freno_ = false;
 };
 
+std::string punti_testo(double p);                 // 12.340
+std::uint8_t tinta_medaglia(int m);                 // 0 bronzo, 3 platino; -1 spenta
+const char* nome_medaglia(int m);
 std::string tempo_testo(double s);                 // 1:23.45
 std::string distacco_testo(double s, int cifre);   // "+0,32 s", "−1,4 s"
 

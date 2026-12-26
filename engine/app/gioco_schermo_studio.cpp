@@ -22,7 +22,7 @@ namespace {
 struct Genere { const char *titolo, *cartella, *est, *guida; };
 constexpr Genere GENERI[] = {{"Da dove si comincia", "", "", "inizio"}, {"Auto", "auto", ".toml", "auto"}, {"Carrozzerie", "forme", ".txt", "forme"}, {"Tinte e livree", "vesti", ".txt", "vesti"}, {"Posti di guida", "cruscotti", ".txt", "cruscotti"},
                              {"Avversari", "piloti", ".toml", "piloti"}, {"Ritratti", "piloti/ritratti", ".bmp", "ritratti"}, {"Piste", "piste", ".TRK", "piste"}, {"Stampi del cantiere", "stampi", ".txt", "stampi"}, {"Campionati", "campionati", ".txt", "campionati"},
-                             {"Obiettivi", "obiettivi", ".txt", "obiettivi"}, {"Disegni delle icone", "icone", ".txt", "icone"}, {"Colori e luce", "scenari", ".txt", "scenari"}, {"Chi vive attorno alla pista", "vita", ".txt", "vita"}, {"Parole", "testi", ".txt", "testi"},
+                             {"Obiettivi", "obiettivi", ".txt", "obiettivi"}, {"Disegni delle icone", "icone", ".txt", "icone"}, {"Colori e luce", "scenari", ".txt", "scenari"}, {"Chi vive attorno alla pista", "vita", ".txt", "vita"}, {"Spettacolo", "spettacolo", ".txt", "spettacolo"}, {"Parole", "testi", ".txt", "testi"},
                              {"Gamepad", "gamepad", ".txt", "gamepad"}, {"Caratteri", "caratteri", ".fnt", "caratteri"}};
 constexpr int GENERI_N = static_cast<int>(std::size(GENERI)), RIGHE = 17, SX = 24, SY = 62, SW = 290, PX = 324, PW = 612, SH = 420;
 std::string minuscolo(std::string s) { for (auto& c : s) if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32); return s; }

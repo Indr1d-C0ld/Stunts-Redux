@@ -19,7 +19,7 @@ enum class V : std::uint8_t {
   intero, monitor, misura, quadro, punti, righe, vsync, limite, luce, contrasto, saturazione, gamma, occhi, fumo, contaquadri,
   generale, motore, gomme, vento, urti, pioggia, folla, rivale, squilli, stereo, sfondo,
   gamepad, prontezza, ritorno, pedali,
-  strumenti, cronometro, mappa, note, tachimetro, spinte, guasti, cielo, distacco, radio, frecce, specchio, annunci,
+  strumenti, cronometro, mappa, note, tachimetro, spinte, guasti, cielo, distacco, radio, frecce, spettacolo, specchio, annunci,
   vista, campo, testa, distanza, quota,
   velocita, lingua, danni, vita, fantasma, cambio, abs, trazione, sterzo, rimetti, pausa, mod,
   quante

@@ -105,7 +105,7 @@ Homepage: https://github.com/Indr1d-C0ld/Stunts-Redux
 Description: simulatore di guida acrobatica in pixel art
  Undici auto simulate pezzo per pezzo, sei avversari con la stessa fisica di
  chi gioca, sedici piste con salti, giri della morte e avvitamenti, campionati,
- replay, assetti, carrozzeria, meteo e 668 obiettivi. Un cantiere per costruire
+ replay, assetti, carrozzeria, meteo e 704 obiettivi. Un cantiere per costruire
  le proprie piste e una piattaforma per le mod.
  .
  Il gioco è in italiano; la traduzione inglese è compresa come mod. Non usa la

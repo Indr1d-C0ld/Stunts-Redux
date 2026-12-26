@@ -10,6 +10,8 @@
 //   banco tutte CODICE [margine] [km] il pilota automatico su tutte le piste (o fino a quei km), in parallelo: tempo e rimesse
 //   banco nastri CODICE [PILOTA]     su ogni pista registra una corsa con qualche errore, la salva, la rifà dal file e ci salta avanti e indietro: deve tornare identica
 //   banco cronaca CODICE [PILOTA]    una corsa per pista con qualche errore, e che cosa ne dice il cronista: ogni misura dal minimo al massimo, e gli obiettivi che ne vengono
+//   banco spettacolo [CODICE [matto]] i punti di spettacolo del pilota automatico su ogni pista, contro le soglie delle medaglie, e quali figure li fanno;
+//                                     matto: a ogni occasione tira il freno a mano e butta l'auto di traverso
 //   banco replay FILE                 rifà la corsa di un file .replay e dice se torna
 //   banco giro PISTA CODICE [margine] il pilota automatico fa un giro
 //   banco note PISTA CODICE           le note del navigatore
@@ -44,6 +46,7 @@
 #include "nucleo/misure.hpp"
 #include "nucleo/obiettivi.hpp"
 #include "nucleo/replay.hpp"
+#include "nucleo/spettacolo.hpp"
 #include "nucleo/strati.hpp"
 
 using namespace nucleo;
@@ -293,6 +296,51 @@ int main(int argc, char** argv) try {
     for (const auto& r : tutti) if (!r.n.empty()) o.valuta(c, &r, [&](const Obiettivo& x, size_t i) { ++presi[x.id(i)]; });
     std::printf("%zu obiettivi su %zu:", presi.size(), o.traguardi());
     for (const auto& [k, n] : presi) std::printf(" %s", k.c_str());
+    std::printf("\n");
+    return 0;
+  }
+  if (cosa == "spettacolo") {
+    const Listino l = Listino::leggi(dati().file("spettacolo/listino.txt"));
+    const auto f = Pista::elenco(std::string(STUNTS_DATI) + "/piste");
+    std::vector<Scheda> a;
+    const bool matto = argc > 3 && !std::strcmp(argv[3], "matto");
+    for (const auto& s : leggi_garage(dati())) if (argc < 3 || !std::strcmp(argv[2], "tutte") || s.id == argv[2]) a.push_back(auto_di(s.id));
+    std::vector<Referto> tutti(f.size() * a.size());
+    std::vector<std::array<double, 4>> soglie(f.size());
+    in_parallelo(tutti.size(), [&](size_t k) {
+      const Pista p = Pista::leggi(f[k / a.size()]);
+      const Percorso v = Percorso::traccia(p);
+      const Scheda& s = a[k % a.size()];
+      if (k % a.size() == 0) soglie[k / a.size()] = soglie_spettacolo(v, l);
+      Gara g(p, v, s, cielo);
+      Campo c; c.sola = &g;
+      Pilota pil(v, s);
+      Giuria gi(l);
+      int fermo = 0;
+      double frusta = 0, da_poco = 3, verso = 1;
+      std::mt19937 caso(static_cast<unsigned>(k) + 1);
+      while (g.fase != Fase::arrivo && g.tempo < 1500) {
+        if (g.fase == Fase::incidente ? ++fermo > 200 : pil.si_arrende()) { g.rimetti(); gi.rimessa(); pil.ripresa(); fermo = 0; }
+        Comandi q = pil.guida(g.auto_, g.indice);
+        if (matto) {                               // ogni quattro secondi, dove la strada è piana: una frustata di freno a mano, più o meno lunga
+          const auto& w = v.via[g.indice];
+          const bool piana = w.a.y > 0.98 && std::fabs(w.v.y) < 0.03 && !w.volo && g.auto_.appoggi() == 4;
+          if (frusta <= 0 && da_poco <= 0 && piana && g.auto_.velocita() > 14) { frusta = 0.25 + 0.05 * static_cast<double>(caso() % 9); da_poco = 4; verso = caso() % 2 ? 1 : -1; }
+          if (frusta > 0) { frusta -= PASSO; q.freno_mano = true; q.sterzo = verso; q.gas = 0; }
+          da_poco -= PASSO;
+        }
+        c.passo(q); gi.passo(c);
+      }
+      gi.referto(tutti[k]); tutti[k].t["pista"] = p.nome;
+    });
+    std::map<std::string, int> fig;
+    for (size_t i = 0; i < f.size(); ++i) {
+      std::vector<double> v; int med[5]{};
+      for (size_t j = 0; j < a.size(); ++j) { const auto& r = tutti[i * a.size() + j]; v.push_back(r.num("spettacolo")); ++med[medaglia(soglie[i], v.back()) + 1]; for (const auto& [n, x] : r.n) if (n.rfind("figura:", 0) == 0) fig[n.substr(7)] += static_cast<int>(x); }
+      std::sort(v.begin(), v.end());
+      std::printf("%-16s punti %6.0f %6.0f %6.0f   soglie %6.0f %6.0f %6.0f %6.0f   medaglie: niente %d bronzo %d argento %d oro %d platino %d\n", tutti[i * a.size()].testo("pista").c_str(), v.front(), v[v.size() / 2], v.back(), soglie[i][0], soglie[i][1], soglie[i][2], soglie[i][3], med[0], med[1], med[2], med[3], med[4]);
+    }
+    for (const auto& [n, x] : fig) std::printf("%s %d   ", n.c_str(), x);
     std::printf("\n");
     return 0;
   }

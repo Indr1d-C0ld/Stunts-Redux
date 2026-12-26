@@ -23,6 +23,7 @@
 #include "nucleo/collaudo.hpp"
 #include "nucleo/campionato.hpp"
 #include "nucleo/obiettivi.hpp"
+#include "nucleo/spettacolo.hpp"
 #include "nucleo/stile.hpp"
 
 using namespace nucleo;
@@ -79,7 +80,7 @@ std::string relativo(const std::string& cartella, std::string m) { for (size_t p
 struct Genere { const char *cartella, *tipo, *uno, *tanti; };
 constexpr Genere CATEGORIE[] = {{"auto", "auto", "auto", "auto"}, {"forme", "forma", "carrozzeria", "carrozzerie"}, {"cruscotti", "cruscotto", "cruscotto", "cruscotti"}, {"piloti", "pilota", "pilota", "piloti"}, {"piloti/ritratti", "ritratto", "ritratto", "ritratti"},
                                    {"piste", "pista", "pista", "piste"}, {"stampi", "stampo", "stampo", "stampi"}, {"gamepad", "gamepad", "gamepad", "gamepad"}, {"scenari", "scenario", "scenario", "scenari"}, {"vita", "vita", "elenco di abitanti", "elenchi di abitanti"}, {"testi", "testi", "traduzione", "traduzioni"}, {"caratteri", "carattere", "carattere", "caratteri"},
-                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"guida", "guida", "pagina di guida", "pagine di guida"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}};
+                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"guida", "guida", "pagina di guida", "pagine di guida"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}, {"spettacolo", "spettacolo", "listino dello spettacolo", "listini dello spettacolo"}};
 }  // namespace
 
 std::string Mod::riassunto() const {
@@ -228,6 +229,11 @@ void Catalogo::controlla(Mod& m, const Strati& sotto) {
           for (const auto& q : k.accessori) for (const auto& e : q.posizioni) if (!e.id.empty() && ++molte <= 40) { Veste a; a.metti("pezzo." + q.id, e.id); dipingi(a); }
           for (const auto& q : k.pronte) if (const Veste a = grafica::ripulita(s, k, q.veste); a.v.size() < q.veste.v.size()) for (const auto& [voce, valore] : q.veste.v) if (a.di(voce).empty()) avviso(w.nome + ": la veste " + q.nome + " chiede " + voce + " = " + valore + ", che quest'auto non ha");
         }
+      }
+      else if (dove == "spettacolo" && est == ".txt") {
+        c.tipo = "spettacolo"; c.titolo = "listino dello spettacolo";
+        if (n != "listino") throw std::runtime_error(w.nome + ": il gioco legge solo spettacolo/listino.txt");
+        for (const auto& [a, q] : Listino::leggi(file).firme) if (!qui.ha("auto/" + a + ".toml")) avviso(w.nome + ": non c'è nessuna auto " + a);
       }
       else if (dove == "icone" && est == ".txt") { c.tipo = "icone"; grafica::Icone::prova(file); }
       else if ((dove == "icone" || dove.rfind("icone/", 0) == 0) && est == ".bmp") { grafica::Immagine::bmp(file); continue; }      // le usa la riga "immagine" di un oggetto

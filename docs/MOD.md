@@ -22,7 +22,7 @@ Le mod di chi gioca stanno in `~/.local/share/melchior/stunts/mod/`, una cartell
 
 ## Studiare il gioco
 
-Nella schermata Mod, `Tab` apre *Altro*, e lì c'è **Studia il gioco**: a sinistra i sedici generi di file, a destra la pagina che li spiega. Con `Invio` si entra in un genere e si leggono i file uno per uno, commenti compresi; con `Invio` su un file lo si copia in una mod nuova o in una propria, dove prende il posto dell'originale.
+Nella schermata Mod, `Tab` apre *Altro*, e lì c'è **Studia il gioco**: a sinistra i diciassette generi di file, a destra la pagina che li spiega. Con `Invio` si entra in un genere e si leggono i file uno per uno, commenti compresi; con `Invio` su un file lo si copia in una mod nuova o in una propria, dove prende il posto dell'originale.
 
 Le pagine stanno in `data/guida`, e una mod può tradurle o riscriverle: basta un file con lo stesso nome in `guida/`.
 
@@ -88,6 +88,7 @@ Accanto a `mod.toml` può stare `anteprima.bmp`, l'immagine della schermata: BMP
 | `gamepad/NOME.txt` | profili di gamepad |
 | `scenari/deserto.txt`, `tropicale`, `alpino`, `citta`, `campagna` | colori, luce e cielo |
 | `vita/deserto.txt`, `tropicale`, `alpino`, `citta`, `campagna` | chi vive attorno alla pista: pubblico, commissari, animali, mezzi, cielo |
+| `spettacolo/listino.txt` | quanto vale ogni acrobazia, e la specialità di ogni auto |
 | `testi/NOME.txt` | parole da tradurre o cambiare |
 | `obiettivi/NOME.txt` | obiettivi in più |
 | `campionati/NOME.txt` | campionati in più |
@@ -392,6 +393,7 @@ Le misure di una corsa:
 | fondo, metri | `asfalto terra ghiaccio neve erba acqua gelo` |
 | tempo | `bagnato` e `al_buio` (metri), `acquaplaning` (s, il più lungo), `acquaplaning_tot`, `pozze`, `sorpresa` |
 | danni | `intatta carrozzeria meccanica rotti staccati forate a_terra vetri botte botta incidenti capovolte ammollo freni_max gomme_max acqua_max olio_max rotto:PEZZO perso:PEZZO` |
+| spettacolo | `spettacolo serie figure diverse serie_perse puliti firme medaglia primato_spettacolo figura:CHIAVE`; `medaglia` va da 0 (nessuna) a 4 (platino) |
 | duello | `duello vinta persa pari distacco contatti sorpassi superato davanti scia svantaggio_max vantaggio_max stessa_auto` |
 | quando | `ora notte giorno mese settimana` (0 è domenica) |
 | parole | `auto pilota auto_sua pista`; `cielo`: `sereno nuvoloso nebbia pioviggine pioggia temporale asciuga scroscio neve sabbia`; `luce`: `solita alba giorno tramonto notte` (`notte` fra i numeri è invece l'orologio vero di chi gioca) |
@@ -399,6 +401,28 @@ Le misure di una corsa:
 Tempi in secondi, distanze in metri, velocità in km/h, accelerazioni in g, carrozzeria e meccanica da 0 a 100. I pezzi si scrivono come nel rapporto dei danni, con `_` al posto degli spazi e senza punti: `rotto:sospensione_ant_sinistra`.
 
 I contatori della carriera sono quelli di `registro/contatori.txt`; con `*` in fondo si conta quanti ce ne sono: `arrivi/pista:*` è il numero di piste finite. Le corse con un'auto o un pilota di una mod non entrano nella carriera del gioco, ma hanno i loro: `corse_mod arrivi_mod vinte_mod km_mod`, anche auto per auto, `km_mod/auto:ZANZ`. Gli obiettivi di una mod valgono con qualunque auto; al massimo 400 traguardi.
+
+### Lo spettacolo: `spettacolo/listino.txt`
+
+Un file solo, che prende il posto di quello del gioco per intero: conviene partire da una copia.
+
+```
+figura deriva | Di traverso | 50 | 6 | m | 2000
+firma ZANZ | salto | 1.5 | Puntura dall'alto
+respiro 5
+scatto 0.5
+massimo 5
+```
+
+| Riga | Che cosa dice |
+|---|---|
+| `figura CHIAVE \| nome \| base \| per unità \| unità \| tetto` | quanto vale una figura. Ci vogliono tutte e dieci: `salto capriola giro vite parete slalom deriva piroetta due_ruote sorpasso` |
+| `firma AUTO \| figura \| volte \| nome` | la specialità di un'auto, da 1 a 5 volte il valore normale |
+| `respiro` | secondi di calma prima che la serie si incassi, da 1 a 30 |
+| `scatto` | quanto sale il moltiplicatore a ogni figura diversa, da 0 a 5 |
+| `massimo` | fin dove arriva il moltiplicatore, da 1 a 20 |
+
+Le figure le riconosce il gioco: una mod non ne può aggiungere. Anche le soglie delle medaglie escono da questi valori. Se cambia un valore, i primati di spettacolo hanno una classifica loro e i punti non entrano nella carriera; se cambiano solo i nomi, resta tutto insieme.
 
 ### I campionati: `campionati/NOME.txt`
 

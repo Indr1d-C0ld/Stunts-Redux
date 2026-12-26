@@ -12,6 +12,7 @@
 #include "nucleo/duello.hpp"
 #include "nucleo/gara.hpp"
 #include "nucleo/cronista.hpp"
+#include "nucleo/spettacolo.hpp"
 #include "gioco_annunci.hpp"
 #include "gioco_anteprima.hpp"
 #include "gioco_archivio.hpp"
@@ -59,6 +60,18 @@ struct Sfide {                                     // quante volte si è vinto e
  private:
   std::string file_;
   std::map<std::string, Conto> c_;
+};
+
+// I primati di spettacolo: si vince salendo, e insieme ai punti resta la medaglia. Stesse chiavi dei tempi, e stesse classi separate.
+struct Spettacoli {
+  struct Voto { double punti = 0; int medaglia = -1; std::string auto_; };
+  explicit Spettacoli(std::string file);
+  Voto di(const std::string& pista, const std::string& auto_) const;
+  Voto migliore(const std::string& pista) const;   // con qualunque auto, comunque regolata
+  bool segna(const std::string& pista, const std::string& auto_, double punti, int medaglia);
+ private:
+  std::string file_;
+  std::map<std::string, Voto> v_;                  // "PISTA AUTO"
 };
 
 class Gioco {
@@ -155,6 +168,8 @@ class Gioco {
   SchermoVeste* schermo_veste() { return schermo_veste_.get(); }
   Vesti& vesti() { return vesti_; }
   const Primati& primati() const { return primati_; }
+  const Spettacoli& spettacoli() const { return spettacoli_; }
+  const nucleo::Giuria* giuria() const { return corsa_ ? &corsa_->giuria : nullptr; }
   std::string chiave_mia() const { return chiave_auto(garage_[scelta_]) + (assetti_mia_.di_serie() ? "" : "*"); }      // con l'assetto che c'è adesso
 
  private:
@@ -178,6 +193,7 @@ class Gioco {
     std::string nota;                              // da dire appena arriva
     nucleo::Contatori attorno;                     // applausi, avvistamenti, oggetti abbattuti in questa corsa
     nucleo::Cronista cronista;                     // guarda e conta, per il registro
+    nucleo::Giuria giuria;                         // e questa dà i punti alle acrobazie
     bool scritta = false, primato = false, batte_fantasma = false;      // scritta: è già nel registro
     std::string camp, torna;                       // la chiave del campionato, se è una sua tappa; dove si torna, se è una prova libera
     int segno = 0;                                 // fin dove si è guardato chi è avanti, in tratti da 50 m
@@ -235,6 +251,7 @@ class Gioco {
   std::string ferma(impostazioni::V v) const;      // perché adesso non si può cambiare
   std::vector<std::string> scelte_di(impostazioni::V v) const;
   std::string chiave_tempo() const { return corsa_->chiave + (corsa_->ritmo < 100 && !corsa_->chiave.empty() ? "%lento" : ""); }      // con che nome va il tempo di questa corsa
+  std::string chiave_spettacolo() const { return corsa_->chiave_auto + (listino_mod_.empty() ? "" : "~" + listino_mod_); }      // con un altro listino i punti non si confrontano
   void conta_ritmo();                              // si guida a questa velocità: resta segnato
   void lascia();                                   // fuori dalla corsa, ai menu
   void cambia_danni(int verso);
@@ -284,6 +301,9 @@ class Gioco {
   std::vector<Anteprima> anteprime_;
   Primati primati_;
   Sfide sfide_;
+  Spettacoli spettacoli_;
+  nucleo::Listino listino_;
+  std::string listino_mod_;                        // impronta del listino, se una mod lo cambia
   Nastri nastri_;
   Registro registro_;
   Annunci annunci_;

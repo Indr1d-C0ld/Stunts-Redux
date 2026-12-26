@@ -4,13 +4,13 @@
 
 [![Release](https://img.shields.io/github/v/release/Indr1d-C0ld/Stunts-Redux?label=release)](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6) ![Debian](https://img.shields.io/badge/Debian-13-A81D33) ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C) ![SDL3](https://img.shields.io/badge/SDL-3-1B3A57) [![GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-green)](LICENSE)
 
-**Un simulatore di guida acrobatica in pixel art.** Undici auto simulate pezzo per pezzo, sei avversari che obbediscono alla stessa fisica di chi gioca, sedici piste con salti, giri della morte e avvitamenti, diciannove campionati, un cantiere per costruire le proprie piste, replay, assetti, carrozzeria, meteo, 668 obiettivi, impostazioni voce per voce e una piattaforma aperta per le mod. È ispirato a *Stunts* (1990), ma è un motore nuovo, scritto da zero: C++20 e SDL3, 960×540, 256 colori.
+**Un simulatore di guida acrobatica in pixel art.** Undici auto simulate pezzo per pezzo, sei avversari che obbediscono alla stessa fisica di chi gioca, sedici piste con salti, giri della morte e avvitamenti, diciannove campionati, un cantiere per costruire le proprie piste, replay, assetti, carrozzeria, meteo, una giuria che dà punti alle acrobazie, 704 obiettivi, impostazioni voce per voce e una piattaforma aperta per le mod. È ispirato a *Stunts* (1990), ma è un motore nuovo, scritto da zero: C++20 e SDL3, 960×540, 256 colori.
 
 Il gioco è completo così com'è: **non serve il gioco originale** e non ne contiene i file.
 
 **Per cominciare:** [Scaricare](#scaricare) · [Giocare](#giocare) · [Impostazioni e velocità](#impostazioni-e-velocità-di-gioco) · [Il gamepad](#il-gamepad) · [**English**](#english)
 
-**Il gioco:** [Le piste](#le-piste) · [Il cantiere](#il-cantiere-costruire-piste) · [Gli avversari](#gli-avversari) · [Campionato e classifiche](#campionato-e-classifiche) · [Le auto](#le-auto) · [La fisica](#come-si-muove-lauto) · [L'assetto](#lassetto) · [La carrozzeria](#la-carrozzeria-vestire-lauto) · [Gli interni](#gli-interni) · [I danni](#i-danni) · [Ora e tempo](#ora-e-tempo) · [Attorno alla pista](#la-vita-attorno-alla-pista) · [Replay e fantasma](#replay-e-fantasma) · [Registro e obiettivi](#registro-statistiche-e-obiettivi)
+**Il gioco:** [Le piste](#le-piste) · [Il cantiere](#il-cantiere-costruire-piste) · [Gli avversari](#gli-avversari) · [Campionato e classifiche](#campionato-e-classifiche) · [Le auto](#le-auto) · [La fisica](#come-si-muove-lauto) · [L'assetto](#lassetto) · [La carrozzeria](#la-carrozzeria-vestire-lauto) · [Gli interni](#gli-interni) · [I danni](#i-danni) · [Ora e tempo](#ora-e-tempo) · [Lo spettacolo](#lo-spettacolo) · [Attorno alla pista](#la-vita-attorno-alla-pista) · [Replay e fantasma](#replay-e-fantasma) · [Registro e obiettivi](#registro-statistiche-e-obiettivi)
 
 **Per chi ci mette le mani:** [Le mod](#le-mod) · [Compilare](#compilare) · [Cartelle](#cartelle) · [Prove](#prove) · [File originali](#file-originali) · [Licenza](#licenza)
 
@@ -30,6 +30,7 @@ Il gioco è completo così com'è: **non serve il gioco originale** e non ne con
 | ![Scelta dell'avversario](docs/immagini/avversari.png) | ![Arrivo](docs/immagini/arrivo.png) |
 | ![Replay, la vista del regista](docs/immagini/replay.png) | ![Contro il proprio fantasma](docs/immagini/fantasma.png) |
 | ![Un campionato a metà](docs/immagini/campionato_stagione.png) | ![Il podio](docs/immagini/campionato_podio.png) |
+| ![Una serie di acrobazie aperta](docs/immagini/spettacolo_serie.png) | ![Il giudizio all'arrivo](docs/immagini/spettacolo_arrivo.png) |
 | ![Le impostazioni](docs/immagini/impostazioni_video.png) | ![Studiare i file del gioco, dal gioco](docs/immagini/mod_studio.png) |
 | ![Gli obiettivi](docs/immagini/registro_obiettivi.png) | ![Una corsa nel registro, con la telemetria](docs/immagini/registro_corse.png) |
 
@@ -44,7 +45,7 @@ I pacchetti pronti sono nella pagina delle [release](https://github.com/Indr1d-C
 | **Altri Linux**, x86-64 | `stunts-redux-…-linux-x86_64.tar.gz` | si estrae e si avvia `./stunts`; porta con sé SDL3 |
 
 ```bash
-sudo apt install ./stunts-redux_1.1.0_amd64.deb
+sudo apt install ./stunts-redux_1.2.0_amd64.deb
 ```
 
 `SHA256SUMS.txt` contiene le impronte dei tre file. `stunts.exe` non ha una firma digitale: la prima volta Windows può mostrare l'avviso di SmartScreen.
@@ -110,7 +111,7 @@ Questi sono i tasti di partenza: tutti quelli di guida si cambiano in *Impostazi
 | **Video** | schermo intero, quale monitor, misura della finestra, **riempimento** (in proporzione, stirata su tutto, a multipli interi), pixel puliti, netti o morbidi, righe da monitor a tubo, sincronia verticale, limite di quadri, luminosità, contrasto, saturazione, gamma, colori più distinguibili per tre forme di daltonismo, quantità di fumo e polvere, conta dei quadri |
 | **Audio** | volume generale e otto volumi separati: motore, gomme, vento, urti, pioggia, pubblico, l'altra auto, squilli; stereo o mono, suono in secondo piano. Cambiandone uno se ne sente un assaggio |
 | **Comandi** | gamepad; prontezza di volante e pedali sulla tastiera; **29 azioni con due tasti ciascuna**. Un tasto già usato passa alla nuova azione, e il gioco dice a che cosa serviva |
-| **Strumenti** | cronometro, mappa, navigatore, contagiri, accelerazioni, danni, tempo, distacco, radio, frecce, specchietto e notizie degli obiettivi: uno per uno, o tutti insieme |
+| **Strumenti** | cronometro, mappa, navigatore, contagiri, accelerazioni, danni, tempo, distacco, radio, frecce, spettacolo, specchietto e notizie degli obiettivi: uno per uno, o tutti insieme |
 | **Viste** | vista di partenza, campo visivo, movimento della testa (a zero per chi soffre il mal d'auto), distanza e altezza della telecamera che insegue |
 | **Gioco** | velocità, lingua, danni, pubblico, fantasma, i quattro aiuti, rimessa in pista automatica, pausa quando si cambia finestra, mod |
 
@@ -381,6 +382,40 @@ Dalla scelta della pista o dell'avversario, tasto `C` (X sul Muta), oppure dalla
 
 Fisica, misure e limiti: [docs/ricerca/09_tempo_e_ora.md](docs/ricerca/09_tempo_e_ora.md).
 
+## Lo spettacolo
+
+| | |
+|---|---|
+| ![Una serie aperta: 3.610 punti, per due](docs/immagini/spettacolo_serie.png) | ![Il giudizio all'arrivo: platino](docs/immagini/spettacolo_arrivo.png) |
+
+Una giuria guarda come si guida e dà punti alle acrobazie. Il tempo resta il tempo: lo spettacolo è un secondo modo di vincere sulla stessa pista, e non serve accenderlo.
+
+- **Dieci figure**: salto, capriola, giro della morte, avvitamento, sulla parete, slalom, di traverso, piroetta, su due ruote, sorpasso. Ognuna vale secondo quanto è lunga, veloce o ampia, e un salto atterrato senza strisciare vale di più.
+- **La serie.** Le figure si sommano finché non passano cinque secondi di calma. Ogni figura *diversa* alza il moltiplicatore di mezzo punto, fino a ×5. Un incidente o una rimessa in pista fanno perdere la serie; una botta la chiude senza moltiplicatore.
+- **Ogni auto ha la sua specialità**, che vale di più e ha un nome:
+
+| Auto | Figura | Come si chiama |
+|---|---|---|
+| Acura NSX | slalom | Filo di seta |
+| Audi Sport quattro | di traverso | Coda da rally |
+| Lamborghini Countach | di traverso | Corna di traverso |
+| Ferrari GTO | piroetta | Tarantella |
+| Jaguar XJR-9 | giro della morte | Salto del giaguaro |
+| Lancia Delta | salto | Volo sul colle |
+| Lamborghini LM002 | su due ruote | Rinoceronte ballerino |
+| Porsche 962 | sulla parete | Pipistrello di Le Mans |
+| Porsche 911 | di traverso | Pendolo di Stoccarda |
+| March IndyCar | avvitamento | Cavatappi dell'Indiana |
+| Corvette | piroetta | Ciambella americana |
+
+- **Quattro medaglie per pista**, con soglie calcolate da ciò che la pista offre: valgono da subito anche per quelle costruite nel cantiere. Chi guida pulito prende di solito il bronzo; per l'oro bisogna cercarsele.
+- **Niente trucchi.** Lo stesso pezzo di strada paga una volta sola, quindi girare in tondo non rende.
+- **Primati a parte**, per pista e per auto, con la medaglia accanto nella scelta della pista. Ci sono anche 36 obiettivi.
+
+La giuria legge la fisica e non la tocca: tempi, replay e fantasmi restano identici. Il riquadro in corsa si toglie da *Impostazioni*, *Strumenti*. Il listino è un file che una mod può cambiare, e allora i punti vanno in una classifica separata.
+
+Come sono state scelte le soglie: [docs/ricerca/13_spettacolo.md](docs/ricerca/13_spettacolo.md).
+
 ## La vita attorno alla pista
 
 | | |
@@ -448,7 +483,7 @@ Si registrano i comandi e non le immagini: la fisica è deterministica, quindi l
 
 Dal menu, *Registro e obiettivi*. Quattro pagine: si cambia con Tab o coi dorsali del gamepad.
 
-- **668 obiettivi**, ognuno con la propria icona: 142 serie dal bronzo al platino e 100 imprese da fare in una corsa sola. Ogni auto e ogni avversario hanno i loro. Si raggiungono nel momento in cui succede la cosa, con una notizia e una fanfara che non fermano la gara; quelli che mancano sono in grigio e si colorano man mano che ci si avvicina.
+- **704 obiettivi**, ognuno con la propria icona: 148 serie dal bronzo al platino e 112 imprese da fare in una corsa sola. Ogni auto e ogni avversario hanno i loro. Si raggiungono nel momento in cui succede la cosa, con una notizia e una fanfara che non fermano la gara; quelli che mancano sono in grigio e si colorano man mano che ci si avvicina.
 - Sette imprese chiedono di vincere uno dei campionati sulle piste del 1990, e qualche ultimo grado conta più piste di quante ce ne siano comprese: ci si arriva anche con le proprie, con quelle delle mod o con quelle originali.
 - **Le corse**, tutte, anche quelle lasciate a metà: trenta misure ciascuna e la telemetria ogni 10 metri (velocità, giri, pedali, accelerazioni, quota), con il distacco dal primato punto per punto.
 - **Il taccuino**: chi si è avvistato attorno alla pista.
@@ -456,7 +491,7 @@ Dal menu, *Registro e obiettivi*. Quattro pagine: si cambia con Tab o coi dorsal
 
 Sono file di testo e CSV nella cartella del giocatore, sotto `registro/`: si aprono con O. Le corse con auto di mod hanno conti separati. I primati e le sfide fatti prima che il registro esistesse contano già.
 
-![Le 668 icone](docs/immagini/tutti_gli_obiettivi.png)
+![Le 704 icone](docs/immagini/tutti_gli_obiettivi.png)
 
 Come funziona e come sono state scelte le soglie: [docs/ricerca/08_registro_e_obiettivi.md](docs/ricerca/08_registro_e_obiettivi.md).
 
@@ -510,12 +545,12 @@ Le undici carrozzerie sono ridisegnate una per una guardando le foto delle auto 
 | ![La schermata delle mod](docs/immagini/mod.png) | ![Il garage con un'auto in più](docs/immagini/garage_mod.png) |
 | ![Studia il gioco: la scheda di un'auto](docs/immagini/mod_studio.png) | ![Altro: opzioni, gruppi, ricerca, cestino](docs/immagini/mod_altro.png) |
 
-Chiunque può aggiungere o cambiare **auto, carrozzerie, vesti e livree, cruscotti, avversari, piste, stampi, profili di gamepad, scenari, abitanti, caratteri, testi, obiettivi, icone e campionati**. Una mod è una cartella di file di testo e immagini, senza codice: si guarda dentro con un editor qualunque.
+Chiunque può aggiungere o cambiare **auto, carrozzerie, vesti e livree, cruscotti, avversari, piste, stampi, profili di gamepad, scenari, abitanti, caratteri, testi, obiettivi, icone, campionati e il listino dello spettacolo**. Una mod è una cartella di file di testo e immagini, senza codice: si guarda dentro con un editor qualunque.
 
 - **Si installa** trascinando un `.stuntsmod` sulla finestra, o dalla voce *Mod* del menu. Prima si vede chi l'ha fatta, che cosa contiene e con che licenza.
 - **Si accende, si spegne e si ordina** in gioco: se due mod cambiano la stessa cosa vince quella più in basso, e il gioco lo dice.
 - **Si crea** dal gioco, con `N`: nasce già pronta da modificare, e tornando nella schermata il gioco rilegge da solo i file cambiati.
-- **Si studia da dentro.** *Tab*, *Studia il gioco*: tutti i file con cui è fatto il gioco, divisi in sedici generi, si leggono lì, ognuno con la sua pagina di guida, e con `Invio` si copiano in una mod per cambiarli.
+- **Si studia da dentro.** *Tab*, *Studia il gioco*: tutti i file con cui è fatto il gioco, divisi in diciassette generi, si leggono lì, ognuno con la sua pagina di guida, e con `Invio` si copiano in una mod per cambiarli.
 - **Può lasciare delle scelte.** Chi la scrive dichiara le opzioni, chi la usa le cambia dal menu: *Notte fonda* ha la luna alta, piena o coperta.
 - **Si raggruppa.** Un gruppo è un insieme di mod col suo ordine: uno per ogni modo di giocare, e si passa dall'uno all'altro in un colpo.
 - **Si cerca, si filtra, si riprende.** Ricerca per nome, autore o contenuto; quelle tolte stanno nel cestino e tornano con `Invio`. Ogni mod dice che cosa sostituisce e chi, sopra di lei, ha preso il suo posto.
@@ -565,9 +600,9 @@ La versione per Windows si compila da Linux con [llvm-mingw](https://github.com/
 engine/costruisci.sh --prove
 ```
 
-Sono 188. Quelle che hanno bisogno delle piste del 1990 si saltano da sole dove i file non ci sono: ne restano 123.
+Sono 195. Quelle che hanno bisogno delle piste del 1990 si saltano da sole dove i file non ci sono: ne restano 130.
 
-Prestazioni contro i valori pubblicati, 41 piste chiuse, senza gradini e con la carreggiata libera, giri completi ripetibili bit per bit, finestre di velocità dei salti verificate saltando e mai chieste più basse del necessario, strade senza onde dove si torcono, traiettoria senza spigoli dopo i salti, frenata finita prima dei dossi, la LM002 pulita dove si ribaltava, nessun gradino dove due salti si incrociano, guida coi soli tasti, avvitamento preso piano e veloce, tavolozze, quadri ripetibili, frequenza degli scoppi di ogni motore. Per i danni: ogni auto diversa dalle altre, più forte si picchia più si rompe, un tocco non lascia guasti, ogni guasto cambia la guida, l'officina ripara la meccanica e non la carrozzeria, un'auto intatta corre identica con i danni accesi o spenti, il disegno si piega quanto dice la fisica. Per gli avversari: ordine e distacchi dell'originale, duelli ripetibili, urti che conservano la quantità di moto, scia, sorpassi puliti, auto ferme che non fanno da tappo, la coda nell'avvitamento, colori dei ritratti, il giro completo dei menu fino alla rivincita. Per i gamepad: ogni profilo completo e riletto identico, il Muta riconosciuto via cavo e via Bluetooth, risposta delle levette, taratura, vibrazione. Per il cantiere: ogni pezzo girato e specchiato contro la geometria vera, le piste originali riscritte byte per byte e in codice, stampi, archivio, l'editor usato con mouse, tasti e gamepad, la prova in pista e il ritorno. Per il telaio: ogni ruota porta il suo peso, una caduta non restituisce più di quello che ha preso, la scocca si corica e affonda sulle sue molle, lo sterzo insegue le mani, i pedali muovono il muso in volo, ogni auto ha un carattere diverso, i pannelli allentati si aprono e si richiudono. Per le mod: carta d'identità, pacchi rovinati, conflitti, ricarica, primati separati, file scritti a caso che non fanno mai cadere il gioco. Per replay e fantasma: ogni salto nel tempo ritrova la stessa corsa bit per bit, un file riletto la rifà identica, seimila file rovinati e nessuna caduta, le piste del 1990 mai nei file, tre classi di fantasmi separate, tutto anche col solo gamepad. Per il registro: ogni icona diversa e disegnabile, ogni corsa scritta una volta sola, i conti rifatti da zero che tornano uguali, le corse con le mod a parte, una riga rovinata che non porta via le altre. Il tempo: asciutto identico a prima a ogni ora, stessa pioggia stessa corsa, primati che non si mescolano. Per il campionato: ogni pista, auto e icona nominata esiste, punti e spareggi, una stagione intera giocata dai menu con ripartenze, ritiro e gioco chiuso a metà, le corse in disparte identiche se rifatte, i tempi delle classifiche ricorsi. Per la carrozzeria: la fisica non la vede, ogni livrea, cerchio e accessorio di ogni auto si dipinge davvero, si annulla, si salva e si ritrova, il replay ricorda la sua, un valore sconosciuto non ferma la corsa. Per la vita attorno alla pista: nessuno a meno di tre metri dall'asfalto, nessuno toccato da un'auto lanciata sulla gente fino a 240 km/h, la corsa identica con e senza pubblico, ogni abitante del taccuino che si può incontrare davvero, ogni suono udibile e mai saturo. Per gli interni: undici plance diverse, niente fra gli occhi e la strada, ogni spia che si accende e che le mani non coprono, i file sbagliati che dicono riga e motivo. Per le impostazioni: l'immagine tocca i bordi della finestra a ogni misura, ogni voce scritta e riletta uguale, un tasto che non fa mai due cose, i colori e il suono di serie identici a prima, la stessa corsa al 50, al 100 e al 200 per cento, il tempo al rallentatore messo da parte.
+Prestazioni contro i valori pubblicati, 41 piste chiuse, senza gradini e con la carreggiata libera, giri completi ripetibili bit per bit, finestre di velocità dei salti verificate saltando e mai chieste più basse del necessario, strade senza onde dove si torcono, traiettoria senza spigoli dopo i salti, frenata finita prima dei dossi, la LM002 pulita dove si ribaltava, nessun gradino dove due salti si incrociano, guida coi soli tasti, avvitamento preso piano e veloce, tavolozze, quadri ripetibili, frequenza degli scoppi di ogni motore. Per i danni: ogni auto diversa dalle altre, più forte si picchia più si rompe, un tocco non lascia guasti, ogni guasto cambia la guida, l'officina ripara la meccanica e non la carrozzeria, un'auto intatta corre identica con i danni accesi o spenti, il disegno si piega quanto dice la fisica. Per gli avversari: ordine e distacchi dell'originale, duelli ripetibili, urti che conservano la quantità di moto, scia, sorpassi puliti, auto ferme che non fanno da tappo, la coda nell'avvitamento, colori dei ritratti, il giro completo dei menu fino alla rivincita. Per i gamepad: ogni profilo completo e riletto identico, il Muta riconosciuto via cavo e via Bluetooth, risposta delle levette, taratura, vibrazione. Per il cantiere: ogni pezzo girato e specchiato contro la geometria vera, le piste originali riscritte byte per byte e in codice, stampi, archivio, l'editor usato con mouse, tasti e gamepad, la prova in pista e il ritorno. Per il telaio: ogni ruota porta il suo peso, una caduta non restituisce più di quello che ha preso, la scocca si corica e affonda sulle sue molle, lo sterzo insegue le mani, i pedali muovono il muso in volo, ogni auto ha un carattere diverso, i pannelli allentati si aprono e si richiudono. Per le mod: carta d'identità, pacchi rovinati, conflitti, ricarica, primati separati, file scritti a caso che non fanno mai cadere il gioco. Per replay e fantasma: ogni salto nel tempo ritrova la stessa corsa bit per bit, un file riletto la rifà identica, seimila file rovinati e nessuna caduta, le piste del 1990 mai nei file, tre classi di fantasmi separate, tutto anche col solo gamepad. Per il registro: ogni icona diversa e disegnabile, ogni corsa scritta una volta sola, i conti rifatti da zero che tornano uguali, le corse con le mod a parte, una riga rovinata che non porta via le altre. Il tempo: asciutto identico a prima a ogni ora, stessa pioggia stessa corsa, primati che non si mescolano. Per il campionato: ogni pista, auto e icona nominata esiste, punti e spareggi, una stagione intera giocata dai menu con ripartenze, ritiro e gioco chiuso a metà, le corse in disparte identiche se rifatte, i tempi delle classifiche ricorsi. Per la carrozzeria: la fisica non la vede, ogni livrea, cerchio e accessorio di ogni auto si dipinge davvero, si annulla, si salva e si ritrova, il replay ricorda la sua, un valore sconosciuto non ferma la corsa. Per la vita attorno alla pista: nessuno a meno di tre metri dall'asfalto, nessuno toccato da un'auto lanciata sulla gente fino a 240 km/h, la corsa identica con e senza pubblico, ogni abitante del taccuino che si può incontrare davvero, ogni suono udibile e mai saturo. Per gli interni: undici plance diverse, niente fra gli occhi e la strada, ogni spia che si accende e che le mani non coprono, i file sbagliati che dicono riga e motivo. Per le impostazioni: l'immagine tocca i bordi della finestra a ogni misura, ogni voce scritta e riletta uguale, un tasto che non fa mai due cose, i colori e il suono di serie identici a prima, la stessa corsa al 50, al 100 e al 200 per cento, il tempo al rallentatore messo da parte. Per lo spettacolo: la corsa identica con e senza giuria, gli stessi punti a rifarla uguale, un salto rifatto dopo una rimessa che non paga due volte, il girare in tondo che non rende, i punti di un listino cambiato tenuti in disparte.
 
 Il pilota automatico, con la stessa fisica di chi gioca, ha provato ogni auto su ogni pista con i danni reali accesi: 451 arrivi su 451, 433 senza un errore (24/12/2026). Prima del telaio vivo erano 449: un'auto che affonda e rimbalza perdona meno, e tre errori su quattro sono su rampe e viadotti, e dieci su ventiquattro sono della 911. Coi soli tasti tutte le auto finiscono la pista d'esempio. I sei avversari, sulle stesse prove: 2706 arrivi su 2706, 2603 senza un errore; in 330 gare a due sono arrivati sempre. Tabelle in [docs/00_VISIONE.md](docs/00_VISIONE.md#collaudo).
 
@@ -609,7 +644,8 @@ Fino a dicembre 2026 qui c'era un compagno per il gioco DOS, scritto in Python, 
 - **Six rivals on the same physics as you.** No rubber band, no made-up times: the leaderboards come from 3762 races that were actually driven.
 - **Sixteen tracks** in five settings, with jumps, loops, corkscrews, pipes, dirt and ice, plus a full track editor.
 - **Nineteen championships**: eight run on the included tracks, eleven need the original 1990 track files.
-- Replays and ghosts, setups, paint shop, damage, weather, time of day, a living trackside, telemetry, 668 achievements, gamepad profiles and an open, data-only mod platform.
+- **A show to put on**: judges recognise ten kinds of stunt and score them live. Different figures in a row raise a multiplier up to ×5, a crash loses the chain, every car has a speciality of its own, and each track, including the ones you build, has four medals.
+- Replays and ghosts, setups, paint shop, damage, weather, time of day, a living trackside, telemetry, 704 achievements, gamepad profiles and an open, data-only mod platform.
 - **Granular settings**: screen fill (in proportion, stretched, whole multiples), separate volumes, 29 remappable actions, each instrument on or off, field of view, colour-blind help, and **game speed** from half to double. Slow-motion times are kept apart from real records.
 - **Study the game from inside**: every data file can be read in the Mods screen, next to its own guide page, and copied into a mod.
 
@@ -617,7 +653,7 @@ Fino a dicembre 2026 qui c'era un compagno per il gioco DOS, scritto in Python, 
 |---|---|
 | ![The championship newspaper in English](docs/immagini/campionato_inglese.png) | ![The settings in English](docs/immagini/impostazioni_inglese.png) |
 
-**Install.** Get the package for your system from the [latest release](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest). On Windows 10 or 11, extract the whole zip and open `stunts.exe`; it is not code-signed, so SmartScreen may warn you the first time. On Debian 13, run `sudo apt install ./stunts-redux_1.1.0_amd64.deb`. On other x86-64 Linux systems, extract the tar.gz and run `./stunts`.
+**Install.** Get the package for your system from the [latest release](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest). On Windows 10 or 11, extract the whole zip and open `stunts.exe`; it is not code-signed, so SmartScreen may warn you the first time. On Debian 13, run `sudo apt install ./stunts-redux_1.2.0_amd64.deb`. On other x86-64 Linux systems, extract the tar.gz and run `./stunts`.
 
 **Switch to English.** The game starts in Italian. From the main menu choose *Impostazioni*, press Page Up to reach the last page (*Gioco*), go down to *Lingua* and press the right arrow: the translation covers the whole game and is remembered.
 

@@ -7,8 +7,8 @@
   <summary>Stunt driving simulator in pixel art</summary>
   <summary xml:lang="it">Simulatore di guida acrobatica in pixel art</summary>
   <description>
-    <p>Eleven cars simulated part by part, six rivals who obey the same physics, championships, a track editor, replays, setups, paint shop, weather and 668 achievements. Offline. The interface is in Italian, with a complete English translation included as a mod.</p>
-    <p xml:lang="it">Undici auto simulate pezzo per pezzo, sei avversari con la stessa fisica di chi gioca, campionati, un cantiere delle piste, replay, assetti, carrozzeria, meteo e 668 obiettivi. Senza rete.</p>
+    <p>Eleven cars simulated part by part, six rivals who obey the same physics, championships, a track editor, replays, setups, paint shop, weather and 704 achievements. Offline. The interface is in Italian, with a complete English translation included as a mod.</p>
+    <p xml:lang="it">Undici auto simulate pezzo per pezzo, sei avversari con la stessa fisica di chi gioca, campionati, un cantiere delle piste, replay, assetti, carrozzeria, meteo e 704 obiettivi. Senza rete.</p>
   </description>
   <launchable type="desktop-id">it.melchior.stunts.desktop</launchable>
   <url type="homepage">https://github.com/Indr1d-C0ld/Stunts-Redux</url>

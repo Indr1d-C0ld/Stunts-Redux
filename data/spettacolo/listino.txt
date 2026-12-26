@@ -1,0 +1,32 @@
+# Lo spettacolo: quanto vale ogni acrobazia.
+#   figura CHIAVE | Nome | punti di base | punti per unità | unità | tetto
+#   firma AUTO | figura | quante volte vale | Nome       ciò che quell'auto sa fare come nessun'altra
+# Le chiavi sono fisse, perché è il gioco a riconoscerle; nomi e valori si cambiano. Chi cambia i valori ha primati a parte.
+
+figura salto     | Salto               |  100 |  12  | m     |  2500
+figura capriola  | Capriola            | 2000 |   5  | gradi | 10000
+figura giro      | Giro della morte    |  400 |   5  | km/h  |  1500
+figura vite      | Avvitamento         |  600 |   6  | km/h  |  1500
+figura parete    | Sulla parete        |  150 | 200  | s     |  1500
+figura slalom    | Slalom              |  100 |   4  | km/h  |  1000
+figura deriva    | Di traverso         |   50 |   6  | m     |  2000
+figura piroetta  | Piroetta            | 1000 |   2  | gradi |  3500
+figura due_ruote | Su due ruote        |  300 | 500  | s     |  4000
+figura sorpasso  | Sorpasso            |  500 |   0  |       |   500
+
+# la serie: secondi di calma prima che si incassi, quanto sale il moltiplicatore a ogni figura diversa, e fin dove
+respiro 5
+scatto 0.5
+massimo 5
+
+firma ANSX | slalom    | 1.5  | Filo di seta
+firma AUDI | deriva    | 1.4  | Coda da rally
+firma COUN | deriva    | 1.5  | Corna di traverso
+firma FGTO | piroetta  | 1.5  | Tarantella
+firma JAGU | giro      | 1.35 | Salto del giaguaro
+firma LANC | salto     | 1.35 | Volo sul colle
+firma LM02 | due_ruote | 1.5  | Rinoceronte ballerino
+firma P962 | parete    | 1.5  | Pipistrello di Le Mans
+firma PC04 | deriva    | 1.5  | Pendolo di Stoccarda
+firma PMIN | vite      | 1.35 | Cavatappi dell'Indiana
+firma VETT | piroetta  | 1.5  | Ciambella americana

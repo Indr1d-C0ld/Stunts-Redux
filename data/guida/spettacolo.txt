@@ -1,0 +1,15 @@
+Quanto vale ogni acrobazia. Un file solo, spettacolo/listino.txt, che prende il posto di quello del gioco.
+  figura deriva | Di traverso | 50 | 6 | m | 2000
+  firma COUN | deriva | 1.5 | Corna di traverso
+  respiro 5
+
+= Le figure
+Dopo la chiave: nome, punti di base, punti per ogni unità di misura, unità, tetto. Le chiavi sono dieci e ci vogliono tutte: salto, capriola, giro, vite, parete, slalom, deriva, piroetta, due_ruote, sorpasso. È il gioco a riconoscerle; la mod decide come si chiamano e quanto valgono.
+
+= Le specialità
+Una riga firma dà a un'auto una figura che vale di più, da 1 a 5 volte, con un nome suo. Va bene anche per l'auto di una mod.
+
+= La serie
+respiro: i secondi di calma prima che si incassi. scatto: quanto sale il moltiplicatore a ogni figura diversa. massimo: fin dove arriva.
+
+Se cambiano i valori, i primati di spettacolo vanno in una classifica a parte e i punti non entrano nella carriera. Se cambiano solo i nomi, no.

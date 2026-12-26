@@ -65,7 +65,7 @@ void Gioco::applica() {
   if (!corsa_) return;
   Regia& r = *corsa_->regia;
   r.informazioni = scelte_.si(V::strumenti); r.note = scelte_.si(V::note); r.specchietto = scelte_.si(V::specchio);
-  r.mostra = {scelte_.si(V::cronometro), scelte_.si(V::mappa), scelte_.si(V::tachimetro), scelte_.si(V::spinte), scelte_.si(V::guasti), scelte_.si(V::cielo), scelte_.si(V::distacco), scelte_.si(V::radio), scelte_.si(V::frecce)};
+  r.mostra = {scelte_.si(V::cronometro), scelte_.si(V::mappa), scelte_.si(V::tachimetro), scelte_.si(V::spinte), scelte_.si(V::guasti), scelte_.si(V::cielo), scelte_.si(V::distacco), scelte_.si(V::radio), scelte_.si(V::frecce), scelte_.si(V::spettacolo)};
   r.occhi = {static_cast<double>(scelte_.di(V::campo)), scelte_.cento(V::testa), scelte_.cento(V::distanza), scelte_.cento(V::quota)};
   r.nuvole = scelte_.di(V::fumo);
   r.ritmo = static_cast<int>(ritmo() * 100 + 0.5);
@@ -87,7 +87,7 @@ void Gioco::conta_ritmo() {
   if (demo_ || g.fase != Fase::corsa || q >= corsa_->ritmo) return;
   const bool prima = corsa_->ritmo >= 100;
   corsa_->ritmo = q;
-  if (prima && !prova_ && corsa_->vale) { corsa_->regia->migliore = primati_.di(chiave_tempo(), corsa_->chiave_auto); avviso("al rallentatore: questo tempo va a parte"); }
+  if (prima && !prova_ && corsa_->vale) { corsa_->regia->migliore = primati_.di(chiave_tempo(), corsa_->chiave_auto); corsa_->regia->spettacolo_migliore = spettacoli_.di(chiave_tempo(), chiave_spettacolo()).punti; avviso("al rallentatore: questo tempo va a parte"); }
 }
 
 void Gioco::apri_impostazioni(int pagina) {

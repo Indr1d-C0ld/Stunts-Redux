@@ -1,0 +1,130 @@
+categoria spettacolo | Spettacolo | tondo | stelle | arancio
+
+serie punti_spettacolo
+conta spettacolo
+gradi 5000 100000 1000000 5000000
+unita punti
+nomi Numero d'apertura | In cartellone | Tournée mondiale | Il più grande spettacolo su ruote
+dice Raccogli {n} punti di spettacolo in tutto.
+icone biglietto | tabellone ; stella 0 -9 *0.4 | globo ; stella 9 -9 *0.45 | tenda 0 2 ; corona 0 -12 *0.5
+
+serie figure
+conta figure
+gradi 20 300 2500 10000
+nomi Prime mosse | Repertorio | Senza controfigura | Diecimila modi di spaventare un passeggero
+dice Fai riconoscere {n} figure alla giuria.
+icone scarpetta | taccuino ; saetta_doppia 5 5 *0.5 | rete ; auto:VETT_lato 0 -7 *0.6 @-12 | sedia ; auto:COUN_muso 0 -5 *0.55 @20
+
+serie serie_punti
+conta max/serie
+gradi 1000 3000 8000 16000
+unita punti
+nomi Una tira l'altra | Carambola | Reazione a catena | Non si ferma più
+dice Incassa una serie da {n} punti.
+icone ciliegie | domino_fila | catena ; fulmine 7 -6 *0.6 | tornado ; ruota 0 6 *0.4
+
+serie traversi
+conta figure/figura:deriva
+gradi 10 150 1000 4000
+nomi Il lato giusto | Tergicristallo umano | Il finestrino è il mio parabrezza | Granchio imperiale
+dice Fai {n} derapate che piacciono alla giuria.
+icone deriva | tergicristallo ; deriva 5 6 *0.55 | finestrino ; deriva 0 5 *0.65 | gambero ; corona 0 -12 *0.5
+
+serie atterrati
+conta atterraggi_puliti
+gradi 10 120 800 3000
+nomi In punta di piedi | Come una piuma | Bacio alla pista | Gatto delle undici vite
+dice Atterra {n} volte senza strisciare la scocca.
+icone scarpetta 0 -4 *0.8 ; rampa 0 9 *0.5 | piuma | ^asfalto ; bocca 0 -3 | gatto ; paracadute 0 -9 *0.55
+
+serie platea
+conta spett_oro/pista:*
+gradi 1 5 12 30
+nomi Oro di scena | Stella fissa | Serata d'onore | Museo delle meraviglie
+dice Prendi l'oro di spettacolo su {n} piste.
+uno Prendi l'oro di spettacolo su una pista.
+icone medaglia ; ciak 7 7 *0.45 | stella ; medaglia 0 5 *0.45 | podio ; sfera_cristallo 0 -8 *0.5 | museo ; medaglia 0 4 *0.5
+
+impresa spett_numero_completo
+metallo oro
+se diverse >= 4
+nome Quattro numeri in uno
+dice Metti quattro figure diverse nella stessa serie.
+icona cinque 0 0 *0.8 ; catena 7 8 *0.5
+
+impresa spett_varieta
+metallo platino
+se diverse >= 6
+nome Gran varietà
+dice Metti sei figure diverse nella stessa serie.
+icona tenda 0 3 ; saetta_doppia 0 -8 *0.6
+
+impresa spett_standing
+metallo platino
+se arrivo = 1 e medaglia >= 4
+nome Pubblico in delirio
+dice Prendi il platino di spettacolo su una pista.
+icona megafono ; stella 9 -9 *0.5
+
+impresa spett_bello_veloce
+metallo oro
+se arrivo = 1 e medaglia >= 3 e primato = 1
+nome Bello e veloce
+dice Oro di spettacolo e miglior tempo nella stessa corsa.
+icona cronometro ; farfalla 7 -6 *0.6
+
+impresa spett_senza_sbavature
+metallo oro
+se arrivo = 1 e medaglia >= 2 e rimesse = 0 e serie_perse = 0 e intatta = 1
+nome Senza una sbavatura
+dice Argento di spettacolo con l'auto intatta e nessuna serie persa.
+icona gemma ; scintille 0 0 *0.8
+
+impresa spett_trottola
+metallo argento
+se figura:piroetta >= 1
+nome Giro e riparto
+dice Fai una piroetta completa e riparti senza fermarti.
+icona trottola
+
+impresa spett_trottole
+metallo platino
+se figura:piroetta >= 4
+nome Il valzer delle gomme
+dice Quattro piroette in una corsa sola.
+icona trottola -6 -4 *0.65 ; trottola 7 5 *0.65
+
+impresa spett_capriola_giusta
+metallo platino
+se figura:capriola >= 1
+nome E l'auto disse: ancora!
+dice Fai una capriola in volo e atterra sulle ruote.
+icona astronauta ; freccia_giu 9 7 *0.5
+
+impresa spett_equilibrista
+metallo oro
+se figura:due_ruote >= 3
+nome Nervi saldi
+dice Tre passaggi su due ruote in una corsa sola.
+icona fune ; ruota 0 -7 *0.5
+
+impresa spett_ghiaccio_fino
+metallo oro
+se arrivo = 1 e scenario = 2 e figura:deriva >= 8
+nome Pattinaggio artistico
+dice Otto derapate in una corsa sulle Alpi, e il traguardo.
+icona ghiaccio ; deriva 0 3 *0.6
+
+impresa spett_addio
+metallo argento
+se serie_perse >= 5
+nome Il finale non è venuto
+dice Perdi cinque serie in una corsa sola.
+icona uovo_fritto
+
+impresa spett_firme
+metallo oro
+se firme >= 6
+nome Marchio di fabbrica
+dice Fai sei volte, in una corsa sola, la specialità della tua auto.
+icona marchio ; penna 7 6 *0.55

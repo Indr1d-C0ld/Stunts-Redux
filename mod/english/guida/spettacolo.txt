@@ -1,0 +1,15 @@
+What each stunt is worth. A single file, spettacolo/listino.txt, which replaces the game's own.
+  figura deriva | Sideways | 50 | 6 | m | 2000
+  firma COUN | deriva | 1.5 | Horns sideways
+  respiro 5
+
+= The figures
+After the key: name, base points, points per unit measured, unit, ceiling. There are ten keys and all are needed: salto (jump), capriola (somersault), giro (loop), vite (corkscrew), parete (wall), slalom, deriva (drift), piroetta (spin), due_ruote (two wheels), sorpasso (overtake). The game recognises them; the mod decides their names and their value.
+
+= The specialities
+A firma line gives a car one figure that is worth more, from 1 to 5 times, with a name of its own. It works for a mod's car too.
+
+= The chain
+respiro: seconds of calm before the chain is banked. scatto: how much the multiplier grows with each different figure. massimo: how far it goes.
+
+If the values change, show records go to a separate table and the points do not count towards the career. If only the names change, they do.

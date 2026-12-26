@@ -64,6 +64,7 @@ const std::vector<Riga>& righe() {
     {V::distacco, "strumenti.distacco", 3, "Distacco", "Quanto si è avanti o indietro rispetto all'avversario o al fantasma.", 0, 1, 1, 1, "", SINO},
     {V::radio, "strumenti.radio", 3, "Radio dell'avversario", "Il suo volto e ciò che dice.", 0, 1, 1, 1, "", SINO},
     {V::frecce, "strumenti.frecce", 3, "Frecce ai lati", "Avvertono quando l'altra auto è accanto e non si vede.", 0, 1, 1, 1, "", SINO},
+    {V::spettacolo, "strumenti.spettacolo", 3, "Spettacolo", "Le acrobazie riconosciute dalla giuria, la serie aperta e i punti. Senza, si contano lo stesso: medaglie e primati si leggono nella scelta della pista.", 0, 1, 1, 1, "", SINO},
     {V::specchio, "strumenti.specchio", 3, "Specchietto", "Spento resta grigio, e il computer disegna una scena sola invece di due.", 0, 1, 1, 1, "", SINO},
     {V::annunci, "strumenti.annunci", 3, "Obiettivi raggiunti", "La notizia che scende dall'alto. Senza, gli obiettivi si guadagnano lo stesso e si leggono nel registro.", 0, 2, 1, 2, "", {"no", "solo nei menu", "sempre"}},
     // ---- viste
