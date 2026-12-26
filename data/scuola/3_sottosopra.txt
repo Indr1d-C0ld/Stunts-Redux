@@ -1,0 +1,46 @@
+capitolo sottosopra | Sottosopra | La gravità è un'opinione, purché si vada abbastanza forte.
+
+lezione giro
+titolo Il giro della morte
+auto COUN
+pista ANELLO
+insegna In cima all'anello è la velocità a tenerti sulla strada. Si entra dritti, col piede giù, e si guarda la striscia in mezzo fino in fondo: sterzare a testa in giù funziona, ma al contrario di come te lo aspetti.
+consiglio Troppo piano si cade; troppo forte ti schiaccia, ma si passa.
+serve giri_morte >= 1 | Il giro completo
+serve rimesse = 0 | Mai rimesso in pista
+misura testa_kmh | Velocità a testa in giù | km/h
+medaglie 55 65 73 77
+maestro 0.76
+gesto 189 2.5 gas=0 freno=0.5
+gesto 820 2.4 gas=1
+
+lezione vite
+titolo L'avvitamento
+auto ANSX
+pista VITE
+insegna La strada ruota su se stessa e l'auto con lei. Con lo sterzo assistito le mani tengono la strada da sole e tu scegli se stare a destra o a sinistra del centro; senza, bisogna seguirla.
+consiglio Al centro della strada si gira meno: è lì che si sta comodi.
+serve viti >= 1 | L'avvitamento completo
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 97 85 79 74.5
+
+lezione tubo
+titolo Dentro il tubo
+auto FGTO
+pista TUBO
+insegna Due blocchi chiudono il tubo in basso, e l'unica strada è la parete. Si sale sterzando piano, molto prima del blocco, e si ridiscende da soli: la forza che ti tiene su è la stessa della curva.
+consiglio Scegli il lato appena entri. Cambiare idea a metà costa un paraurti.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 98 86 80 74.5
+
+lezione catino
+titolo Il catino
+auto VETT
+pista CATINO
+insegna Quattro paraboliche. La strada inclinata fa metà del lavoro della gomma: si può entrare molto più forte di quanto sembri, a patto di stare dove la pendenza è quella giusta per la tua velocità.
+consiglio Più vai forte, più la strada ti porta in alto: lasciala fare, ma non fino al bordo.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 75 66 61 57.5

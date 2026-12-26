@@ -185,7 +185,7 @@ TEST_CASE("l'elenco dei replay: salvare, guardare, sfidare, cambiare nome, togli
     m.indietro(); m.indietro(); REQUIRE(g.dove() == Gioco::Dove::avversario);
     for (int i = 0; i < 3; ++i) m.indietro();
     REQUIRE(g.dove() == Gioco::Dove::titolo);
-    for (int i = 0; i < 4; ++i) m.fai([](Tasti& k) { k.giu = true; });
+    for (int i = 0; i < 5; ++i) m.fai([](Tasti& k) { k.giu = true; });
     m.conferma();
     REQUIRE(g.dove() == Gioco::Dove::elenco);
     auto& e = *g.schermo_elenco();

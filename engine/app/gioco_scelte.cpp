@@ -71,7 +71,7 @@ void Gioco::applica() {
   r.ritmo = static_cast<int>(ritmo() * 100 + 0.5);
   if (dove_ == Dove::replay || corsa_->da_file) return;      // lì vista e aiuti sono quelli della corsa registrata
   if (cambiata_v_ == V::vista && r.vista != vista_) { r.vista = vista_; r.azzera(); }
-  if (!demo_) corsa_->gara->auto_.aiuti = aiuti_;
+  if (!demo_) corsa_->gara->auto_.aiuti = aiuti_ora();
 }
 
 double Gioco::ritmo() const {
@@ -87,7 +87,8 @@ void Gioco::conta_ritmo() {
   if (demo_ || g.fase != Fase::corsa || q >= corsa_->ritmo) return;
   const bool prima = corsa_->ritmo >= 100;
   corsa_->ritmo = q;
-  if (prima && !prova_ && corsa_->vale) { corsa_->regia->migliore = primati_.di(chiave_tempo(), corsa_->chiave_auto); corsa_->regia->spettacolo_migliore = spettacoli_.di(chiave_tempo(), chiave_spettacolo()).punti; avviso("al rallentatore: questo tempo va a parte"); }
+  if (prima && corsa_->lezione) avviso("al rallentatore si impara, ma il voto si prende a velocità piena");
+  else if (prima && !prova_ && corsa_->vale) { corsa_->regia->migliore = primati_.di(chiave_tempo(), corsa_->chiave_auto); corsa_->regia->spettacolo_migliore = spettacoli_.di(chiave_tempo(), chiave_spettacolo()).punti; avviso("al rallentatore: questo tempo va a parte"); }
 }
 
 void Gioco::apri_impostazioni(int pagina) {

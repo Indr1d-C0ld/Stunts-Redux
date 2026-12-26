@@ -14,3 +14,4 @@ struct Anteprima {
   std::vector<std::pair<float, float>> via;        // 0..1 nella griglia
   std::vector<std::uint8_t> celle, terreni;
 };
+Anteprima fai_anteprima(const std::string& file, const std::string& titolo);      // la costruisce: qualche decimo di secondo

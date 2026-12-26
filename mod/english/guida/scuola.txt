@@ -1,0 +1,25 @@
+The lessons of the stunt driving school. A lesson is a car, a track, what it teaches, what it takes and four medals. Any mod can add more, even in a chapter of its own, and the game lines them up with the others.
+  capitolo mio | My chapter | A sentence about it.
+  lezione curva_lunga
+  titolo The long corner
+  auto VETT
+  pista OVALE
+  insegna What you learn, in three or four lines.
+  serve rimesse = 0 | Never put back on the track
+  misura tempo | Time | tempo
+  medaglie 90 80 70 60
+
+= Where you drive
+The track is a file name without extension: the game looks in scuola/piste first, then in piste. The track editor saves in both formats; here you need the .TRK.
+cielo pioggia notte: weather and time of day. rivale BR: the lesson becomes a duel; after the rival you may write the code of their car.
+senza cambio abs trazione sterzo: the aids that are switched off for that lesson.
+
+= How it is judged
+serve is a condition written like those of the achievements, followed by the words the player reads: up to five of them. misura is a number from the race report: tempo, volo_metri, deriva, vmax, spettacolo. The four medals go from bronze to platinum; if the numbers go down, less is better.
+
+= The instructor
+Pressing M shows the instructor, who drives the same car with the same physics as the player.
+  maestro 0.85
+  gesto 420 1.5 traverso=30 gas=0.6
+maestro is how much of the grip they use. gesto says at which metre, for how many seconds and what: mano, gas=, freno=, sterzo=, or traverso= (degrees, to the right if positive), piroetta=destra, bilico= (degrees on two wheels).
+If the instructor cannot do it, the lesson is too hard or the move is wrong: watch and correct it.

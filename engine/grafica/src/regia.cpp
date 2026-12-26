@@ -86,6 +86,7 @@ void Regia::avanza(double dt, const Comandi& c) {
   const Veicolo& v = chi().auto_;
   tempo_ += dt;
   dal_volo_ += dt;
+  dal_voto_ = lezione.finita ? dal_voto_ + dt : 0;
   dal_guaio_ = chi().fase == Fase::incidente ? dal_guaio_ + dt : 0;
   freno_ = c.freno;
   letture_.aggiorna(v, dt);
@@ -311,7 +312,8 @@ void Regia::disegna(Tela& t) {
   if (informazioni) { informa(t); if (mostra.cielo) che_tempo_fa(t); }
   if (duello_) { if (informazioni && mostra.frecce) vicinanza(t); rivale(t); }
   if (informazioni && mostra.spettacolo) spettacolo(t);
-  if (duello_ && !replay && gara_->fase == Fase::arrivo) verdetto(t); else centro(t);
+  if (lezione.attiva && !replay && gara_->fase == Fase::arrivo) voto(t); else if (duello_ && !replay && gara_->fase == Fase::arrivo) verdetto(t); else centro(t);
+  if (lezione.attiva && !replay && gara_->fase != Fase::arrivo) in_lezione(t, 190);
   if (mostra.spettacolo) giudizio(t);
   segnali(t);
   if (informazioni && mostra.guasti) stato_danni(t);

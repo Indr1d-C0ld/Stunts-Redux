@@ -76,7 +76,7 @@ void Gioco::corri_tappa(bool prova) {
   if (i < 0) { schermo_campionato_->di("manca la pista " + q.pista); return; }
   pista_ = static_cast<size_t>(i);
   const auto& v = piste_[pista_];
-  Avvio a{Archivio::apri(v.file).trk(), v.titolo, v.chiave, s->mia_auto(s->tappa()), "", "", false, false, false, {}, !v.mia && v.mod.empty(), q.meteo, q.sorpresa, prova ? "" : k, prova ? k : "", !s->c.assetto};
+  Avvio a{Archivio::apri(v.file).trk(), v.titolo, v.chiave, s->mia_auto(s->tappa()), "", "", false, false, false, {}, !v.mia && v.mod.empty(), q.meteo, q.sorpresa, prova ? "" : k, prova ? k : "", !s->c.assetto, nullptr};
   if (!prova) {
     a.pilota = schermo_campionato_->accanto();
     if (std::none_of(piloti_.begin(), piloti_.end(), [&](const Stile& p) { return p.id == a.pilota; })) a.pilota.clear();

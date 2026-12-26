@@ -1,0 +1,57 @@
+capitolo cielo | Il tempo che fa | La pista è la stessa. Quasi.
+
+lezione pioggia
+titolo Asfalto lucido
+auto PC04
+pista OVALE
+cielo pioggia
+insegna Con la pioggia restano tre quarti dell'aderenza, e l'ultimo quarto se ne va senza avvisare. Tutto più dolce e più presto: freno, volante, gas.
+consiglio Le linee larghe valgono doppio: meno sterzo, più presa.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 90 79 73.5 69.5
+
+lezione pozze
+titolo Navigare
+auto COUN
+pista PASSEGGIATA
+cielo temporale
+insegna Quando l'acqua è troppa la gomma smette di tagliarla e ci sale sopra: l'acquaplaning. Il volante diventa leggero e non risponde più. Si alza il gas, si tengono le ruote dritte e si aspetta che la strada torni.
+consiglio Le pozze si vedono: brillano più del resto. Le gomme larghe della Countach le sentono tutte.
+serve rimesse = 0 e intatta = 1 | Auto intatta, nessuna rimessa
+misura tempo | Tempo | tempo
+medaglie 135 119 110 104
+
+lezione notte
+titolo Quello che i fari non dicono
+auto ANSX
+pista ANGOLI
+cielo notte
+insegna Di notte si vede quanto basta per frenare a una certa velocità, e non un metro di più. O si va più piano, o si sa già che cosa c'è dopo: la prima volta guarda, la seconda ricorda.
+consiglio Le note del navigatore vedono al buio.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 150 131 122 115
+
+lezione nebbia
+titolo A occhi socchiusi
+auto P962
+pista CATINO
+cielo nebbia alba
+insegna Seicentocinquanta cavalli e cento metri di strada visibile. Le paraboliche si prendono a memoria: conta i secondi fra una e l'altra, e fidati della pendenza che senti sotto le ruote.
+consiglio Il contachilometri non mente: scegli una velocità d'ingresso e tienila uguale per tutte e quattro.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 61 53 49.5 47
+
+lezione sabbia
+titolo Sabbia nei denti
+auto LM02
+pista TRAMPOLINO
+cielo sabbia
+insegna Vento di traverso, un velo di sabbia sull'asfalto e un salto nel mezzo. In volo il vento ti sposta: si stacca un po' sopravvento, e si atterra dove si voleva.
+consiglio La LM002 pesa quasi tre tonnellate: decolla malvolentieri e atterra volentierissimo.
+serve salti >= 1 | Almeno un salto
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 100 88 82 77

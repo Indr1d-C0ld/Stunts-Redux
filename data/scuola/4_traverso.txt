@@ -1,0 +1,55 @@
+capitolo traverso | Di traverso | Il parabrezza va bene per i giorni feriali.
+
+lezione coda
+titolo La coda
+auto VETT
+pista PIAZZALE
+senza trazione sterzo
+insegna Un colpo di freno a mano stacca il retrotreno; il gas lo tiene staccato; il controsterzo decide quanto. Le tre cose insieme si chiamano derapata, una alla volta si chiamano testacoda.
+consiglio Il volante va dove vuoi andare tu, non dove guarda il muso.
+consiglio Se la coda ti sorpassa, togli il gas piano: di colpo, sorpassa più in fretta.
+serve rimesse = 0 | Mai rimesso in pista
+misura deriva | Derapata più lunga | s | 1
+medaglie 1.2 2 3.5 5
+maestro 0.84
+gesto 910 1.8 traverso=39 gas=0.3
+
+lezione sterrato
+titolo Terra battuta
+auto LANC
+pista STERRATO
+senza trazione
+insegna Sulla terra l'auto non gira se non scivola. Si entra un po' prima, si butta la coda, e si tiene tutto col gas: chi guida pulito come sull'asfalto finisce dritto nel campo.
+consiglio La somma delle derapate conta, ma il cronometro non si ferma ad ammirarle.
+serve rimesse = 0 | Mai rimesso in pista
+misura deriva_tot | Tempo di traverso | s | 1
+medaglie 1.5 3 4.5 6
+maestro 0.64
+gesto 1352 1.4 traverso=27 gas=0.4
+gesto 1598 2 traverso=-31 gas=0.5
+gesto 1706 2.5 traverso=-43 gas=0.4
+gesto 1821 2 traverso=-18 gas=0.1
+
+lezione piroetta
+titolo Il testacoda, apposta
+auto PC04
+pista PIAZZALE
+senza sterzo
+insegna Un giro completo su se stessi, e poi via come se niente fosse. Freno a mano e volante insieme; a un quarto di giro si va già all'indietro, e per continuare a girare il volante passa dall'altra parte. Quando il muso torna verso la strada, gas.
+consiglio Non troppo forte: sopra gli ottanta il giro lo decide l'auto.
+serve figura:piroetta >= 1 | Una piroetta riuscita
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 75 64 56 52
+maestro 0.96
+gesto 862 4 piroetta=sinistra gas=1
+
+lezione ghiaccio
+titolo Il lago gelato
+auto AUDI
+pista LAGO_GELATO
+insegna Sul ghiaccio ogni gesto arriva in ritardo e resta più a lungo. Si frena quando sembra ancora presto, si gira prima della curva, e il gas si dà come si versa un caffè.
+consiglio Se scivoli verso l'esterno, sterzare di più non serve: lascia che le ruote tornino a rotolare.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 153 134 125 116

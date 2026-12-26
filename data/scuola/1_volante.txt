@@ -1,0 +1,75 @@
+# La scuola: lezioni corte, ognuna con la sua auto, la sua pista e quattro medaglie. La grammatica è spiegata nella guida delle mod.
+capitolo volante | Il volante | Partire, frenare, girare. Tutto il resto viene dopo, e di solito prima del dovuto.
+
+lezione primo_giro
+titolo Allacciare le cinture
+auto AUDI
+pista OVALE
+insegna Quattro curve larghe e due rettilinei, con un'auto che perdona quasi tutto. Gira largo all'ingresso, sfiora l'interno a metà curva, lasciati portare fuori all'uscita: è la linea che allunga la curva, e una curva più lunga si fa più forte.
+consiglio Si frena dritti, prima di girare. In curva il freno si lascia, non si preme.
+consiglio Guarda dove vuoi andare, non dove sei: l'auto arriva lì mezzo secondo dopo.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 80 70 65 61
+
+lezione da_fermo
+titolo Da fermo a cento
+auto FGTO
+pista RETTIFILO
+senza trazione
+insegna Quattrocento cavalli, due turbo e nessuno che tenga a bada le ruote al posto tuo. Se pattinano fanno fumo e non strada: si parte con un filo di gas, e si apre man mano che l'auto si siede dietro.
+consiglio I turbo dormono sotto i tremila giri e si svegliano tutti insieme: tieni il piede pronto.
+consiglio Dopo i cento finisci il giro con calma: il tempo che conta è già preso.
+serve rimesse = 0 | Mai rimesso in pista
+misura cento | Da 0 a 100 km/h | s | 2
+medaglie 9 7.5 6.9 6.5
+
+lezione staccata
+titolo L'ultimo metro
+auto PC04
+pista RETTIFILO
+senza abs
+insegna Senza l'antibloccaggio una ruota che si pianta non frena più e non gira più. La frenata migliore è un attimo prima: si preme deciso, si sente la gomma che cede, e si alza il piede di un niente.
+consiglio Più vai forte, più puoi premere: rallentando il peso torna indietro e il freno va mollato.
+consiglio Prova una frenata sola, bella, in fondo al rettilineo lungo.
+serve rimesse = 0 e intatta = 1 | Auto intatta, nessuna rimessa
+misura g_frenata | Frenata più forte | g | 2
+medaglie 0.7 0.85 1 1.1
+maestro 0.92
+gesto 1424 0.61 gas=1
+gesto 2204 1.6 gas=0 freno=1
+gesto 2721 0.49 gas=0 freno=0.2
+
+lezione a_mano
+titolo Cinque marce e due mani
+auto VETT
+pista OVALE
+senza cambio
+insegna Il cambio adesso è tuo. In accelerazione si sale quando il motore smette di spingere, non quando urla di più; prima di una curva si scala in frenata, così all'uscita la marcia giusta è già dentro.
+consiglio Il contagiri dice tutto: cambia poco prima del rosso.
+consiglio Con tutta la coppia della Corvette, una marcia lunga non è mai un disastro.
+serve manuale = 1 | Cambio manuale fino in fondo
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 77 67 62.5 59
+
+lezione angoli
+titolo Fra i palazzi
+auto LANC
+pista ANGOLI
+insegna Curve da una cella, una dietro l'altra. Qui la velocità non serve: serve uscire bene, perché ogni uscita è l'ingresso della prossima. Meglio perdere un metro entrando che due secondi rimbalzando su un marciapiede.
+consiglio Se due curve sono vicine, sacrifica la prima.
+consiglio La Delta tira con tutte e quattro: il gas si può ridare presto.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 155 136 126 118
+
+lezione tutta
+titolo Tutta la strada che c'è
+auto JAGU
+pista RETTIFILO
+insegna Un rettilineo di un chilometro e mezzo, e in fondo una curva. Andare forte è facile: la lezione è sapere dove si deve smettere. Una XJR-9 a trecento all'ora ha bisogno di molta più strada di quanta ne chieda l'istinto.
+consiglio Scegli un albero e frena lì. La volta dopo, scegli quello dopo.
+serve rimesse = 0 e intatta = 1 | Auto intatta, nessuna rimessa
+misura vmax | Velocità massima | km/h
+medaglie 240 260 275 285

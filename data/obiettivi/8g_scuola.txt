@@ -1,0 +1,94 @@
+categoria scuola | La scuola | esagono | onde | blu
+
+serie lezioni_medaglia
+conta scuola/medaglia/lezione:*
+gradi 3 12 24 36
+nomi Primo banco | Compiti a casa | Pagella pulita | Tutto il programma
+dice Prendi una medaglia in {n} lezioni.
+icone banco | zaino | pagella | pila_gomme 0 5 *0.7 ; tocco 0 -8 *0.8
+
+serie lezioni_oro
+conta scuola/oro/lezione:*
+gradi 1 8 18 30
+nomi Una stellina sul quaderno | Secchione dell'ultima fila | Borsa di studio | Fuori dall'aula per primo
+dice Prendi almeno l'oro in {n} lezioni.
+uno Prendi almeno l'oro in una lezione.
+icone taccuino ; stella 7 -7 *0.5 | pagella ; stella 8 8 *0.5 | valigetta ; medaglia 0 4 *0.5 | porta ; scarpetta 5 8 *0.55
+
+serie lezioni_platino
+conta scuola/platino/lezione:*
+gradi 1 5 12 24
+nomi Dieci e lode | Bacio accademico | Cattedra | L'allievo supera il maestro
+dice Prendi il platino in {n} lezioni.
+uno Prendi il platino in una lezione.
+icone pagella ; corona 0 -13 *0.5 | tocco ; bocca 0 7 *0.6 | lavagna ; volante 0 0 *0.5 | lavagna ; corona 0 -11 *0.55
+
+serie lezioni_prove
+conta scuola/prove
+gradi 10 50 200 600
+nomi Suona la campanella | Ripetizioni | Fuori corso | Bidello onorario
+dice Comincia {n} prove di una lezione.
+icone campanella | righello 0 0 @-30 | clessidra ; tocco 0 -10 *0.6 | spazzola_scopa ; campanella 7 7 *0.5
+
+impresa scuola_volante
+metallo bronzo
+se @scuola/capitolo:volante >= 6
+nome Mani alle dieci e dieci
+dice Una medaglia in tutte le lezioni del capitolo Il volante.
+icona volante ; orologio 0 0 *0.5
+
+impresa scuola_aria
+metallo argento
+se @scuola/capitolo:aria >= 3
+nome Pendolare dell'aria
+dice Una medaglia in tutte le lezioni del capitolo In aria.
+icona zaino ; ali 0 -4 *0.8
+
+impresa scuola_sottosopra
+metallo argento
+se @scuola/capitolo:sottosopra >= 4
+nome Il quaderno cade dal banco
+dice Una medaglia in tutte le lezioni del capitolo Sottosopra.
+icona banco 0 0 @180
+
+impresa scuola_traverso
+metallo argento
+se @scuola/capitolo:traverso >= 4
+nome Scrive in diagonale
+dice Una medaglia in tutte le lezioni del capitolo Di traverso.
+icona righello 0 6 @-20 ; deriva 0 -6 *0.6
+
+impresa scuola_cielo
+metallo argento
+se @scuola/capitolo:cielo >= 5
+nome Giustificato per maltempo
+dice Una medaglia in tutte le lezioni del capitolo Il tempo che fa.
+icona pagella ; ombrello 5 -6 *0.65
+
+impresa scuola_auto
+metallo oro
+se @scuola/capitolo:auto >= 11
+nome Undici caratteri difficili
+dice Una medaglia in tutte le lezioni del capitolo Il carattere delle auto.
+icona chiave ; cuore 7 7 *0.5
+
+impresa scuola_esame
+metallo oro
+se @scuola/capitolo:esame >= 3
+nome Gli esami non finiscono mai
+dice Una medaglia in tutte le lezioni del capitolo L'esame.
+icona pergamena ; tocco 0 -8 *0.75
+
+impresa scuola_guardate
+metallo bronzo
+se @scuola/guardate >= 10
+nome Me lo rifai vedere?
+dice Guarda dieci volte il maestro al lavoro.
+icona banco 0 6 *0.8 ; binocolo 0 -9 *0.6
+
+impresa scuola_stelle
+metallo platino
+se @scuola/stelle >= 144
+nome Non ho più niente da insegnarti
+dice Il platino in tutte le lezioni della scuola.
+icona tocco ; stella 0 -9 *0.55

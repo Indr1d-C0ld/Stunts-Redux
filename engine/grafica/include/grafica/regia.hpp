@@ -52,6 +52,16 @@ class Regia {
   double spettacolo_migliore = 0;
   bool spettacolo_primato = false;
 
+  // una lezione della scuola: i testi li prepara il gioco, che sa giudicare
+  struct Lezione_ {
+    bool attiva = false, maestro = false, ripresa = false;                        // ripresa: si è tornati indietro col replay, non si danno voti
+    std::string titolo, dice, misura, migliore;
+    std::array<std::string, 4> gradi;
+    std::vector<std::pair<std::string, int>> serve;                              // 0 da fare, 1 fatto, 2 perso
+    int medaglia = -1, prossima = -1, aveva = -1;
+    bool finita = false, passata = false, primato = false, lenta = false, dopo = false;
+  } lezione;
+
   // campionato: a che posto si è adesso, contando chi corre in disparte
   bool campionato = false, posto_bene = false;
   std::string posto, posto_da;                     // "3º su 7", "a 1,2 s da Skid Vicious"
@@ -132,6 +142,10 @@ class Regia {
   void ricorda(double dt);                         // e la loro memoria, per i grafici
   void rivale(Tela& t) const;                      // distacco e radio
   void vicinanza(Tela& t) const;                   // frecce ai lati quando l'altro è accanto e non si vede
+  int lezione_alta() const;                        // pixel del riquadro della lezione (regia_scuola.cpp)
+  void in_lezione(Tela& t, int y) const;
+  void voto(Tela& t) const;
+  double dal_voto_ = 0;                            // s da quando c'è il voto
   void spettacolo(Tela& t) const;                  // la figura appena fatta, la serie aperta, i punti (regia_spettacolo.cpp)
   void giudizio(Tela& t) const;                    // e all'arrivo, quanto è piaciuta
   void verdetto(Tela& t) const;                    // pannello finale del duello

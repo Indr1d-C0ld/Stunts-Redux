@@ -1,0 +1,25 @@
+Le lezioni della scuola di guida acrobatica. Una lezione è un'auto, una pista, ciò che insegna, ciò che serve e quattro medaglie. Ogni mod può aggiungerne, anche di un capitolo suo, e il gioco le mette in fila con le altre.
+  capitolo mio | Il mio capitolo | Una frase che lo racconta.
+  lezione curva_lunga
+  titolo La curva lunga
+  auto VETT
+  pista OVALE
+  insegna Che cosa si impara, in tre o quattro righe.
+  serve rimesse = 0 | Mai rimesso in pista
+  misura tempo | Tempo | tempo
+  medaglie 90 80 70 60
+
+= Dove si corre
+La pista è il nome di un file senza estensione: prima si guarda in scuola/piste, poi in piste. Il cantiere salva in tutti e due i formati; qui ci vuole il .TRK.
+cielo pioggia notte: il tempo e l'ora. rivale BR: la lezione diventa un duello; dopo la sigla si può scrivere quella della sua auto.
+senza cambio abs trazione sterzo: gli aiuti che per quella lezione si spengono.
+
+= Come si giudica
+serve è una condizione degli obiettivi, con accanto come la si dice a chi gioca: se ne possono scrivere cinque. misura è un numero del rapporto di gara: tempo, volo_metri, deriva, vmax, spettacolo. Le quattro medaglie vanno dal bronzo al platino; se i numeri scendono, vince chi fa di meno.
+
+= Il maestro
+Chi preme M guarda il maestro, che guida con la stessa auto e la stessa fisica di chi gioca.
+  maestro 0.85
+  gesto 420 1.5 traverso=30 gas=0.6
+maestro dice quanta aderenza usa. gesto dice a che metro, per quanti secondi e che cosa: mano, gas=, freno=, sterzo=, oppure traverso= (gradi, a destra se positivi), piroetta=destra, bilico= (gradi su due ruote).
+Se il maestro non ce la fa, la lezione è troppo difficile, oppure il gesto è sbagliato: si guarda e si corregge.

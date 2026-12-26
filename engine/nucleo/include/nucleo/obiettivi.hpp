@@ -22,6 +22,7 @@ struct Condizione {                                // "volo >= 3", "auto = COUN|
   std::vector<std::string> testi;
   bool vale(const Referto* r, const Contatori& c) const;
 };
+std::vector<Condizione> leggi_condizioni(const std::string& testo);      // "arrivo = 1 e volo >= 3"; std::runtime_error se non si capisce
 
 struct Obiettivo {
   std::string chiave, categoria, origine;          // chiave: unica; quelle di una mod cominciano con la sua sigla

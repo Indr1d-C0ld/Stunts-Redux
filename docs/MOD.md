@@ -89,6 +89,7 @@ Accanto a `mod.toml` può stare `anteprima.bmp`, l'immagine della schermata: BMP
 | `scenari/deserto.txt`, `tropicale`, `alpino`, `citta`, `campagna` | colori, luce e cielo |
 | `vita/deserto.txt`, `tropicale`, `alpino`, `citta`, `campagna` | chi vive attorno alla pista: pubblico, commissari, animali, mezzi, cielo |
 | `spettacolo/listino.txt` | quanto vale ogni acrobazia, e la specialità di ogni auto |
+| `scuola/NOME.txt`, `scuola/piste/NOME.TRK` | lezioni della scuola, e piste che si vedono solo lì |
 | `testi/NOME.txt` | parole da tradurre o cambiare |
 | `obiettivi/NOME.txt` | obiettivi in più |
 | `campionati/NOME.txt` | campionati in più |
@@ -423,6 +424,45 @@ massimo 5
 | `massimo` | fin dove arriva il moltiplicatore, da 1 a 20 |
 
 Le figure le riconosce il gioco: una mod non ne può aggiungere. Anche le soglie delle medaglie escono da questi valori. Se cambia un valore, i primati di spettacolo hanno una classifica loro e i punti non entrano nella carriera; se cambiano solo i nomi, resta tutto insieme.
+
+### Le lezioni: `scuola/NOME.txt`
+
+Si aggiungono a quelle del gioco; una lezione con la stessa sigla di una del gioco la sostituisce, e ha voti a parte. Le lezioni di una mod non entrano nei gradi né nei contatori della carriera.
+
+```
+capitolo mio | Il mio capitolo | Una frase che lo racconta.
+
+lezione curva_lunga
+titolo La curva lunga
+auto VETT
+pista OVALE
+cielo pioggia notte
+senza sterzo
+insegna Che cosa si impara, in tre o quattro righe.
+consiglio Una frase corta.
+serve rimesse = 0 | Mai rimesso in pista
+misura deriva | Derapata più lunga | s | 1
+medaglie 1 2 3 4
+maestro 0.85
+gesto 420 2 traverso=30 gas=0.6
+```
+
+| Riga | Che cosa dice |
+|---|---|
+| `capitolo CHIAVE \| titolo \| frase` | apre un capitolo; con la sola chiave si continua uno del gioco: `volante aria sottosopra traverso cielo auto esame` |
+| `lezione SIGLA` | minuscole, cifre e trattini bassi. Le righe che seguono sono sue |
+| `auto`, `pista` | la sigla dell'auto; il file della pista senza estensione, cercato in `scuola/piste/` e poi in `piste/`. La pista dev'essere un `.TRK` chiuso |
+| `rivale SIGLA [AUTO]` | la lezione è un duello con quell'avversario |
+| `cielo` | un tempo, un'ora, o tutti e due |
+| `senza` | gli aiuti spenti: `cambio abs trazione sterzo` |
+| `insegna`, `consiglio` | fino a 400 e 200 caratteri; al massimo quattro consigli |
+| `serve CONDIZIONE \| come si dice` | come le condizioni degli obiettivi; al massimo cinque |
+| `misura CAMPO \| come si dice \| unità \| cifre` | una misura di corsa della tabella qui sopra; `tempo` come unità scrive minuti e secondi |
+| `medaglie` | bronzo, argento, oro, platino; se scendono, vince chi fa di meno |
+| `maestro` | quanta aderenza usa chi la fa vedere, da 0,3 a 1 |
+| `gesto METRI SECONDI …` | ciò che il maestro fa da quel metro: `mano`, `gas=`, `freno=`, `sterzo=` (-1 sinistra, 1 destra), oppure `traverso=GRADI`, `bilico=GRADI`, `piroetta=destra`. In ordine di strada, al massimo sessanta |
+
+Per sapere se una lezione si può fare c'è il banco, che la fa correre al maestro e cerca i gesti: `banco scuola SIGLA` e `banco scuola SIGLA cerca 200 2 3 traverso`.
 
 ### I campionati: `campionati/NOME.txt`
 

@@ -3,6 +3,7 @@
 /analisi/
 *.TRK
 !/data/piste/*.TRK
+!/data/scuola/piste/*.TRK
 # compilati e dipendenze locali
 /engine/build/
 /tools/deps/

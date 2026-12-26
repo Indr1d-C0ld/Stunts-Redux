@@ -1,0 +1,52 @@
+# Gli oggetti della scuola di guida acrobatica: il banco, lo zaino, la campanella, il righello, la pagella.
+
+oggetto zaino = rosso
+  a 0 -11 4 180 360 1.6 : cuoio b0
+  r -13 -9 26 25 7 : $ b3
+  r -10 -12 20 8 4 : $ b2
+  r -9 3 18 11 3 : $ b2.4
+  r -9 3 18 1 0 : nero b0
+  r -2 1 4 5 1 : oro b1
+  l -7 -8 -7 1 1.8 : cuoio b1
+  l 7 -8 7 1 1.8 : cuoio b1
+  r -16 0 4 13 2 : $ b1.6
+  r 12 0 4 13 2 : $ b1.6
+
+oggetto campanella = oro
+  r -2 -17 4 5 1 : legno b1
+  p 8 -4 -12 4 -12 8 -6 9 5 13 10 -13 10 -9 5 -8 -6 : $ b3
+  r -14 9 28 4 2 : $ b2
+  e 0 14 3 2.6 : ferro b1
+  l -5 -7 -6 5 1.4 : bianco b0 netto
+
+oggetto righello = giallo
+  r -18 -5 36 10 1 : $ b1.8
+  l -15 -5 -15 1 1 : nero b0 netto
+  l -10 -5 -10 -1 1 : nero b0 netto
+  l -5 -5 -5 1 1 : nero b0 netto
+  l 0 -5 0 -1 1 : nero b0 netto
+  l 5 -5 5 1 1 : nero b0 netto
+  l 10 -5 10 -1 1 : nero b0 netto
+  l 15 -5 15 1 1 : nero b0 netto
+
+oggetto banco
+  r -16 -4 32 5 1 : legno b2
+  l -13 1 -15 16 2 : ferro b1
+  l 13 1 15 16 2 : ferro b1
+  l -13 8 13 8 1.4 : ferro b0
+  r -9 -9 11 5 0 : bianco b1
+  l -7 -7 0 -7 1 : blu b0 netto
+  l 5 -5 12 -11 1.6 : arancio b1
+
+oggetto pagella = blu
+  r -12 -16 24 32 2 : $ b2
+  r -9 -8 18 20 0 : bianco b1
+  l -7 -4 2 -4 1 : inchiostro b0 netto
+  l -7 0 2 0 1 : inchiostro b0 netto
+  l -7 4 2 4 1 : inchiostro b0 netto
+  l -7 8 2 8 1 : inchiostro b0 netto
+  e 6 -4 1.6 1.6 : oro b1
+  e 6 0 1.6 1.6 : oro b1
+  e 6 4 1.6 1.6 : oro b1
+  e 6 8 1.6 1.6 : oro b1
+  r -7 -13 14 3 0 : oro b1

@@ -1,0 +1,37 @@
+capitolo esame | L'esame | Tutto quello che hai imparato, senza nessuno che te lo ricordi.
+
+lezione sorpasso
+titolo Permesso
+auto ANSX
+pista PASSEGGIATA
+rivale BR
+insegna Bernie Rubber ha la tua stessa auto e un filo di paura. Si sta in scia sul rettilineo, dove l'aria l'ha già rotta lui; si esce all'ultimo, e si frena mezzo metro più tardi. Senza toccarlo: ci tiene.
+consiglio All'ingresso della curva chi è all'interno ha ragione.
+serve vinta = 1 | Davanti a Bernie, al traguardo
+serve rimesse = 0 | Mai rimesso in pista
+misura distacco | Distacco | s | 2
+medaglie 8 16 25 32
+
+lezione serie
+titolo Il numero completo
+auto COUN
+pista ESAME
+insegna Salto, giro della morte, avvitamento, slalom: la giuria paga ogni figura, ma paga molto di più quelle legate insieme. Fra una e l'altra non lasciarla respirare: anche una derapata tiene viva la serie.
+consiglio Ogni figura diversa alza il moltiplicatore. Un incidente azzera tutto.
+serve diverse >= 2 | Due figure diverse nella stessa serie
+misura spettacolo | Punti di spettacolo | punti
+medaglie 2500 4000 5000 5700
+maestro 0.76
+gesto 2422 1.9 traverso=24 gas=0.6
+gesto 3469 2.3 traverso=39 gas=0.5
+
+lezione diploma
+titolo Il diploma
+auto FGTO
+pista ESAME
+insegna Quattro chilometri con tutto dentro, una volta sola, contro il cronometro. Non c'è niente di nuovo da imparare: c'è solo da farlo.
+consiglio Non si vince in nessun punto. Si perde in tutti.
+serve salti >= 1 e giri_morte >= 1 e viti >= 1 | Salto, giro della morte e avvitamento
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 148 130 121 115

@@ -284,7 +284,7 @@ TEST_CASE("la schermata delle mod: tastiera, mouse, un pacco trascinato, una mod
   static grafica::Tela t;
   const auto fai = [&](auto f) { Tasti k; f(k); g.passo(k, 0.05); g.disegna(t); };
   const auto batti = [&](const char* q) { fai([&](Tasti& k) { k.battuti.push_back(q); }); };
-  for (int i = 0; i < 9; ++i) fai([](Tasti& k) { k.giu = true; });
+  for (int i = 0; i < 10; ++i) fai([](Tasti& k) { k.giu = true; });
   fai([](Tasti& k) { k.conferma = true; });
   REQUIRE(g.dove() == Gioco::Dove::mod);
   auto& m = *g.schermo_mod();

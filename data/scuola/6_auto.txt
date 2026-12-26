@@ -1,0 +1,159 @@
+capitolo auto | Il carattere delle auto | Undici auto, undici mestieri. Questo è quello che ognuna sa fare meglio delle altre.
+
+lezione countach
+titolo Corna di traverso
+auto COUN
+pista PASSEGGIATA
+senza trazione sterzo
+insegna Dodici cilindri dietro la schiena e gomme posteriori larghe come un cuscino. La Countach non scivola volentieri, ma quando parte lo fa con tutto il suo peso, e alla giuria piace moltissimo.
+consiglio Le figure messe in fila valgono di più: non lasciar passare cinque secondi fra una e l'altra.
+serve figura:deriva >= 2 | Almeno due derapate riuscite
+serve rimesse = 0 | Mai rimesso in pista
+misura spettacolo | Punti di spettacolo | punti
+medaglie 700 1500 2500 3700
+maestro 0.74
+gesto 912 1.4 traverso=28 gas=0.6
+gesto 1178 2.2 traverso=-30 gas=0.2
+gesto 1839 2.9 traverso=25 gas=0.6
+
+lezione gto
+titolo Tarantella
+auto FGTO
+pista PIAZZALE
+senza trazione sterzo
+insegna La GTO gira su se stessa come una ballerina: motore al centro, passo corto, turbo che arriva quando vuole lui. Due piroette in un giro solo, e poi il traguardo.
+consiglio Quando il muso torna dritto apri subito: i turbo ci mettono un secondo a capire.
+serve figura:piroetta >= 2 | Due piroette riuscite
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 80 66 58 54.5
+maestro 0.99
+gesto 198 4.1 piroetta=sinistra gas=0.4
+gesto 1138 4.7 piroetta=sinistra gas=0.5
+
+lezione delta
+titolo Volo sul colle
+auto LANC
+pista VOLO_LUNGO
+insegna Un buco di due celle: quasi cento metri di niente. La Delta è nata per i dossi dei rally, corta e leggera davanti; le serve solo qualcuno che non alzi il piede sul più bello.
+consiglio Sotto i centoquaranta non ci si arriva. Il navigatore sa quanto serve.
+serve salti >= 1 | Il salto
+serve rimesse = 0 | Mai rimesso in pista
+misura volo_metri | Salto più lungo | m
+medaglie 105 115 122 127
+
+lezione quattro
+titolo Coda da rally
+auto AUDI
+pista STERRATO
+senza trazione sterzo
+insegna Cinque cilindri e quattro ruote motrici sulla terra: è casa sua. La Sport quattro va buttata dentro la curva prima della curva, e poi tirata fuori a tutto gas con le ruote già dritte.
+consiglio Un colpo di volante dalla parte sbagliata, poi da quella giusta: la coda parte da sola.
+consiglio In partenza mezzo gas: a tutto gas, sulla terra, il muso va dove vuole.
+serve deriva_tot >= 1.5 | Un secondo e mezzo di traverso
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 115 102 94 88
+maestro 0.97
+gesto 0 3 gas=0.5
+gesto 436 2.1 traverso=35 gas=0.8
+gesto 968 0.8 traverso=-12 gas=0.7
+gesto 2052 1.4 traverso=23 gas=0.8
+
+lezione nsx
+titolo Filo di seta
+auto ANSX
+pista BIRILLI
+insegna Sette sbarramenti, da passare come un filo nella cruna. La NSX risponde al millimetro e non si offende mai: se tocchi, sei stato tu.
+consiglio Guarda il secondo sbarramento mentre passi il primo.
+consiglio Mano leggera: la strada più dritta è quella che sfiora tutti gli spigoli.
+serve rimesse = 0 e intatta = 1 | Auto intatta, nessuna rimessa
+misura tempo | Tempo | tempo
+medaglie 87 76 71 66.5
+
+lezione lm002
+titolo Rinoceronte ballerino
+auto LM02
+pista CATINO
+senza sterzo
+insegna Alta, pesante, con le sospensioni di un trattore. In piano, a sterzarla forte, la LM002 scivola e basta: per alzarla su due ruote le serve una strada che si inclina. L'orlo di una parabolica è un gradino dolce sotto un fianco solo: il resto lo fa il peso.
+consiglio Si sale con due ruote sull'orlo e due no. Quando si alza, si sterza verso dove cade, come in bicicletta.
+serve rimesse = 0 | Mai rimesso in pista
+misura due_ruote | Su due ruote | s | 1
+medaglie 0.5 0.7 0.9 1.1
+maestro 0.79
+gesto 261 0.9 gas=1 sterzo=-0.6
+gesto 1021 0.2 gas=0.7 sterzo=0.2
+gesto 1042 0.74 gas=1 sterzo=-0.4
+gesto 1305 0.62 gas=1 sterzo=0.3
+gesto 2110 0.45 mano gas=0 sterzo=0.7
+gesto 2110 1.66 gas=0.8 sterzo=-0.7
+
+lezione xjr9
+titolo Salto del giaguaro
+auto JAGU
+pista ANELLO
+insegna Con la deportanza di una XJR-9 il soffitto è una strada come un'altra. L'anello si prende forte sul serio: il giaguaro, a testa in giù, pesa il doppio di quando dorme.
+consiglio L'aria la tiene giù solo se corre: niente ripensamenti in salita.
+serve giri_morte >= 1 | Il giro completo
+serve rimesse = 0 | Mai rimesso in pista
+misura testa_kmh | Velocità a testa in giù | km/h
+medaglie 55 63 71 78
+maestro 0.98
+gesto 240 2.81 gas=0 freno=0.7
+gesto 377 1.35 gas=1
+gesto 1291 2.34 gas=0 freno=0.4
+gesto 1878 2.83 gas=0.2
+
+lezione p962
+titolo Pipistrello di Le Mans
+auto P962
+pista TUBO
+insegna La 962 nel tubo non sale sulla parete: ci abita. Trova la velocità a cui l'ala la incolla dove vuoi tu, e i blocchi diventano arredamento.
+consiglio Bassa e lunga: gli spigoli dell'imbocco si prendono dritti.
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 78 69 64 61
+
+lezione carrera
+titolo Pendolo di Stoccarda
+auto PC04
+pista ANGOLI
+senza trazione sterzo
+insegna Il motore sta dietro l'asse, e ogni volta che alzi il piede vuole passare davanti. Nella 964 si impara a usarlo: un colpo di gas in meno, la coda parte, un colpo in più e si ferma dove serve.
+consiglio Fra due angoli il pendolo torna da solo: aspettalo, non rincorrerlo.
+serve figura:deriva >= 2 | Almeno due derapate riuscite
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 150 132 121 115.5
+maestro 0.92
+gesto 880 1.8 traverso=-33 gas=0.2
+gesto 1994 2.5 traverso=-36 gas=0.8
+gesto 2377 2.3 traverso=32 gas=0.5
+
+lezione march
+titolo Cavatappi dell'Indiana
+auto PMIN
+pista VITE
+insegna Una monoposto da ovale dentro un cavatappi. Le ali spingono sempre verso la strada, qualunque cosa la strada stia facendo: più forte vai, più la vite è tranquilla.
+consiglio Il problema non è la vite, è la curva che c'è dopo.
+serve viti >= 1 | L'avvitamento completo
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 73 64 59.5 56.5
+
+lezione corvette
+titolo Ciambella americana
+auto VETT
+pista PIAZZALE
+senza trazione sterzo
+insegna Cinque litri e sette, trazione dietro, spazio intorno. Si fa una ciambella, poi un'altra, e si riparte prima che il fumo raggiunga i vicini.
+consiglio Prima il freno a mano, poi il volante dall'altra parte, poi il gas: la coppia della ZR-1 fa il resto del giro.
+serve rimesse = 0 | Mai rimesso in pista
+misura figura:piroetta | Piroette riuscite | |
+medaglie 1 2 3 4
+maestro 0.62
+gesto 100 4 piroetta=sinistra gas=0.3
+gesto 250 4 piroetta=sinistra gas=0.3
+gesto 490 4 piroetta=sinistra gas=0.6
+gesto 700 4 piroetta=sinistra gas=0.6

@@ -23,6 +23,7 @@
 #include "gioco_mod.hpp"
 #include "gioco_nastri.hpp"
 #include "gioco_registro.hpp"
+#include "gioco_scuola.hpp"
 #include "tasti.hpp"
 
 class SchermoAssetto;
@@ -36,6 +37,7 @@ class SchermoElenco;
 class SchermoMod;
 class SchermoReplay;
 class SchermoRegistro;
+class SchermoScuola;
 
 // Una riga per pista e auto. L'auto si scrive SIGLA se è quella del gioco, SIGLA~impronta se una mod la cambia; con un asterisco in fondo
 // se chi gioca l'ha regolata. Le tre classi non si mescolano mai.
@@ -76,7 +78,7 @@ struct Spettacoli {
 
 class Gioco {
  public:
-  enum class Dove { titolo, garage, assetto, veste, piste, avversario, cielo, carico, gara, pausa, comandi, cantiere, mod, elenco, replay, registro, campionato, classifiche, impostazioni, fine };
+  enum class Dove { titolo, garage, assetto, veste, piste, avversario, cielo, carico, gara, pausa, comandi, cantiere, mod, elenco, replay, registro, campionato, classifiche, impostazioni, scuola, fine };
   enum class Contro : std::uint8_t { nessuno, mio, pista, scelto };             // il fantasma: la mia corsa migliore con quest'auto, la migliore qui con qualunque auto, un replay
   // banco: i gamepad; senza, il gioco usa un suo banco vuoto (prove e fotografie)
   // mod: le cartelle comprese col gioco, e se partire senza usarne nessuna
@@ -132,7 +134,7 @@ class Gioco {
   SchermoRegistro* schermo_registro() { return schermo_registro_.get(); }
   int squillo() { return annunci_.squillo(registro_.obiettivi()); }      // il metallo da suonare adesso, o -1
   void fotografata() { registro_.conta("foto"); }
-  bool vale() const { return corsa_ && corsa_->vale && !demo_ && !prova_; }      // per i primati e le sfide
+  bool vale() const { return corsa_ && corsa_->vale && !demo_ && !prova_ && !corsa_->lezione; }      // per i primati e le sfide
   // campionati (gioco_tappe.cpp)
   Campionati& campionati() { return campionati_; }
   void apri_campionato(const std::string& chiave = "");         // l'elenco, o la stagione di quello
@@ -142,6 +144,13 @@ class Gioco {
   const Griglia* griglia() const { return griglia_.get(); }
   void apri_classifiche();
   SchermoClassifiche* schermo_classifiche() { return schermo_classifiche_.get(); }
+  // la scuola (gioco_lezioni.cpp)
+  const nucleo::Scuola& scuola() const { return scuola_; }
+  const Quaderno& quaderno() const { return quaderno_; }
+  void apri_scuola(const std::string& chiave = "");             // magari su una lezione
+  SchermoScuola* schermo_scuola() { return schermo_scuola_.get(); }
+  void fai_lezione(const std::string& chiave, bool maestro = false);      // maestro: la guida lui
+  std::string chiave_lezione(const nucleo::Lezione& l) const;
   void contro(Contro c) { contro_ = c; }
   Contro contro() const { return contro_; }
   // ciò che si sente e si guarda: di solito chi gioca, in un replay anche l'altro
@@ -196,11 +205,15 @@ class Gioco {
     nucleo::Giuria giuria;                         // e questa dà i punti alle acrobazie
     bool scritta = false, primato = false, batte_fantasma = false;      // scritta: è già nel registro
     std::string camp, torna;                       // la chiave del campionato, se è una sua tappa; dove si torna, se è una prova libera
+    std::shared_ptr<const nucleo::Lezione> lezione;      // se è una lezione della scuola
+    std::unique_ptr<nucleo::Maestro> maestro;            // chi la fa vedere
+    std::vector<int> sempre;                       // per ogni cosa che serve: era già vera alla partenza (1) o no (0)
+    bool voto = false; double da_giudizio = 9;
     int segno = 0;                                 // fin dove si è guardato chi è avanti, in tratti da 50 m
     int ritmo = 100;                               // il più lento a cui si è guidato: sotto 100 i tempi vanno a parte
     double limatura = 0, col_pad = 0, in_corsa = 0;           // s: di quanto si è battuto il primato di prima; quanto si è guidato col gamepad
   };
-  struct Avvio { std::vector<std::uint8_t> trk; std::string nome, chiave, auto_, pilota, sua; bool demo = false, prova = false, da_li = false; nucleo::Vec3 dove; bool originale = false; nucleo::Meteo meteo; bool sorpresa = false; std::string camp, torna; bool di_serie = false; };
+  struct Avvio { std::vector<std::uint8_t> trk; std::string nome, chiave, auto_, pilota, sua; bool demo = false, prova = false, da_li = false; nucleo::Vec3 dove; bool originale = false; nucleo::Meteo meteo; bool sorpresa = false; std::string camp, torna; bool di_serie = false; std::shared_ptr<const nucleo::Lezione> lezione; };
   struct Finestra;                                 // l'anteprima del tempo (gioco_cielo.cpp)
   struct Vetrina;                                  // l'auto in mostra nel garage
 
@@ -237,10 +250,16 @@ class Gioco {
   void finisci_tappa();                            // il gioco si chiude e chi gioca è già arrivato: il risultato non va perso
   bool chiudi_tappa();                             // falso se qualcuno sta ancora correndo
   void passo_campionato(const Tasti& t, double dt);
+  void passo_scuola(const Tasti& t, double dt);
+  void torna_titolo_scuola();
+  void prepara_lezione();
+  void giudica_lezione(double dt);                 // ciò che serve, la misura, e all'arrivo il voto
+  void dopo_lezione();
+  nucleo::Aiuti aiuti_ora() const;                 // quelli di chi gioca, meno quelli che la lezione spegne
   void daccapo();
   std::shared_ptr<const nucleo::Replay> componi() const;
   nucleo::Referto referto() const;                 // la corsa com'è adesso, con ciò che il cronista non può sapere
-  bool va_scritta() const { return corsa_ && !corsa_->scritta && !demo_ && !prova_ && corsa_->vale && !corsa_->da_file && !corsa_->da_li; }
+  bool va_scritta() const { return corsa_ && !corsa_->scritta && !demo_ && !prova_ && !corsa_->lezione && corsa_->vale && !corsa_->da_file && !corsa_->da_li; }
   void scrivi_corsa();                             // nel registro: finita, o lasciata
   void conserva();                                 // la corsa è finita: se è la più veloce si tiene
   std::string file_fantasma(const std::string& chiave);      // quale, su questa pista; vuoto se non c'è
@@ -318,6 +337,10 @@ class Gioco {
   std::unique_ptr<Griglia> griglia_;               // chi corre in disparte la tappa in corso
   std::string griglia_di_;                         // di che stagione e tappa è
   bool ritiro_ = false, sicuro_ritiro_ = false;
+  nucleo::Scuola scuola_;
+  Quaderno quaderno_;
+  std::map<std::string, Anteprima> piante_scuola_;
+  std::unique_ptr<SchermoScuola> schermo_scuola_;
   nucleo::TempiRivali rivali_;
   Contro contro_ = Contro::mio;
   std::string contro_file_;                        // il replay scelto come fantasma, e su che pista vale

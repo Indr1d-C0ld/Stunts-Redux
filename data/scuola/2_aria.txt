@@ -1,0 +1,37 @@
+capitolo aria | In aria | Decollare sono buoni tutti. Il corso riguarda il resto.
+
+lezione primo_salto
+titolo Il trampolino
+auto COUN
+pista TRAMPOLINO
+insegna Una rampa, un buco, un'altra rampa. Sul labbro l'auto deve essere dritta e sul gas costante: ciò che le chiedi all'ultimo momento, in volo diventa una rotazione. In aria il volante non fa niente, i pedali un poco: il gas alza il muso, il freno lo abbassa.
+consiglio Il navigatore dice fra quali velocità si atterra sulla rampa. Fidati.
+serve salti >= 1 | Almeno un salto
+serve rimesse = 0 | Mai rimesso in pista
+misura volo_metri | Salto più lungo | m
+medaglie 45 52 56 60
+
+lezione punta_di_piedi
+titolo In punta di piedi
+auto ANSX
+pista TRAMPOLINO
+insegna Chi atterra piano riparte prima. Il segreto è toccare con la rampa sotto le ruote, alla sua stessa pendenza: troppo corti si picchia il muso, troppo lunghi si cade sul piano.
+consiglio Si misura la velocità con cui scendi quando tocchi: più è bassa, meglio è.
+serve salti >= 1 | Almeno un salto
+serve rimesse = 0 e carrozzeria >= 97 | Nessuna rimessa, scocca quasi intatta
+misura atterraggio | Discesa all'atterraggio | m/s | 2
+medaglie 12.4 11.9 11.4 10.9
+maestro 0.74
+gesto 124 0.38 gas=1
+gesto 201 1.7 gas=0.1 freno=0.7
+
+lezione due_salti
+titolo Uno dietro l'altro
+auto AUDI
+pista DUE_SALTI
+insegna Fra il primo salto e il secondo ci sono duecento metri, e sono tutti già spesi: atterrare, raddrizzarsi, rimettersi alla velocità giusta. Il secondo si prepara cadendo bene dal primo.
+consiglio Se tocchi storto, alza il piede e lascia che l'auto si raddrizzi: di traverso sul labbro è peggio.
+serve salti >= 2 | Tutti e due i salti
+serve rimesse = 0 | Mai rimesso in pista
+misura tempo | Tempo | tempo
+medaglie 104 91 84.5 81

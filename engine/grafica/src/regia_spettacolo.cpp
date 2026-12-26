@@ -30,7 +30,7 @@ void Regia::spettacolo(Tela& t) const {
   const Giuria& g = *giuria;
   const std::uint8_t bianco = tinta(GRIGIO, 15), nero = tinta(GRIGIO, 0), grigio = tinta(GRIGIO, 10);
   constexpr int X = 12, W = 176;
-  const int y = 190;                               // la radio finisce a 184
+  const int y = lezione.attiva ? 196 + lezione_alta() : 190;      // la radio finisce a 184, e sotto c'è la lezione
   const double da = g.ora() - g.finita();
   const int m = medaglia(soglie, g.totale());
   const auto somma = [&](int yy) {                 // i punti incassati e la medaglia a cui bastano
@@ -66,7 +66,7 @@ void Regia::spettacolo(Tela& t) const {
 }
 
 void Regia::giudizio(Tela& t) const {
-  if (!giuria || replay || gara_->fase != Fase::arrivo) return;
+  if (!giuria || replay || gara_->fase != Fase::arrivo || lezione.attiva) return;
   const Giuria& g = *giuria;
   const std::uint8_t bianco = tinta(GRIGIO, 15), nero = tinta(GRIGIO, 0), grigio = tinta(GRIGIO, 11);
   const int cx = LARGO / 2, w = duello_ ? 540 : 420, x = cx - w / 2, y = duello_ ? 368 : 334, m = medaglia(soglie, g.totale());

@@ -34,8 +34,9 @@ double numero(const std::string& s, const std::string& che) {
   if (s.empty() || *fine || !std::isfinite(v)) throw std::runtime_error(che + ": \"" + s.substr(0, 24) + "\" non è un numero");
   return v;
 }
-// "arrivo = 1 e volo >= 3 e auto = COUN|FGTO"
-std::vector<Condizione> condizioni(const std::string& testo) {
+}  // namespace
+
+std::vector<Condizione> leggi_condizioni(const std::string& testo) {
   std::vector<Condizione> v;
   std::string s = testo;
   for (size_t i; !(s = pulita(s)).empty();) {
@@ -60,7 +61,6 @@ std::vector<Condizione> condizioni(const std::string& testo) {
   if (v.empty()) throw std::runtime_error("manca la condizione");
   return v;
 }
-}  // namespace
 
 bool Condizione::vale(const Referto* r, const Contatori& c) const {
   if (!carriera && !r) return false;
@@ -156,7 +156,7 @@ void Obiettivi::leggi(const std::string& file, const std::string& origine) {
       else if (k == "uno") o.uno = v;
       else if (k == "unita") o.unita = v;
       else if (k == "cifre") o.cifre = static_cast<int>(limita(numero(v, "cifre"), 0, 3));
-      else if (k == "se") { if (o.serie) throw std::runtime_error("una serie conta, non ha condizioni"); o.se = condizioni(v); }
+      else if (k == "se") { if (o.serie) throw std::runtime_error("una serie conta, non ha condizioni"); o.se = leggi_condizioni(v); }
       else if (k == "metallo") { static const std::vector<std::string> M = {"bronzo", "argento", "oro", "platino"}; const auto m = std::find(M.begin(), M.end(), v); if (m == M.end()) throw std::runtime_error("metallo: bronzo, argento, oro o platino"); o.grado = static_cast<int>(m - M.begin()); }
       else throw std::runtime_error("parola non capita: " + k.substr(0, 24));
     } catch (const std::runtime_error& e) {

@@ -22,7 +22,7 @@ documenti() { mkdir -p "$1"; cp -r "$RADICE/docs" "$1/docs"; cp "$RADICE/README.
 # Dati e mod come stanno nel repository; dei file del 1990 non deve passarne nessuno.
 dati() {
   mkdir -p "$1"; cp -r "$RADICE/data" "$RADICE/mod" "$1/"; find "$1/data" "$1/mod" -type d -exec chmod 755 {} +; find "$1/data" "$1/mod" -type f -exec chmod 644 {} +
-  local f; while IFS= read -r f; do [[ -f "$RADICE/data/piste/$(basename "$f")" || "$f" == *"/mod/"* ]] || { echo "una pista che non è nostra: $f" >&2; exit 1; }; done < <(find "$1/data" "$1/mod" -iname '*.trk')
+  local f; while IFS= read -r f; do [[ -f "$RADICE/data/piste/$(basename "$f")" || "$f" == *"/mod/"* ]] || { [[ "$f" == *"/data/scuola/piste/"* ]] && grep -q "\"$(basename "$f" .TRK)\"" "$RADICE/engine/strumenti/circuiti.cpp"; } || { echo "una pista che non è nostra: $f" >&2; exit 1; }; done < <(find "$1/data" "$1/mod" -iname '*.trk')
   if find "$1" \( -iname '*.pvs' -o -iname '*.pre' -o -iname '*.p3s' -o -iname '*.pes' -o -iname '*.vce' -o -iname '*.kms' \) | command grep -q .; then echo "file del 1990 nel pacchetto" >&2; exit 1; fi
 }
 licenze() { mkdir -p "$1"; install -m644 "$RADICE/engine/terzi/tomlplusplus/LICENSE" "$1/tomlplusplus.txt"; }
@@ -105,7 +105,7 @@ Homepage: https://github.com/Indr1d-C0ld/Stunts-Redux
 Description: simulatore di guida acrobatica in pixel art
  Undici auto simulate pezzo per pezzo, sei avversari con la stessa fisica di
  chi gioca, sedici piste con salti, giri della morte e avvitamenti, campionati,
- replay, assetti, carrozzeria, meteo e 704 obiettivi. Un cantiere per costruire
+ replay, assetti, carrozzeria, meteo e 729 obiettivi. Un cantiere per costruire
  le proprie piste e una piattaforma per le mod.
  .
  Il gioco è in italiano; la traduzione inglese è compresa come mod. Non usa la

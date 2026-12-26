@@ -22,6 +22,7 @@
 #include "grafica/vita.hpp"
 #include "nucleo/collaudo.hpp"
 #include "nucleo/campionato.hpp"
+#include "nucleo/scuola.hpp"
 #include "nucleo/obiettivi.hpp"
 #include "nucleo/spettacolo.hpp"
 #include "nucleo/stile.hpp"
@@ -80,7 +81,7 @@ std::string relativo(const std::string& cartella, std::string m) { for (size_t p
 struct Genere { const char *cartella, *tipo, *uno, *tanti; };
 constexpr Genere CATEGORIE[] = {{"auto", "auto", "auto", "auto"}, {"forme", "forma", "carrozzeria", "carrozzerie"}, {"cruscotti", "cruscotto", "cruscotto", "cruscotti"}, {"piloti", "pilota", "pilota", "piloti"}, {"piloti/ritratti", "ritratto", "ritratto", "ritratti"},
                                    {"piste", "pista", "pista", "piste"}, {"stampi", "stampo", "stampo", "stampi"}, {"gamepad", "gamepad", "gamepad", "gamepad"}, {"scenari", "scenario", "scenario", "scenari"}, {"vita", "vita", "elenco di abitanti", "elenchi di abitanti"}, {"testi", "testi", "traduzione", "traduzioni"}, {"caratteri", "carattere", "carattere", "caratteri"},
-                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"guida", "guida", "pagina di guida", "pagine di guida"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}, {"spettacolo", "spettacolo", "listino dello spettacolo", "listini dello spettacolo"}};
+                                   {"obiettivi", "obiettivi", "elenco di obiettivi", "elenchi di obiettivi"}, {"icone", "icone", "elenco di disegni", "elenchi di disegni"}, {"campionati", "campionato", "campionato", "campionati"}, {"guida", "guida", "pagina di guida", "pagine di guida"}, {"vesti", "veste", "corredo di vesti", "corredi di vesti"}, {"spettacolo", "spettacolo", "listino dello spettacolo", "listini dello spettacolo"}, {"scuola", "scuola", "elenco di lezioni", "elenchi di lezioni"}};
 }  // namespace
 
 std::string Mod::riassunto() const {
@@ -235,6 +236,20 @@ void Catalogo::controlla(Mod& m, const Strati& sotto) {
         if (n != "listino") throw std::runtime_error(w.nome + ": il gioco legge solo spettacolo/listino.txt");
         for (const auto& [a, q] : Listino::leggi(file).firme) if (!qui.ha("auto/" + a + ".toml")) avviso(w.nome + ": non c'è nessuna auto " + a);
       }
+      else if (dove == "scuola" && est == ".txt") {      // le lezioni: si leggono, e si guarda che auto, pista e avversario ci siano
+        c.tipo = "scuola";
+        const Scuola s = Scuola::prova(file, m.carta.id);
+        const size_t quante = s.lezioni().size();
+        c.titolo = quante == 1 ? "una lezione" : std::to_string(quante) + " lezioni";
+        for (const auto& l : s.lezioni()) {
+          if (Scuola::pista(qui, l.pista).empty()) throw std::runtime_error(w.nome + ": " + l.chiave + ": non c'è nessuna pista " + l.pista);
+          for (const auto& a : {l.auto_, l.sua}) if (!a.empty() && !qui.ha("auto/" + a + ".toml")) throw std::runtime_error(w.nome + ": " + l.chiave + ": non c'è nessuna auto " + a);
+          if (!l.rivale.empty() && !qui.ha("piloti/" + l.rivale + ".toml")) throw std::runtime_error(w.nome + ": " + l.chiave + ": non c'è nessun avversario " + l.rivale);
+          if (!Percorso::traccia(Pista::leggi(Scuola::pista(qui, l.pista))).chiuso) throw std::runtime_error(w.nome + ": " + l.chiave + ": la pista " + l.pista + " non si chiude");
+        }
+      }
+      else if (dove == "scuola/piste" && est == ".trk") { (void)Archivio::apri(file); continue; }      // le usano le lezioni: fra le piste da scegliere non si vedono
+      else if (dove == "scuola/piste" && est == ".txt") continue;
       else if (dove == "icone" && est == ".txt") { c.tipo = "icone"; grafica::Icone::prova(file); }
       else if ((dove == "icone" || dove.rfind("icone/", 0) == 0) && est == ".bmp") { grafica::Immagine::bmp(file); continue; }      // le usa la riga "immagine" di un oggetto
       else { avviso(w.nome + ": il gioco non guarda qui"); continue; }
@@ -392,7 +407,7 @@ void Catalogo::risolvi() {
     ancora = false;
     for (auto& m : m_) if (m.attiva && !messe.count(m.carta.id) && std::all_of(m.carta.richiede.begin(), m.carta.richiede.end(), [&](const auto& r) { return messe.count(r.first) != 0; })) {
       for (auto& c : m.cose) { const Genere* k = nullptr; for (const auto& w : CATEGORIE) if (c.tipo == w.tipo) k = &w;       // chi copre chi dipende da che cosa è acceso
-        if (!k || c.tipo == "pista" || c.tipo == "testi" || c.tipo == "obiettivi" || c.tipo == "icone" || c.tipo == "guida") continue;      // questi si aggiungono, non coprono
+        if (!k || c.tipo == "pista" || c.tipo == "testi" || c.tipo == "obiettivi" || c.tipo == "icone" || c.tipo == "guida" || c.tipo == "scuola") continue;      // questi si aggiungono, non coprono
         for (const char* est : {".toml", ".txt", ".bmp", ".fnt"}) if (const std::string r = std::string(k->cartella) + "/" + c.nome + est; strati_.ha(r)) { const std::string di = strati_.di(r); c.copre = di.empty() ? "il gioco" : di; } }
       strati_.sopra(m.carta.id, m.cartella);
       for (size_t o = 0; o < m.carta.opzioni.size() && o < m.scelte.size(); ++o) if (const auto& v = m.carta.opzioni[o].cartelle[static_cast<size_t>(m.scelte[o])]; !v.empty()) strati_.sopra(m.carta.id, m.cartella + "/varianti/" + v);

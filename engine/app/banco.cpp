@@ -12,6 +12,9 @@
 //   banco cronaca CODICE [PILOTA]    una corsa per pista con qualche errore, e che cosa ne dice il cronista: ogni misura dal minimo al massimo, e gli obiettivi che ne vengono
 //   banco spettacolo [CODICE [matto]] i punti di spettacolo del pilota automatico su ogni pista, contro le soglie delle medaglie, e quali figure li fanno;
 //                                     matto: a ogni occasione tira il freno a mano e butta l'auto di traverso
+//   banco scuola [LEZIONE]            ogni lezione corsa dal maestro, e da maestri più o meno prudenti: misura, medaglia, che cosa manca
+//   banco scuola LEZIONE cerca [QUANTI] [GESTI] [SECONDI] [piede|traverso|bilico|piroetta]   prova gesti a caso e dice i migliori, pronti da copiare nella lezione;
+//                                     piede: solo gas e freno, il volante resta al pilota
 //   banco replay FILE                 rifà la corsa di un file .replay e dice se torna
 //   banco giro PISTA CODICE [margine] il pilota automatico fa un giro
 //   banco note PISTA CODICE           le note del navigatore
@@ -46,6 +49,7 @@
 #include "nucleo/misure.hpp"
 #include "nucleo/obiettivi.hpp"
 #include "nucleo/replay.hpp"
+#include "nucleo/scuola.hpp"
 #include "nucleo/spettacolo.hpp"
 #include "nucleo/strati.hpp"
 
@@ -343,6 +347,105 @@ int main(int argc, char** argv) try {
     for (const auto& [n, x] : fig) std::printf("%s %d   ", n.c_str(), x);
     std::printf("\n");
     return 0;
+  }
+  if (cosa == "scuola") {
+    const Listino li = Listino::leggi(dati().file("spettacolo/listino.txt"));
+    const Scuola sc(dati());
+    std::vector<Lezione> l;
+    for (const auto& q : sc.lezioni()) if (argc < 3 || q.chiave == argv[2]) l.push_back(q);
+    if (l.empty()) { std::printf("nessuna lezione\n"); return 1; }
+    const auto manca = [](const Lezione& q, const Referto& r) { std::string s; if (!r.arrivata()) s = "arrivo; "; for (const auto& x : q.serve) for (const auto& c : x.se) if (!c.vale(&r, {})) { s += x.testo + "; "; break; } return s; };
+    const auto scritto = [](double v) { char b[32]; std::snprintf(b, sizeof b, "%.5g", v); return std::string(b); };
+    if (argc > 3 && !std::strcmp(argv[3], "cerca")) {
+      const size_t quanti = argc > 4 ? static_cast<size_t>(std::atoi(argv[4])) : 400;
+      const int gesti = argc > 5 ? std::atoi(argv[5]) : 3;
+      const double lunghi = argc > 6 ? std::atof(argv[6]) : 1.2;
+      const std::string come = argc > 7 ? argv[7] : "";
+      const bool piede = come == "piede";
+      const Palco s = allestisci(l[0], dati());
+      struct Prova { Lezione l; Referto r; int m = -1; double v = 0, quasi = 0; };
+      const auto prima = [&](const Prova& a, const Prova& b) { return a.v > 0 || b.v > 0 ? a.v > 0 && l[0].meglio(a.v, b.v) && a.v != b.v : a.quasi > b.quasi; };
+      const auto piega = [&](double m) {           // rad: quanto gira la strada nei quaranta metri da lì, positivo a destra
+        const auto& w = s.via.via;
+        const size_t i = std::min(w.size() - 1, static_cast<size_t>(m / PASSO_VIA));
+        const size_t j = std::min(w.size() - 1, i + 20);
+        return std::asin(std::clamp(dot(w[j].v, w[i].d), -1.0, 1.0));
+      };
+      std::vector<Prova> v(quanti), migliori;
+      for (size_t giro = 0; giro < 4; ++giro) {    // il primo quarto a caso, poi si ritoccano i migliori
+      in_parallelo(quanti / 4, [&](size_t h_) {
+        const size_t i = giro * (quanti / 4) + h_;
+        std::mt19937 dado(static_cast<unsigned>(i) * 7919 + 13);
+        const auto u = [&](double a, double b) { return a + (b - a) * (dado() / 4294967296.0); };
+        Prova p; p.l = l[0];
+        if (giro && h_ % 4) {
+          p.l = migliori[dado() % migliori.size()].l;
+          if (dado() % 2) p.l.margine = std::clamp(std::round((p.l.margine + u(-0.05, 0.05)) * 100) / 100, 0.55, 0.99);
+          for (auto& g : p.l.gesti) if (g.metri >= 60 && dado() % 2) {
+            g.metri = std::max(60.0, std::round(g.metri + u(-25, 25)));
+            g.secondi = std::max(0.2, std::round((g.secondi + u(-0.5, 0.5)) * 10) / 10);
+            if (g.gas >= 0) g.gas = std::clamp(std::round((g.gas + u(-0.3, 0.3)) * 10) / 10, 0.0, 1.0);
+            if (g.traverso != 0) g.traverso = std::copysign(std::clamp(std::round(std::fabs(g.traverso) + u(-8, 8)), 12.0, 50.0), g.traverso);
+            if (g.sterzo <= 1) g.sterzo = std::clamp(std::round((g.sterzo + u(-0.3, 0.3)) * 10) / 10, -1.0, 1.0);
+          }
+          std::stable_sort(p.l.gesti.begin(), p.l.gesti.end(), [](const Gesto& a, const Gesto& b) { return a.metri < b.metri; });
+        } else if (i) {
+          std::erase_if(p.l.gesti, [](const Gesto& g) { return g.metri >= 60; });      // la partenza resta com'è scritta
+          p.l.margine = std::round(u(0.6, 0.98) * 100) / 100;
+          std::vector<double> dove;
+          for (int k = 0; k < gesti; ++k) { double m = 0; for (int j = 0; j < 60; ++j) { m = std::round(u(60, s.via.lunghezza - 60)); if (come != "traverso" || std::fabs(piega(m)) > 0.35) break; } dove.push_back(m); }
+          std::sort(dove.begin(), dove.end());
+          for (const double d : dove) {
+            Gesto g; g.metri = d; g.secondi = std::round(u(0.2, lunghi) * 100) / 100; g.sterzo = std::round(u(-1, 1) * 10) / 10;
+            if (piede) { g.sterzo = 9; g.gas = dado() % 2 ? 1 : 0; if (g.gas < 0.5) g.freno = std::round(u(0, 1) * 10) / 10; else if (dado() % 3 == 0) g.gas = std::round(u(0.2, 1) * 10) / 10; p.l.gesti.push_back(g); continue; }
+            if (!come.empty()) {                   // gesti che rispondono all'auto: si cerca solo dove, quanto e da che parte
+              const double lato = dado() % 2 ? 1 : -1;
+              g.sterzo = 9; g.gas = std::round(u(0.2, 1) * 10) / 10;
+              if (come == "traverso") g.traverso = std::copysign(std::round(u(14, 40)), piega(d)); else if (come == "bilico") g.bilico = lato * std::round(u(12, 50)); else g.piroetta = static_cast<int>(lato);
+              if (come != "piroetta") g.secondi = std::round(u(1, lunghi) * 10) / 10; else g.secondi = 4;
+              p.l.gesti.push_back(g); continue;
+            }
+            if (dado() % 3) { g.mano = true; g.gas = 0; } else g.gas = 1;
+            p.l.gesti.push_back(g);
+            if (dado() % 2) { Gesto h; h.metri = d; h.secondi = std::round(u(0.2, lunghi * 1.5) * 100) / 100; h.sterzo = std::round(u(-1, 1) * 10) / 10; h.gas = std::round(u(0.3, 1) * 10) / 10; p.l.gesti.push_back(h); }
+          }
+        }
+        p.r = esegue(p.l, s, li);
+        p.v = p.l.passata(p.r) ? p.r.num(p.l.misura) : 0;
+        p.quasi = p.r.arrivata() ? 1 - 0.3 * p.r.num("rimesse") : -9;
+        for (const auto& x : p.l.serve) { bool si = true; for (const auto& q : x.se) si &= q.vale(&p.r, {}); p.quasi += si; }
+        p.quasi += 0.2 * std::min(3.0, p.r.num("deriva_tot")) + 0.3 * (p.r.num("figura:deriva") + p.r.num("figura:piroetta"));
+        v[i] = std::move(p);
+      });
+      std::vector<Prova> w(v.begin(), v.begin() + static_cast<std::ptrdiff_t>((giro + 1) * (quanti / 4)));
+      std::stable_sort(w.begin(), w.end(), prima);
+      w.resize(std::min<size_t>(w.size(), 8)); migliori = std::move(w);
+      }
+      std::stable_sort(v.begin(), v.end(), prima);
+      size_t bene = 0; for (const auto& p : v) bene += p.v > 0;
+      std::printf("%zu su %zu la superano; dalla migliore alla peggiore:", bene, quanti);
+      for (int k = 0; k <= 10; ++k) if (bene) std::printf(" %s", scritto(v[(bene - 1) * static_cast<size_t>(k) / 10].v).c_str());
+      std::printf("\n");
+      for (size_t i = 0; i < std::min<size_t>(3, bene); ++i) {
+        std::printf("# %s\nmaestro %s\n", v[i].l.numero(v[i].v).c_str(), scritto(v[i].l.margine).c_str());
+        for (const auto& g : v[i].l.gesti) { std::printf("gesto %s %s", scritto(g.metri).c_str(), scritto(g.secondi).c_str()); if (g.mano) std::printf(" mano"); if (g.traverso != 0) std::printf(" traverso=%s", scritto(g.traverso).c_str()); if (g.bilico != 0) std::printf(" bilico=%s", scritto(g.bilico).c_str()); if (g.piroetta) std::printf(" piroetta=%s", g.piroetta > 0 ? "destra" : "sinistra"); if (g.gas >= 0) std::printf(" gas=%s", scritto(g.gas).c_str()); if (g.freno >= 0) std::printf(" freno=%s", scritto(g.freno).c_str()); if (g.sterzo <= 1) std::printf(" sterzo=%s", scritto(g.sterzo).c_str()); std::printf("\n"); }
+      }
+      return 0;
+    }
+    constexpr double M[] = {0, 0.70, 0.76, 0.82, 0.88, 0.94, 1.0};      // 0: com'è scritta
+    constexpr size_t Q = std::size(M);
+    std::vector<Referto> r(l.size() * Q);
+    in_parallelo(r.size(), [&](size_t k) { Lezione q = l[k / Q]; if (M[k % Q] > 0) q.margine = M[k % Q]; r[k] = esegue(q, allestisci(q, dati()), li); });
+    int senza = 0;
+    for (size_t i = 0; i < l.size(); ++i) {
+      std::printf("%-15s %-4s %-12s", l[i].chiave.c_str(), l[i].auto_.c_str(), l[i].pista.c_str());
+      for (size_t k = 0; k < Q; ++k) { const Referto& q = r[i * Q + k]; const int m = l[i].medaglia(q); std::printf(" %9s%c", scritto(q.num(l[i].misura)).c_str(), l[i].passata(q) ? ".BAOP"[m + 1] : '-'); if (!k) { senza += m < 0; std::printf(" |"); } }
+      std::printf("  medaglie"); for (const double g : l[i].gradi) std::printf(" %s", scritto(g).c_str());
+      const std::string q = manca(l[i], r[i * Q]);
+      std::printf("%s%s\n", q.empty() ? "" : "  MANCA: ", q.c_str());
+    }
+    std::printf("%zu lezioni, %d senza medaglia del maestro\n", l.size(), senza);
+    return senza ? 1 : 0;
   }
   if (cosa == "replay" && argc > 2) {
     std::ifstream f(argv[2], std::ios::binary);

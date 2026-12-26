@@ -182,7 +182,7 @@ TEST_CASE("una corsa vera entra nel registro una volta sola; prova, dimostrazion
   CHECK(r.corse().size() == 2);
   // la schermata: tastiera, mouse e gamepad arrivano dappertutto senza cadere
   const auto fai = [&](auto f) { Tasti k; f(k); g.passo(k, 0.05); g.disegna(t); };
-  for (int i = 0; i < 6; ++i) fai([](Tasti& k) { k.giu = true; });
+  for (int i = 0; i < 7; ++i) fai([](Tasti& k) { k.giu = true; });
   fai([](Tasti& k) { k.conferma = true; });
   REQUIRE(g.dove() == Gioco::Dove::registro);
   auto& s = *g.schermo_registro();

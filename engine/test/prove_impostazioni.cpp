@@ -113,7 +113,7 @@ TEST_CASE("i volumi: di serie il suono è identico, a zero ogni famiglia tace") 
 
 TEST_CASE("la schermata: si apre dal titolo e dalla pausa, vale subito e resta scritta") {
   Prova p;
-  p.giu(8); p.ok();
+  p.giu(9); p.ok();
   REQUIRE(p.g.dove() == Gioco::Dove::impostazioni);
   auto& s = *p.g.schermo_impostazioni();
   REQUIRE(s.scegli(V::quadro));
@@ -215,13 +215,13 @@ TEST_CASE("gruppi e cestino") {
 
 TEST_CASE("studiare il gioco: ogni genere ha la sua guida, i file si leggono e si copiano in una mod") {
   Prova p;
-  p.giu(9); p.ok(); REQUIRE(p.g.dove() == Gioco::Dove::mod);
+  p.giu(10); p.ok(); REQUIRE(p.g.dove() == Gioco::Dove::mod);
   auto& m = *p.g.schermo_mod();
   p.batti("Tab"); REQUIRE(m.foglio() == SchermoMod::Foglio::elenco);
   p.giu(); p.ok(); REQUIRE(m.foglio() == SchermoMod::Foglio::studia);
-  for (int i = 0; i < 17; ++i) { CAPTURE(i); CHECK(m.pagina().size() > 3); p.giu(); }
+  for (int i = 0; i < 19; ++i) { CAPTURE(i); CHECK(m.pagina().size() > 3); p.giu(); }
   for (const auto& f : fs::directory_iterator(std::string(STUNTS_DATI) + "/guida")) CHECK(fs::exists(fs::path(STUNTS_MOD) / "english/guida" / f.path().filename()));
-  for (int i = 0; i < 17; ++i) { m.studia(i); p.fai([](Tasti&) {}); p.fai([](Tasti& k) { k.destra = true; }); CAPTURE(i); CHECK_FALSE(m.pagina().empty()); p.batti("End"); p.fai([](Tasti& k) { k.giu = true; }); }
+  for (int i = 0; i < 19; ++i) { m.studia(i); p.fai([](Tasti&) {}); p.fai([](Tasti& k) { k.destra = true; }); CAPTURE(i); CHECK_FALSE(m.pagina().empty()); p.batti("End"); p.fai([](Tasti& k) { k.giu = true; }); }
   m.studia(2); p.fai([](Tasti&) {}); p.fai([](Tasti& k) { k.destra = true; });
   p.ok(); REQUIRE(m.foglio() == SchermoMod::Foglio::elenco); p.esc(); CHECK(m.foglio() == SchermoMod::Foglio::studia); p.ok();
   p.ok(); REQUIRE(p.g.scrive()); p.fai([](Tasti& k) { k.testo = "Prova mia"; }); p.ok();
