@@ -9,6 +9,7 @@
 #include <sstream>
 
 #include "nucleo/mate.hpp"
+#include "nucleo/salva.hpp"
 
 namespace comandi {
 namespace {
@@ -22,13 +23,6 @@ constexpr const char* SIGLE_F[FONTI] = {"-", "sud", "est", "ovest", "nord", "lb"
 constexpr const char* FAMIGLIE[] = {"xbox", "playstation", "nintendo", "muta", "logitech"};
 
 std::string minuscolo(std::string s) { for (auto& c : s) if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32); return s; }
-bool scambia(const std::string& file, const std::string& testo) {                  // prima accanto, poi al suo posto
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov); f << testo; if (!f) return false; }
-  std::error_code e;
-  std::filesystem::rename(prov, file, e);
-  return !e;
-}
 std::string numero(double v) { char b[32]; std::snprintf(b, sizeof b, "%.3g", v); return b; }
 }  // namespace
 
@@ -230,12 +224,10 @@ size_t Libreria::per(const std::string& chiave, unsigned fornitore, unsigned pro
 
 void Libreria::scrivi() const {
   if (mia_.empty()) return;
-  std::error_code e;
-  std::filesystem::create_directories(mia_, e);
   std::ostringstream o;
   for (const auto& [k, v] : scelti_) o << "scelto " << k << ' ' << v << '\n';
   for (const auto& m : mappe_) o << "mappa " << m << '\n';
-  scambia(mia_ + "/scelte.txt", o.str());
+  nucleo::salva_file(mia_ + "/scelte.txt", o.str());
 }
 void Libreria::ricorda(const std::string& chiave, const std::string& id) { if (chiave.empty()) return; scelti_[chiave] = id; scrivi(); }
 void Libreria::mappa(const std::string& m) {
@@ -248,10 +240,8 @@ void Libreria::mappa(const std::string& m) {
 bool Libreria::salva(Profilo& p) {
   p.mio = true;
   if (mia_.empty()) return false;
-  std::error_code e;
-  std::filesystem::create_directories(mia_, e);
   p.file = mia_ + "/" + p.id + ".txt";
-  return scambia(p.file, p.testo());
+  return nucleo::salva_file(p.file, p.testo());
 }
 
 size_t Libreria::copia(size_t i) {

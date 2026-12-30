@@ -4,8 +4,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <fstream>
 #include <stdexcept>
+
+#include "nucleo/salva.hpp"
 
 using grafica::ALTO;
 using grafica::LARGO;
@@ -127,14 +128,13 @@ void Finestra::presenta(const grafica::Tela& t, const grafica::Tavolozza& p, dou
   SDL_RenderPresent(disegno_);
 }
 
-void salva_bmp(const std::string& file, const grafica::Tela& t, const grafica::Tavolozza& p) {
-  std::ofstream f(file, std::ios::binary);
-  if (!f) throw std::runtime_error("non riesco a scrivere " + file);
+bool salva_bmp(const std::string& file, const grafica::Tela& t, const grafica::Tavolozza& p) {
   constexpr std::uint32_t off = 54 + 1024, dim = off + LARGO * ALTO;
-  std::uint8_t h[54]{};
-  const auto p32 = [&](int o, std::uint32_t v) { for (int i = 0; i < 4; ++i) h[o + i] = static_cast<std::uint8_t>(v >> (8 * i)); };
-  h[0] = 'B'; h[1] = 'M'; p32(2, dim); p32(10, off); p32(14, 40); p32(18, LARGO); p32(22, ALTO); h[26] = 1; h[28] = 8; p32(34, LARGO * ALTO); p32(46, 256);
-  f.write(reinterpret_cast<const char*>(h), 54);
-  for (const auto c : p.rgb) { const char q[4] = {static_cast<char>(c), static_cast<char>(c >> 8), static_cast<char>(c >> 16), 0}; f.write(q, 4); }
-  for (int y = ALTO - 1; y >= 0; --y) f.write(reinterpret_cast<const char*>(t.riga(y)), LARGO);
+  std::string b(54, '\0');
+  const auto p32 = [&](size_t o, std::uint32_t v) { for (size_t i = 0; i < 4; ++i) b[o + i] = static_cast<char>(v >> (8 * i)); };
+  b[0] = 'B'; b[1] = 'M'; p32(2, dim); p32(10, off); p32(14, 40); p32(18, LARGO); p32(22, ALTO); b[26] = 1; b[28] = 8; p32(34, LARGO * ALTO); p32(46, 256);
+  b.reserve(dim);
+  for (const auto c : p.rgb) { const char q[4] = {static_cast<char>(c), static_cast<char>(c >> 8), static_cast<char>(c >> 16), 0}; b.append(q, 4); }
+  for (int y = ALTO - 1; y >= 0; --y) b.append(reinterpret_cast<const char*>(t.riga(y)), LARGO);
+  return nucleo::salva_file(file, b, nucleo::Disco::lascia);      // si scatta mentre si guida: il disco non fa aspettare
 }

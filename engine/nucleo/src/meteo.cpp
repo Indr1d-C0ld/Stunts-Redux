@@ -21,6 +21,7 @@ bool leggi(const std::string& k, Meteo::Che& c) { for (size_t i = 0; i < 10; ++i
 bool leggi(const std::string& k, Meteo::Ora& o) { for (size_t i = 0; i < 5; ++i) if (k == CHIAVE_ORA[i]) { o = static_cast<Meteo::Ora>(i); return true; } return false; }
 std::string Meteo::chiave() const { return asciutto() ? "" : nucleo::chiave(che); }
 
+std::string chiave_pista(std::string nome) { for (auto& c : nome) if (c == ' ' || c == '\t') c = '+'; return nome; }
 std::string con_meteo(const std::string& pista, const Meteo& m) { return pista.empty() || m.asciutto() ? pista : pista + "%" + m.chiave(); }
 
 bool Meteo::possibile(int scenario) const {

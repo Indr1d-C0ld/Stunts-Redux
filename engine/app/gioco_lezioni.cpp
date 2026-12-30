@@ -15,13 +15,14 @@ using namespace cornici;
 
 // ---- il quaderno ---------------------------------------------------------------------------------------------------
 Quaderno::Quaderno(std::string file) : file_(std::move(file)) {
-  std::ifstream f(file_);
-  std::string riga;
-  while (std::getline(f, riga)) {
+  altre_ = leggi_righe(file_, [this](const std::string& riga) {
     std::istringstream r(riga);
     std::string k; Voto v;
-    if (r >> k >> v.medaglia >> v.misura >> v.volte && k.size() < 200 && v.medaglia >= -1 && v.medaglia < 4 && std::isfinite(v.misura) && v.misura >= 0 && v.volte >= 0) { std::getline(r >> std::ws, v.quando); v_[k] = v; }
-  }
+    if (!(r >> k >> v.medaglia >> v.misura >> v.volte) || k.size() >= 200 || v.medaglia < -1 || v.medaglia > 3 || !std::isfinite(v.misura) || v.misura < 0 || v.volte < 0) return false;
+    std::getline(r >> std::ws, v.quando);
+    v_[k] = v;
+    return true;
+  });
 }
 bool Quaderno::segna(const std::string& k, const Lezione& l, int m, double misura, const std::string& quando) {
   Voto& v = v_[k];
@@ -30,10 +31,10 @@ bool Quaderno::segna(const std::string& k, const Lezione& l, int m, double misur
   if (primato) { v.misura = misura; v.quando = quando; }
   v.medaglia = std::max(v.medaglia, m);
   if (file_.empty()) return primato;
-  const std::string prov = file_ + ".nuovo";
-  { std::ofstream f(prov); f.precision(10); for (const auto& [c, q] : v_) f << c << ' ' << q.medaglia << ' ' << q.misura << ' ' << q.volte << ' ' << q.quando << '\n'; if (!f) return primato; }
-  std::error_code e;
-  std::filesystem::rename(prov, file_, e);
+  std::ostringstream f;
+  f.precision(10);
+  for (const auto& [c, q] : v_) f << c << ' ' << q.medaglia << ' ' << q.misura << ' ' << q.volte << ' ' << q.quando << '\n';
+  salva_file(file_, f.str() + in_fondo(altre_));
   return primato;
 }
 

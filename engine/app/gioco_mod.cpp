@@ -25,6 +25,7 @@
 #include "nucleo/scuola.hpp"
 #include "nucleo/obiettivi.hpp"
 #include "nucleo/spettacolo.hpp"
+#include "nucleo/salva.hpp"
 #include "nucleo/stile.hpp"
 
 using namespace nucleo;
@@ -42,14 +43,6 @@ std::string leggi(const std::string& file, size_t massimo = MAX_UNO) {
   if (e || n > massimo) throw std::runtime_error(fs::path(file).filename().string() + (e ? ": non si legge" : ": è troppo grande"));
   std::ifstream f(file, std::ios::binary);
   return {std::istreambuf_iterator<char>(f), {}};
-}
-void scrivi(const std::string& file, const std::string& dati) {
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f.write(dati.data(), static_cast<std::streamsize>(dati.size())); f.flush(); if (!f) throw std::runtime_error("non riesco a scrivere " + file); }
-  fs::rename(prov, file, e);
-  if (e) throw std::runtime_error("non riesco a scrivere " + file);
 }
 struct Trovato { std::string nome; size_t byte; long long ora; };
 // i file di una mod, senza seguire collegamenti e senza cartelle nascoste
@@ -344,7 +337,11 @@ bool Catalogo::cambiati_i_file() {
 void Catalogo::leggi_ordine() {
   std::vector<std::pair<std::string, bool>> o;
   std::set<std::string> sospese;
-  if (scrivibile()) { std::ifstream f(cartella() + "/ordine.txt"); std::string s, id; while (f >> s >> id) if ((s == "+" || s == "-" || s == "!") && o.size() < 4000) { o.emplace_back(id, s == "+"); if (s == "!") sospese.insert(id); } }
+  if (scrivibile()) leggi_righe(cartella() + "/ordine.txt", [&](const std::string& r) {      // il nome può avere spazi: è quello della cartella, se la mod è guasta
+    if (r.size() < 3 || (r[0] != '+' && r[0] != '-' && r[0] != '!') || r[1] != ' ' || o.size() >= 4000) return false;
+    o.emplace_back(r.substr(2), r[0] == '+'); if (r[0] == '!') sospese.insert(r.substr(2));
+    return true;
+  });
   std::vector<Mod> v;
   for (const auto& [id, si] : o) for (auto& m : m_) if (m.carta.id == id && !m.cartella.empty()) { m.accesa = si; v.push_back(std::move(m)); m.cartella.clear(); m.carta.id.clear(); }
   for (const bool compresa : {true, false}) for (auto& m : m_) if (!m.cartella.empty() && m.compresa == compresa) { m.nuova = !compresa; v.push_back(std::move(m)); m.cartella.clear(); }
@@ -355,7 +352,7 @@ void Catalogo::scrivi_ordine() const {
   if (!scrivibile()) return;
   std::string s;
   for (const auto& m : m_) s += std::string(m.sospesa ? "! " : m.accesa ? "+ " : "- ") + m.carta.id + "\n";
-  try { scrivi(cartella() + "/ordine.txt", s); } catch (const std::exception&) {}
+  salva_file(cartella() + "/ordine.txt", s);
 }
 
 // Chi è attiva davvero: accesa, sana, con ciò che richiede acceso e sano, e senza chi non sopporta. Chi è richiesta sta sempre sotto chi la richiede.
@@ -427,7 +424,13 @@ void Catalogo::risolvi() {
 void Catalogo::leggi_scelte() {
   scelte_.clear(); gruppi_.clear();
   if (scrivibile()) {
-    { std::ifstream f(cartella() + "/opzioni.txt"); std::string id, k; int n = 0; while (f >> id >> k >> n) if (scelte_.size() < 4000) scelte_[id + " " + k] = n; }
+    leggi_righe(cartella() + "/opzioni.txt", [&](std::string r) {
+      const std::string quale = ultima_parola(r), k = ultima_parola(r);
+      int n = 0;
+      if (r.empty() || !numero_intero(quale, n) || scelte_.size() >= 4000) return false;
+      scelte_[r + " " + k] = n;
+      return true;
+    });
     std::ifstream f(cartella() + "/gruppi.txt");
     for (std::string r; std::getline(f, r);) {
       if (!r.empty() && r.back() == '\r') r.pop_back();
@@ -447,14 +450,14 @@ void Catalogo::scegli_opzione(size_t i, size_t quale, int n) {
   const int q = static_cast<int>(o.scelte.size());
   m.scelte[quale] = ((n % q) + q) % q;
   scelte_[m.carta.id + " " + o.chiave] = m.scelte[quale];
-  if (scrivibile()) { std::string s; for (const auto& [k, v] : scelte_) s += k + " " + std::to_string(v) + "\n"; try { scrivi(cartella() + "/opzioni.txt", s); } catch (const std::exception&) {} }
+  if (scrivibile()) { std::string s; for (const auto& [k, v] : scelte_) s += k + " " + std::to_string(v) + "\n"; salva_file(cartella() + "/opzioni.txt", s); }
   risolvi();
 }
 void Catalogo::scrivi_gruppi() const {
   if (!scrivibile()) return;
   std::string s;
   for (const auto& g : gruppi_) { s += "gruppo " + g.nome + "\n"; for (const auto& [id, si] : g.mod) s += std::string(si ? "+ " : "- ") + id + "\n"; }
-  scrivi(cartella() + "/gruppi.txt", s);
+  salva_o_lancia(cartella() + "/gruppi.txt", s);
 }
 bool Catalogo::salva_gruppo(const std::string& nome) {
   if (nome.empty() || !scrivibile()) return false;
@@ -564,7 +567,7 @@ std::string Catalogo::esporta(size_t i) const {
   Pacco p;
   for (const auto& f : file_di(m.cartella)) p.voci.push_back({m.carta.id + "/" + f.nome, leggi(m.cartella + "/" + f.nome)});      // dentro una cartella: chi lo apre a mano non sparge file in giro
   const std::string dove = casa_ + "/esportate/" + m.carta.id + "-" + m.carta.versione + ESTENSIONE;
-  scrivi(dove, p.zip());
+  salva_o_lancia(dove, p.zip());
   return dove;
 }
 
@@ -587,7 +590,7 @@ Catalogo::Esame Catalogo::esamina(const std::string& percorso) {
       const std::string n = v.nome.substr(radice.size());
       if (!percorso_sicuro(n)) throw std::runtime_error("nome di file non ammesso: " + n.substr(0, 60));
       if (!ammesso(n) || n[0] == '.' || n.find("/.") != std::string::npos) { e.lasciati.push_back(n + ": non è un tipo di file che il gioco usa"); continue; }
-      scrivi(e.attesa + "/" + n, v.dati);
+      salva_o_lancia(e.attesa + "/" + n, v.dati, Disco::lascia);      // possono essere duemila, e il pacco da cui vengono c'è ancora
     }
     e.mod.cartella = e.attesa;
     try { e.mod.carta = leggi_carta(e.attesa + "/mod.toml"); } catch (const std::exception& w) { throw std::runtime_error(relativo(e.attesa, w.what())); }
@@ -622,7 +625,7 @@ std::string Catalogo::installa(const Esame& e, bool accesa) {
 }
 
 // ---- prudenza ------------------------------------------------------------------------------------------------------
-void Catalogo::scrivi_rischio(const std::string& s) const { if (scrivibile()) try { scrivi(cartella() + "/in_carico.txt", s + "\n"); } catch (const std::exception&) {} }
+void Catalogo::scrivi_rischio(const std::string& s) const { if (scrivibile()) salva_file(cartella() + "/in_carico.txt", s + "\n", Disco::lascia); }      // serve se cade il gioco, non se manca la corrente
 void Catalogo::rischio(const std::string& che) const { if (attive()) scrivi_rischio("uso " + che); }
 void Catalogo::scampato() const { std::error_code e; if (scrivibile()) fs::remove(cartella() + "/in_carico.txt", e); }
 
@@ -720,7 +723,7 @@ std::string Catalogo::crea(const Ricetta& r) {
     file.emplace_back("mod.toml", scrivi_carta(c));
     file.emplace_back("LEGGIMI.txt", nome + "\n\nUna mod per Stunts: solo dati, da cambiare con un editor di testo qualunque. Il gioco rilegge i file da solo quando si torna alla schermata Mod.\nLa guida con tutti i formati: docs/MOD.md nella cartella del gioco.\n\n" + dice + "\n");
   }
-  for (const auto& [n, d] : file) scrivi(cart + "/" + n, d);
+  for (const auto& [n, d] : file) salva_o_lancia(cart + "/" + n, d);
   rileggi();
   if (const int i = trova(id); i >= 0) accendi(static_cast<size_t>(i), true);
   return id;

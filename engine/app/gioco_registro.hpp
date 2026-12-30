@@ -1,7 +1,7 @@
 #pragma once
 // Il registro di chi gioca: ogni corsa, i conti di una carriera, la telemetria e gli obiettivi raggiunti. Tutto in file aperti:
 //   <casa>/registro/corse.txt              una riga per corsa, si aggiunge e basta
-//   <casa>/registro/contatori.txt          le somme; se manca si rifà dalle corse
+//   <casa>/registro/contatori.txt          le somme; se manca, o è vuoto o illeggibile, si rifà dalle corse
 //   <casa>/registro/obiettivi.txt          quelli raggiunti: quando, dove, con che auto
 //   <casa>/registro/telemetria/*.csv       le ultime corse, un campione ogni dieci metri; si aprono con un foglio di calcolo
 //   <casa>/registro/telemetria/primati/    la più veloce per pista e per auto: è quella con cui ci si confronta
@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "nucleo/obiettivi.hpp"
+#include "nucleo/salva.hpp"
 
 class Registro {
  public:
@@ -43,7 +44,7 @@ class Registro {
   static std::string adesso();                     // "2026-12-24 18:30:15"
 
  private:
-  void scrivi_conti();
+  void scrivi_conti(nucleo::Disco d = nucleo::Disco::aspetta);
   void prendi(const nucleo::Obiettivo& o, size_t i, const nucleo::Referto* r);
   std::string casa_, guaio_;
   nucleo::Obiettivi ob_;

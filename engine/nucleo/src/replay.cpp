@@ -66,7 +66,7 @@ CartaReplay CartaReplay::leggi(const std::string& testo) {
     if (k == std::string::npos) continue;
     const std::string n = l.substr(0, k), v = riga(l.substr(k + 1));
     if (n == "formato") formato = static_cast<int>(numero(v, 0, 1e6)); else if (n == "versione") c.versione = v; else if (n == "nome") c.nome = v; else if (n == "data") c.data = v;
-    else if (n == "pista") c.pista = v; else if (n == "titolo") c.titolo = v; else if (n == "firma") c.firma = static_cast<std::uint32_t>(std::strtoul(v.c_str(), nullptr, 16));
+    else if (n == "pista") c.pista = chiave_pista(v); else if (n == "titolo") c.titolo = v; else if (n == "firma") c.firma = static_cast<std::uint32_t>(std::strtoul(v.c_str(), nullptr, 16));
     else if (n == "auto") c.auto_ = v; else if (n == "nome_auto") c.nome_auto = v; else if (n == "chiave_auto") c.chiave_auto = v; else if (n == "impronta_auto") c.impronta_auto = v; else if (n == "assetto") c.assetto = v;
     else if (n == "pilota") c.pilota = v; else if (n == "nome_pilota") c.nome_pilota = v; else if (n == "auto_sua") c.sua = v; else if (n == "nome_auto_sua") c.nome_sua = v; else if (n == "impronta_auto_sua") c.impronta_sua = v;
     else if (n == "seme") c.seme = static_cast<unsigned>(std::strtoul(v.c_str(), nullptr, 10)); else if (n == "esito") { c.vinta = v == "vinta"; c.persa = v == "persa"; }

@@ -14,8 +14,10 @@ In English
 Che cosa serve
   Windows 10 (versione 1903 o successiva) o Windows 11, a 64 bit. Non si installa niente.
 
-Dove stanno primati, replay, piste e mod
+Dove stanno primati, replay, piste, mod e fotografie
   %APPDATA%\melchior\stunts
+  Per metterli al sicuro basta copiare la cartella. Il gioco la usa uno alla volta: se è già
+  aperto, la seconda copia lo dice e chiede se chiudere o giocare senza salvare.
 
 Le piste del 1990
   Non sono comprese. Chi possiede il gioco originale può copiare i file .TRK in

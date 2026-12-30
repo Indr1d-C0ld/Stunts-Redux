@@ -18,6 +18,7 @@ class Quaderno {
  private:
   std::string file_;
   std::map<std::string, Voto> v_;
+  std::vector<std::string> altre_;                 // righe che non si capiscono: si riscrivono com'erano
 };
 
 // Il grado di chi impara: viene dalle medaglie prese nelle lezioni del gioco, una stella per il bronzo e quattro per il platino.

@@ -258,9 +258,11 @@ TEST_CASE("primati: di serie, con assetto e con le mod non si mescolano") {
 }
 
 namespace {
-void aspetta(Gioco& g) {
-  const auto fine = std::chrono::steady_clock::now() + std::chrono::seconds(60);
-  while (g.dove() == Gioco::Dove::carico && std::chrono::steady_clock::now() < fine) { g.passo({}, 0.02); std::this_thread::sleep_for(std::chrono::milliseconds(3)); }
+void aspetta(Gioco& g) {                           // a orologio, come in prove_rivedere: su una macchina molto carica un minuto non basta
+  const auto da = std::chrono::steady_clock::now();
+  const auto passati = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - da).count(); };
+  while (g.dove() == Gioco::Dove::carico && passati() < 240) { g.passo({}, 0.02); std::this_thread::sleep_for(std::chrono::milliseconds(3)); }
+  if (passati() > 20) MESSAGE("attesa lunga: " << passati() << " s");
 }
 }  // namespace
 

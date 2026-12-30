@@ -20,6 +20,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <memory>
 #include <mutex>
 #include <sstream>
 #include <string>
@@ -30,6 +31,7 @@
 #include "gioco_mod.hpp"
 #include "grafica/testi.hpp"
 #include "nucleo/misure.hpp"
+#include "nucleo/salva.hpp"
 #include "pad.hpp"
 #include "piattaforma/finestra.hpp"
 #include "piattaforma/suono.hpp"
@@ -58,6 +60,15 @@ std::string originali(const std::string& casa) {
   if (casa.empty() || std::filesystem::is_directory(q, e)) return q;
   std::filesystem::create_directories(casa + "piste_1990", e);
   return casa + "piste_1990";
+}
+
+// Il gioco è già aperto: due insieme, sugli stessi file, si cancellerebbero i tempi a vicenda. Vero se si vuole andare avanti senza salvare.
+// La lingua scelta qui non si sa ancora: si dice in tutte e due.
+bool senza_salvare() {
+  static constexpr SDL_MessageBoxButtonData TASTI[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT | SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Chiudi / Close"}, {0, 1, "Gioca senza salvare / Play without saving"}};
+  const SDL_MessageBoxData d{SDL_MESSAGEBOX_INFORMATION, nullptr, "Stunts Redux", "Il gioco è già aperto in un'altra finestra.\nQui si può giocare, ma senza i propri tempi, piste, mod e impostazioni, e niente si salva.\n\nThe game is already open in another window.\nYou can play here, but without your own times, tracks, mods and settings, and nothing is saved.", 2, TASTI, nullptr};
+  int q = 0;
+  return SDL_ShowMessageBox(&d, &q) && q == 1;
 }
 
 // Per chi fa le mod: lo stesso controllo del gioco, da riga di comando. 0 se va bene.
@@ -145,6 +156,16 @@ int main(int n, char** a) try {
   Finestra finestra("Stunts");
   std::string casa;
   if (char* p = SDL_GetPrefPath("melchior", "stunts")) { casa = p; SDL_free(p); }
+  std::unique_ptr<nucleo::Serratura> chiave;       // un gioco alla volta sugli stessi dati
+  if (!casa.empty()) {
+    chiave = std::make_unique<nucleo::Serratura>(casa);
+    if (chiave->occupata()) {
+      std::fputs("stunts: il gioco è già aperto\n", stderr);
+      if (o.secondi > 0) return 3;                 // sono prove, non c'è nessuno a rispondere
+      if (!senza_salvare()) return 0;
+      casa.clear();
+    }
+  }
   const std::string dati = cartella("STUNTS_DATI", "data", STUNTS_DATI);
   comandi::Banco banco(dati + "/gamepad", casa.empty() ? "" : casa + "gamepad");
   std::mutex file_m; std::vector<std::string> file;            // scelti dal dialogo del sistema, che risponde quando vuole
@@ -217,7 +238,7 @@ int main(int n, char** a) try {
   if (int l = 0, a = 0; std::sscanf(o.finestra.c_str(), "%dx%d", &l, &a) == 2 && l > 0 && a > 0) SDL_SetWindowSize(finestra.sdl(), l, a);
   Uint64 prima = SDL_GetTicksNS();
   const Uint64 inizio = prima;
-  int quadri = 0, foto = 0;
+  int quadri = 0;
   double peggiore = 0, lavoro = 0;
   size_t premuti = 0;
   while (vivo && gioco.dove() != Gioco::Dove::fine) {
@@ -368,7 +389,12 @@ int main(int n, char** a) try {
     pad.trema(vibra, dt);
     if (const bool mostra = gioco.dove() == Gioco::Dove::replay ? fermo_topo < 2 : gioco.dove() != Gioco::Dove::gara; mostra != cursore) { cursore = mostra; if (mostra) SDL_ShowCursor(); else SDL_HideCursor(); }
     gioco.disegna(tela);
-    if (scatta) { char b[64]; std::snprintf(b, sizeof b, "foto_%03d.bmp", ++foto); salva_bmp(casa + b, tela, gioco.tavolozza()); SDL_Log("fotografia: %s%s", casa.c_str(), b); gioco.fotografata(); }
+    if (scatta) {
+      const std::string f = casa.empty() ? "" : file_foto(casa, Registro::adesso());
+      const bool fatta = !f.empty() && salva_bmp(f, tela, gioco.tavolozza());
+      if (fatta) SDL_Log("fotografia: %s", f.c_str());
+      gioco.fotografata(fatta);
+    }
     const double ms = static_cast<double>(SDL_GetTicksNS() - ora) * 1e-6;
     finestra.presenta(tela, gioco.tavolozza(), gioco.luce());
     if (gioco.dove() == Gioco::Dove::gara && era == Gioco::Dove::gara) { ++quadri; lavoro += ms; peggiore = std::max(peggiore, ms); }
@@ -380,7 +406,7 @@ int main(int n, char** a) try {
   }
   if (!o.testi.empty()) grafica::Testi::raccogli("");
   if (!o.foto_finestra.empty()) { finestra.fotografa(o.foto_finestra); finestra.presenta(tela, gioco.tavolozza()); }
-  if (!o.foto.empty()) salva_bmp(o.foto, tela, gioco.tavolozza());
+  if (!o.foto.empty() && !salva_bmp(o.foto, tela, gioco.tavolozza())) throw std::runtime_error("non riesco a scrivere " + o.foto);
   if (o.secondi > 0 && quadri) std::printf("%d quadri di gara, lavoro medio %.1f ms, peggiore %.1f ms, suono %s\n", quadri, lavoro / quadri, peggiore, suono.attivo() ? "attivo" : "assente");
   return 0;
 } catch (const std::exception& e) {

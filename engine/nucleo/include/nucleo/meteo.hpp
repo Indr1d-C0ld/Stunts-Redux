@@ -40,6 +40,7 @@ struct Meteo {
   std::string chiave() const;      // "pioggia": per i file e per i primati; vuota se la strada è asciutta
   bool possibile(int scenario) const;      // la neve ai tropici no
 };
+std::string chiave_pista(std::string nome);                         // il nome del file senza spazi: nei file dei tempi una chiave è una parola sola
 std::string con_meteo(const std::string& pista, const Meteo& m);      // "DEFAULT%pioggia": con che nome si conservano i primati di quella strada in quelle condizioni
 const char* chiave(Meteo::Che c);  // "sereno", "pioggia"...
 const char* chiave(Meteo::Ora o);

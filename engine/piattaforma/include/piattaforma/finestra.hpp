@@ -42,4 +42,4 @@ class Finestra {
   std::vector<std::uint32_t> argb_;
 };
 
-void salva_bmp(const std::string& file, const grafica::Tela& t, const grafica::Tavolozza& p);
+bool salva_bmp(const std::string& file, const grafica::Tela& t, const grafica::Tavolozza& p);      // falso se non riesce

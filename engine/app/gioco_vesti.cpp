@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "gioco_archivio.hpp"
+#include "nucleo/salva.hpp"
 
 using namespace nucleo;
 namespace fs = std::filesystem;
@@ -18,14 +19,6 @@ std::string tutto(const std::string& file) {
   f.read(s.data(), static_cast<std::streamsize>(s.size()));
   s.resize(static_cast<size_t>(f.gcount()));
   return s;
-}
-void scrivi(const std::string& file, const std::string& testo) {      // prima accanto, poi si scambia
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f << testo; if (!f.flush()) throw std::runtime_error("non si riesce a scrivere " + file); }
-  fs::rename(prov, file, e);
-  if (e) throw std::runtime_error("non si riesce a scrivere " + file);
 }
 bool nel_cestino(const std::string& casa, const std::string& file) {
   std::error_code e;
@@ -56,7 +49,7 @@ void Vesti::indossa(const Scheda& s, const Veste& a, const std::string& da) {
   const std::string f = cartella(s) + "/in_uso.txt";
   std::error_code e;
   if (a.di_serie()) { fs::remove(f, e); return; }
-  try { scrivi(f, scrivi_veste({da, s.id, "", a})); } catch (const std::exception&) {}      // disco pieno o protetto: si gioca lo stesso
+  salva_file(f, scrivi_veste({da, s.id, "", a}));      // disco pieno o protetto: si gioca lo stesso
 }
 
 std::string Vesti::nome(const Scheda& s, const grafica::Corredo& c, const Veste& a, const std::string& da) const {
@@ -85,7 +78,7 @@ std::string Vesti::salva(const Scheda& s, const std::string& nome, const Veste& 
   const std::string f = cartella(s) + "/" + (base == "in_uso" || base == "IN_USO" ? base + "_" : base) + ".txt";
   std::error_code e;
   if (fs::exists(f, e)) nel_cestino(casa_, f);
-  scrivi(f, scrivi_veste({nome, s.id, "", a}));
+  salva_o_lancia(f, scrivi_veste({nome, s.id, "", a}));
   indossa(s, a, nome);
   return f;
 }

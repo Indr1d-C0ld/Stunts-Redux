@@ -51,6 +51,7 @@ struct Primati {
  private:
   std::string file_;
   std::map<std::string, double> t_;
+  std::vector<std::string> altre_;                 // righe del file che non si capiscono: si tengono e si riscrivono
 };
 
 struct Sfide {                                     // quante volte si è vinto e perso contro ciascuno
@@ -62,6 +63,7 @@ struct Sfide {                                     // quante volte si è vinto e
  private:
   std::string file_;
   std::map<std::string, Conto> c_;
+  std::vector<std::string> altre_;
 };
 
 // I primati di spettacolo: si vince salendo, e insieme ai punti resta la medaglia. Stesse chiavi dei tempi, e stesse classi separate.
@@ -74,7 +76,11 @@ struct Spettacoli {
  private:
   std::string file_;
   std::map<std::string, Voto> v_;                  // "PISTA AUTO"
+  std::vector<std::string> altre_;
 };
+
+// Dove va una fotografia: foto_2026-12-30_18-05-09.bmp, e un numero in più se c'è già. Non se ne sovrascrive mai una. cartella: con la barra in fondo
+std::string file_foto(const std::string& cartella, std::string quando);
 
 class Gioco {
  public:
@@ -133,7 +139,7 @@ class Gioco {
   void apri_registro();
   SchermoRegistro* schermo_registro() { return schermo_registro_.get(); }
   int squillo() { return annunci_.squillo(registro_.obiettivi()); }      // il metallo da suonare adesso, o -1
-  void fotografata() { registro_.conta("foto"); }
+  void fotografata(bool riuscita = true);          // se no, lo dice
   bool vale() const { return corsa_ && corsa_->vale && !demo_ && !prova_ && !corsa_->lezione; }      // per i primati e le sfide
   // campionati (gioco_tappe.cpp)
   Campionati& campionati() { return campionati_; }
@@ -363,8 +369,8 @@ class Gioco {
   bool prova_ = false;                             // si sta provando una pista dell'editor: niente primati, e poi si torna lì
   bool dal_via_ = false;
   bool demo_ = false, cambiata_ = true, registrato_ = false, segnata_ = false;
-  double tempo_ = 0, luce_ = 0, accumulo_ = 0, urto_ = 0, avviso_t_ = 0, fermo_ = 0;
-  std::string avviso_, in_arrivo_;
+  double tempo_ = 0, luce_ = 0, accumulo_ = 0, urto_ = 0, avviso_t_ = 0, nota_t_ = 0, fermo_ = 0;
+  std::string avviso_, nota_, in_arrivo_;
   nucleo::Aiuti aiuti_;
   nucleo::Severita severita_ = nucleo::Severita::reali;
   int vita_ = 2;                                   // pubblico e animali: 0 nessuno, 1 pochi, 2 tutti

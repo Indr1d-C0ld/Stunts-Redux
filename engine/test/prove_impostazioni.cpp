@@ -177,6 +177,8 @@ TEST_CASE("una mod può lasciare una scelta: le varianti stanno sopra di lei") {
     CHECK(k.strati().tutti().back().cartella.find("varianti/piena") != std::string::npos);
     k.scegli_opzione(i, 0, -1); CHECK(k.mod()[i].scelte[0] == 2); }
   { const Catalogo k(STUNTS_DATI, STUNTS_MOD, c.p.string()); CHECK(k.mod()[di(k, "notte")].scelte[0] == 2); CHECK(k.strati().tutti().size() == 3); }      // se ne ricorda
+  { const std::string f = (c.p / "mod/opzioni.txt").string(); std::ifstream i(f); const std::string era(std::istreambuf_iterator<char>(i), {}); i.close(); scrivi(f, "rotta davvero no\n" + era); }
+  { const Catalogo k(STUNTS_DATI, STUNTS_MOD, c.p.string()); CHECK(k.mod()[di(k, "notte")].scelte[0] == 2); }      // anche dopo una riga che non si legge
   const std::string testa = "[mod]\nid = \"x-mod\"\nnome = \"X\"\nautore = \"io\"\nversione = \"1\"\n";
   const auto guaio = [&](const std::string& o) { scrivi(c.p / "m.toml", testa + o); try { leggi_carta((c.p / "m.toml").string()); } catch (const std::exception& e) { return std::string(e.what()); } return std::string(); };
   CHECK(guaio("[opzioni.a1]\nnome = \"A\"\nscelte = [\"uno\", \"due\"]\ncartelle = [\"\", \"due\"]\n").empty());

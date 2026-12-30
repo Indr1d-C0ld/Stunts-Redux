@@ -10,6 +10,9 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "nucleo/meteo.hpp"
+#include "nucleo/salva.hpp"
+
 using namespace nucleo;
 namespace fs = std::filesystem;
 
@@ -23,14 +26,6 @@ std::string leggi_tutto(const std::string& file) {
   if (n > MASSIMO) throw std::runtime_error(fs::path(file).filename().string() + " è troppo grande per essere una pista");
   std::ifstream f(file, std::ios::binary);
   return {std::istreambuf_iterator<char>(f), {}};
-}
-void scrivi(const std::string& file, const std::string& dati) {                   // prima accanto, poi al suo posto: un'interruzione non lascia un file a metà
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f.write(dati.data(), static_cast<std::streamsize>(dati.size())); f.flush(); if (!f) throw std::runtime_error("non riesco a scrivere " + file); }
-  fs::rename(prov, file, e);
-  if (e) throw std::runtime_error("non riesco a scrivere " + file);
 }
 std::string byte(const Bozza& b) { const auto d = b.trk(); return {d.begin(), d.end()}; }
 std::vector<fs::path> file_di(const std::string& cartella, const std::string& estensione) {
@@ -63,7 +58,7 @@ void Archivio::rileggi() {
     voci_.push_back({p.string(), m.id + "/" + n, b.titolo.empty() ? n : b.titolo, b.autore, chiave + k, false, b.tempo_autore, b.auto_autore, m.id, false, ""});
   } catch (const std::exception&) {}
   for (const auto& f : Pista::elenco(nostre_)) try { const std::string n = fs::path(f).stem().string(); const Bozza b = apri(f); voci_.push_back({f, n, b.titolo.empty() ? n : b.titolo, b.autore, n, false, 0, "", "", true, b.note}); } catch (const std::exception&) {}
-  for (const auto& f : Pista::elenco(originali_)) { const std::string n = fs::path(f).stem().string(); if (trova(n) < 0 || !voci_[static_cast<size_t>(trova(n))].nostra) voci_.push_back({f, n, n, "", n, false, 0, "", "", false, ""}); }
+  for (const auto& f : Pista::elenco(originali_)) { const std::string n = fs::path(f).stem().string(); if (trova(n) < 0 || !voci_[static_cast<size_t>(trova(n))].nostra) voci_.push_back({f, n, n, "", chiave_pista(n), false, 0, "", "", false, ""}); }
   std::vector<std::pair<std::string, bool>> dove;
   if (scrivibile()) dove.emplace_back(casa_ + "/stampi", true);
   for (const auto& m : mod_) dove.emplace_back(m.cartella + "/stampi", false);
@@ -128,8 +123,8 @@ std::string Archivio::salva(Bozza& b, const std::string& nome) {
   if (const int i = trova(n); i >= 0 && !voci_[static_cast<size_t>(i)].mia) throw std::runtime_error(n + " è il nome di una pista del gioco: scegline un altro");
   std::error_code e;
   if (fs::exists(f, e)) { bool uguale = false; try { uguale = apri(f).firma() == b.firma(); } catch (const std::exception&) {} if (!uguale) { fs::create_directories(cartella() + "/cestino", e); fs::copy_file(f, cartella() + "/cestino/" + n + "-prima.TRK", fs::copy_options::overwrite_existing, e); } }      // la versione di prima resta nel cestino
-  scrivi(f, byte(b));
-  scrivi(cartella() + "/" + n + ".txt", b.scheda());
+  salva_o_lancia(f, byte(b));
+  salva_o_lancia(cartella() + "/" + n + ".txt", b.scheda());
   b.salvata();
   rileggi();
   return f;
@@ -151,8 +146,8 @@ std::string Archivio::esporta(const Bozza& b, const std::string& nome) {
   const std::string n = nome_di_file(nome), c = cartella_esportate();
   std::string dos;                                 // il gioco del 1990 accetta otto lettere
   for (const char x : n) if (dos.size() < 8 && x != '-') dos += x;
-  scrivi(c + "/" + (dos.empty() ? "PISTA" : dos) + ".TRK", byte(b));
-  scrivi(c + "/" + n + ".pista", documento(b));
+  salva_o_lancia(c + "/" + (dos.empty() ? "PISTA" : dos) + ".TRK", byte(b));
+  salva_o_lancia(c + "/" + n + ".pista", documento(b));
   return c;
 }
 std::string Archivio::importa_file(const std::string& file) {
@@ -174,7 +169,7 @@ std::string Archivio::importa_testo(const std::string& testo) {
   return n;
 }
 
-void Archivio::ricovera(const Bozza& b, const std::string& nome) { if (scrivibile()) try { scrivi(casa_ + "/editor_in_corso.pista", "file " + nome + "\n" + documento(b)); } catch (const std::exception&) {} }
+void Archivio::ricovera(const Bozza& b, const std::string& nome) { if (scrivibile()) salva_file(casa_ + "/editor_in_corso.pista", "file " + nome + "\n" + documento(b)); }
 std::optional<std::pair<std::string, Bozza>> Archivio::ricoverata() const {
   const std::string f = casa_ + "/editor_in_corso.pista";
   std::error_code e;
@@ -197,7 +192,7 @@ bool Archivio::salva_stampo(Ritaglio r, const std::string& nome) {
   std::string n = nome_di_file(nome);
   std::error_code e;
   for (int i = 2; fs::exists(casa_ + "/stampi/" + n + ".txt", e); ++i) n = nome_di_file(nome).substr(0, 20) + "_" + std::to_string(i);
-  try { scrivi(casa_ + "/stampi/" + n + ".txt", r.testo()); } catch (const std::exception&) { return false; }
+  if (!salva_file(casa_ + "/stampi/" + n + ".txt", r.testo())) return false;
   rileggi();
   return true;
 }

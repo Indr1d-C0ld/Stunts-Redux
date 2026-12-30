@@ -11,19 +11,12 @@
 
 #include "gioco_archivio.hpp"
 #include "grafica/regia.hpp"
+#include "nucleo/salva.hpp"
 
 using namespace nucleo;
 namespace fs = std::filesystem;
 
 namespace {
-bool scrivi(const std::string& file, const std::string& dati) {
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f << dati; if (!f.flush()) return false; }
-  fs::rename(prov, file, e);
-  return !e;
-}
 std::string leggi(const fs::path& p) { std::ifstream f(p, std::ios::binary); return {std::istreambuf_iterator<char>(f), {}}; }
 std::vector<fs::path> elenco(const std::string& cartella) {
   std::vector<fs::path> v;
@@ -57,7 +50,7 @@ void Campionati::rileggi(const Strati& s) {
 }
 int Campionati::trova(const std::string& k) const { for (size_t i = 0; i < c_.size(); ++i) if (c_[i].chiave == k) return static_cast<int>(i); return -1; }
 void Campionati::iscrivi(Stagione s) { const std::string k = s.c.chiave; s_[k] = std::move(s); salva(k); }
-void Campionati::salva(const std::string& k) { const auto i = s_.find(k); if (i != s_.end() && !casa_.empty() && !scrivi(cartella() + "/in_corso/" + k + ".txt", scrivi_stagione(i->second))) guaio_ = "la stagione non si riesce a salvare"; }
+void Campionati::salva(const std::string& k) { const auto i = s_.find(k); if (i != s_.end() && !casa_.empty() && !salva_file(cartella() + "/in_corso/" + k + ".txt", scrivi_stagione(i->second))) guaio_ = "la stagione non si riesce a salvare"; }
 void Campionati::lascia(const std::string& k) { s_.erase(k); std::error_code e; if (!casa_.empty()) fs::remove(cartella() + "/in_corso/" + k + ".txt", e); }
 void Campionati::archivia(const std::string& k) {
   const Stagione* s = stagione(k);
@@ -65,12 +58,11 @@ void Campionati::archivia(const std::string& k) {
   const Posto io = s->io();
   albo_.push_back({s->quando, k, piano(s->c.titolo), s->auto_, io.posto, static_cast<int>(s->piloti.size()) + 1, io.punti, io.vittorie, static_cast<int>(s->c.tappe.size()), io.rimesse, s->di_mod});
   if (!casa_.empty()) {
-    std::error_code e;
-    fs::create_directories(cartella(), e);
     const auto& a = albo_.back();
-    std::ofstream f(cartella() + "/albo.txt", std::ios::app | std::ios::binary);
-    f << a.quando << '\t' << a.chiave << '\t' << a.titolo << '\t' << a.auto_ << '\t' << a.posto << '\t' << a.su << '\t' << a.punti << '\t' << a.vittorie << '\t' << a.tappe << '\t' << a.rimesse << '\t' << (a.di_mod ? 1 : 0) << '\n';
-    if (!f.flush()) guaio_ = "l'albo d'oro non si riesce a scrivere";
+    std::string r;
+    for (const std::string& x : {a.quando, a.chiave, a.titolo, a.auto_}) r += x + "\t";
+    for (const int n : {a.posto, a.su, a.punti, a.vittorie, a.tappe, a.rimesse}) r += std::to_string(n) + "\t";
+    if (!aggiungi_riga(cartella() + "/albo.txt", r + (a.di_mod ? "1" : "0"))) guaio_ = "l'albo d'oro non si riesce a scrivere";
   }
   lascia(k);
 }
@@ -84,7 +76,7 @@ std::string Campionati::salva_mio(Campionato c) {
     for (int k = 2; trova("mio_" + n) >= 0; ++k) n = (base.empty() ? "CAMPIONATO" : base) + "_" + std::to_string(k);
   }
   c.chiave = "mio_" + n; c.mio = true; c.origine.clear();
-  if (!casa_.empty() && !scrivi(cartella() + "/miei/" + n + ".txt", scrivi_campionato(c))) throw std::runtime_error("il campionato non si riesce a salvare");
+  if (!casa_.empty() && !salva_file(cartella() + "/miei/" + n + ".txt", scrivi_campionato(c))) throw std::runtime_error("il campionato non si riesce a salvare");
   if (const int i = trova(c.chiave); i >= 0) c_[static_cast<size_t>(i)] = c; else c_.push_back(c);
   return c.chiave;
 }

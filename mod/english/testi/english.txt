@@ -1883,6 +1883,7 @@ questo replay è di una versione più nuova del gioco = this replay comes from a
 {1} è troppo grande per essere un replay = {1} is too large to be a replay
 non si legge {1} = {1} cannot be read
 non si riesce a scrivere {1} = {1} cannot be written
+la fotografia non si riesce a salvare = the photo cannot be saved
 HAI VINTO = YOU WIN
 HAI PERSO = YOU LOSE
 PARI AL CENTESIMO = TIED TO THE HUNDREDTH

@@ -9,18 +9,12 @@
 #include <iterator>
 #include <stdexcept>
 
+#include "nucleo/salva.hpp"
+
 using namespace nucleo;
 namespace fs = std::filesystem;
 
 namespace {
-bool scrivi(const std::string& file, const std::string& dati) {                // prima accanto, poi si scambia
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f << dati; if (!f.flush()) return false; }
-  fs::rename(prov, file, e);
-  return !e;
-}
 std::string per_file(const std::string& s) {
   std::string n;
   for (const char c : s) n += (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '-' || c == '_' ? std::string(1, c) : c == '*' ? "+assetto" : c == '~' ? "+mod" : c == '@' || c == '%' ? "+" : "_";
@@ -61,14 +55,14 @@ Registro::Registro(std::string casa) : casa_(std::move(casa)) {
       for (const char q : r) { if (q == '\t') { if (++k > 3) break; } else p[k] += q; }
       if (!p[0].empty()) presi_[p[0]] = {p[1], p[2], p[3]};
     } }
-  std::ifstream f(cartella() + "/contatori.txt");
-  if (f) {
-    while (std::getline(f, r)) {
-      const size_t i = r.rfind('\t');
-      if (i == std::string::npos || i == 0) continue;
-      try { const double v = std::stod(r.substr(i + 1)); if (std::isfinite(v)) c_[r.substr(0, i)] = v; } catch (const std::exception&) {}
-    }
-  } else {                                         // i conti si rifanno dalle corse; ciò che si è fatto fuori dalle corse no
+  leggi_righe(cartella() + "/contatori.txt", [&](const std::string& q) {
+    const size_t i = q.rfind('\t');
+    double v = 0;
+    if (i == std::string::npos || i == 0 || !numero_vero(q.substr(i + 1), v)) return false;
+    c_[q.substr(0, i)] = v;
+    return true;
+  });
+  if (c_.empty()) {                                // manca, è vuoto o non si legge: i conti si rifanno dalle corse; ciò che si è fatto fuori dalle corse no
     for (const auto& q : corse()) {
       somma(c_, nucleo::contatori(q));
       const auto fila = [&](const char* k, bool bene, bool conta) { if (!conta) return; auto& x = c_[std::string("adesso/") + k]; x = bene ? x + 1 : 0; auto& m = c_[std::string("max/") + k]; m = std::max(m, x); };
@@ -96,13 +90,13 @@ size_t Registro::presi(bool solo_del_gioco) const {      // quelli delle mod non
   return n;
 }
 
-void Registro::scrivi_conti() {
+void Registro::scrivi_conti(Disco d) {
   sporco_ = false; da_ = 0;
   if (casa_.empty()) return;
   std::string s;
   char b[40];
   for (const auto& [k, v] : c_) { std::snprintf(b, sizeof b, "\t%.10g\n", v); s += k + b; }
-  if (!scrivi(cartella() + "/contatori.txt", s)) guaio_ = "il registro non si riesce a scrivere";
+  if (!salva_file(cartella() + "/contatori.txt", s, d)) guaio_ = "il registro non si riesce a scrivere";
 }
 
 void Registro::chiudi(Referto r, const Telemetria& t) {
@@ -122,18 +116,14 @@ void Registro::chiudi(Referto r, const Telemetria& t) {
       std::erase_if(scrive_, [](const std::future<void>& s) { return !s.valid() || s.wait_for(std::chrono::seconds(0)) == std::future_status::ready; });
       scrive_.push_back(std::async(std::launch::async, [cart, nome, primato, t] {
         const std::string csv = t.csv();
-        scrivi(cart + "/" + nome + ".csv", csv);
-        if (!primato.empty()) scrivi(cart + "/primati/" + primato + ".csv", csv);
+        salva_file(cart + "/" + nome + ".csv", csv, Disco::lascia);
+        if (!primato.empty()) salva_file(cart + "/primati/" + primato + ".csv", csv, Disco::lascia);
         sfoltisci(cart, TELEMETRIE);
       }));
     }
   }
   if (!casa_.empty()) {
-    std::error_code e;
-    fs::create_directories(cartella(), e);
-    std::ofstream f(cartella() + "/corse.txt", std::ios::app | std::ios::binary);
-    f << r.riga() << '\n';
-    if (!f.flush()) guaio_ = "il registro non si riesce a scrivere";
+    if (!aggiungi_riga(cartella() + "/corse.txt", r.riga())) guaio_ = "il registro non si riesce a scrivere";
   }
   if (lette_) corse_.push_back(r);
   somma(c_, nucleo::contatori(r));
@@ -149,7 +139,7 @@ void Registro::chiudi(Referto r, const Telemetria& t) {
 }
 
 void Registro::conta(const std::string& k, double quanto) { c_[k] += quanto; sporco_ = true; controlla(); }
-void Registro::respira(double dt) { if (sporco_ && (da_ += dt) > 2) scrivi_conti(); }
+void Registro::respira(double dt) { if (sporco_ && (da_ += dt) > 2) scrivi_conti(Disco::lascia); }      // si sta guidando: il disco non fa aspettare
 void Registro::segna(const std::string& k) { if (c_.count(k)) return; c_[k] = 1; sporco_ = true; controlla(); }
 
 void Registro::controlla(const Referto* r) {
@@ -172,13 +162,7 @@ void Registro::prendi(const Obiettivo& o, size_t i, const Referto* r) {
   if (presi_.count(id)) return;
   Preso p{adesso(), r ? r->testo("titolo") : "", r ? r->testo("nome") : ""};
   for (auto* s : {&p.pista, &p.auto_}) std::replace(s->begin(), s->end(), '\t', ' ');
-  if (!casa_.empty()) {
-    std::error_code e;
-    fs::create_directories(cartella(), e);
-    std::ofstream f(cartella() + "/obiettivi.txt", std::ios::app | std::ios::binary);
-    f << id << '\t' << p.quando << '\t' << p.pista << '\t' << p.auto_ << '\n';
-    if (!f.flush()) guaio_ = "il registro non si riesce a scrivere";
-  }
+  if (!casa_.empty() && !aggiungi_riga(cartella() + "/obiettivi.txt", id + "\t" + p.quando + "\t" + p.pista + "\t" + p.auto_)) guaio_ = "il registro non si riesce a scrivere";
   presi_[id] = std::move(p);
   nuovi_.push_back(id);
 }

@@ -15,6 +15,7 @@
 #include "gioco_schermo_mod.hpp"
 #include "nucleo/assetto.hpp"
 #include "nucleo/pacco.hpp"
+#include "nucleo/salva.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -31,9 +32,14 @@ using namespace cornici;
 
 // ---- primati -------------------------------------------------------------------------------------------------------
 Primati::Primati(std::string file) : file_(std::move(file)) {
-  std::ifstream f(file_);
-  std::string p, a; double t;
-  while (f >> p >> a >> t) t_[p + " " + a] = t;
+  altre_ = leggi_righe(file_, [this](std::string r) {      // "PISTA AUTO TEMPO", dal fondo: fino alla 1.3.0 una pista poteva avere spazi nel nome
+    const std::string quanto = ultima_parola(r), a = ultima_parola(r);
+    double t = 0;
+    if (r.empty() || !numero_vero(quanto, t) || t <= 0) return false;
+    auto& q = t_[chiave_pista(r) + " " + a];
+    if (q <= 0 || t < q) q = t;
+    return true;
+  });
 }
 double Primati::di(const std::string& p, const std::string& a) const { const auto i = t_.find(p + " " + a); return i == t_.end() ? 0 : i->second; }
 std::pair<std::string, double> Primati::migliore(const std::string& p, Classe c) const {
@@ -52,33 +58,41 @@ bool Primati::segna(const std::string& p, const std::string& a, double t) {
   if (q > 0 && q <= t) return false;
   q = t;
   if (file_.empty()) return true;
-  const std::string prov = file_ + ".nuovo";       // prima si scrive accanto, poi si scambia: un'interruzione non perde i tempi
-  { std::ofstream f(prov); for (const auto& [k, v] : t_) if (v > 0) f << k << ' ' << std::to_string(v) << '\n'; if (!f) return true; }
-  std::error_code e;
-  std::filesystem::rename(prov, file_, e);
+  std::string s;
+  for (const auto& [k, v] : t_) if (v > 0) s += k + " " + std::to_string(v) + "\n";
+  salva_file(file_, s + in_fondo(altre_));
   return true;
 }
 
 // ---- sfide ---------------------------------------------------------------------------------------------------------
 Sfide::Sfide(std::string file) : file_(std::move(file)) {
-  std::ifstream f(file_);
-  std::string p; Conto c;
-  while (f >> p >> c.vinte >> c.perse) if (c.vinte >= 0 && c.perse >= 0) c_[p] = c;
+  altre_ = leggi_righe(file_, [this](std::string r) {      // "SIGLA VINTE PERSE"
+    const std::string perse = ultima_parola(r), vinte = ultima_parola(r);
+    Conto c;
+    if (r.empty() || !numero_intero(vinte, c.vinte) || !numero_intero(perse, c.perse) || c.vinte < 0 || c.perse < 0) return false;
+    c_[r] = c;
+    return true;
+  });
 }
 void Sfide::segna(const std::string& p, bool vinta) {
   ++(vinta ? c_[p].vinte : c_[p].perse);
   if (file_.empty()) return;
-  const std::string prov = file_ + ".nuovo";
-  { std::ofstream f(prov); for (const auto& [k, c] : c_) f << k << ' ' << c.vinte << ' ' << c.perse << '\n'; if (!f) return; }
-  std::error_code e;
-  std::filesystem::rename(prov, file_, e);
+  std::string s;
+  for (const auto& [k, c] : c_) s += k + " " + std::to_string(c.vinte) + " " + std::to_string(c.perse) + "\n";
+  salva_file(file_, s + in_fondo(altre_));
 }
 
 // ---- spettacolo ----------------------------------------------------------------------------------------------------
 Spettacoli::Spettacoli(std::string file) : file_(std::move(file)) {
-  std::ifstream f(file_);
-  std::string riga, p, a;
-  while (std::getline(f, riga)) { std::istringstream r(riga); Voto v; if (r >> p >> a >> v.punti >> v.medaglia && v.punti > 0 && v.medaglia >= -1 && v.medaglia < 4) { v.auto_ = a; v_[p + " " + a] = v; } }
+  altre_ = leggi_righe(file_, [this](std::string r) {      // "PISTA AUTO PUNTI MEDAGLIA"
+    const std::string m = ultima_parola(r), punti = ultima_parola(r);
+    Voto v;
+    v.auto_ = ultima_parola(r);
+    if (r.empty() || !numero_vero(punti, v.punti) || v.punti <= 0 || !numero_intero(m, v.medaglia) || v.medaglia < -1 || v.medaglia > 3) return false;
+    auto& q = v_[chiave_pista(r) + " " + v.auto_];
+    if (v.punti > q.punti) q = v;
+    return true;
+  });
 }
 Spettacoli::Voto Spettacoli::di(const std::string& p, const std::string& a) const { const auto i = v_.find(p + " " + a); return i == v_.end() ? Voto{} : i->second; }
 Spettacoli::Voto Spettacoli::migliore(const std::string& p) const {
@@ -92,11 +106,23 @@ bool Spettacoli::segna(const std::string& p, const std::string& a, double punti,
   if (punti <= q.punti) return false;
   q = {punti, medaglia, a};
   if (file_.empty()) return true;
-  const std::string prov = file_ + ".nuovo";
-  { std::ofstream f(prov); for (const auto& [k, v] : v_) if (v.punti > 0) f << k << ' ' << std::llround(v.punti) << ' ' << v.medaglia << '\n'; if (!f) return true; }
-  std::error_code e;
-  std::filesystem::rename(prov, file_, e);
+  std::string s;
+  for (const auto& [k, v] : v_) if (v.punti > 0) s += k + " " + std::to_string(std::llround(v.punti)) + " " + std::to_string(v.medaglia) + "\n";
+  salva_file(file_, s + in_fondo(altre_));
   return true;
+}
+
+// ---- fotografie ----------------------------------------------------------------------------------------------------
+std::string file_foto(const std::string& cartella, std::string quando) {
+  for (auto& c : quando) if (c == ' ') c = '_'; else if (c == ':') c = '-';
+  const std::string base = cartella + "foto_" + quando;
+  std::error_code e;
+  std::string f = base + ".bmp";
+  for (int i = 2; std::filesystem::exists(f, e); ++i) f = base + "_" + std::to_string(i) + ".bmp";
+  return f;
+}
+void Gioco::fotografata(bool riuscita) {
+  if (riuscita) registro_.conta("foto"); else { nota_ = "la fotografia non si riesce a salvare"; nota_t_ = 4; }
 }
 
 // ---- la vetrina ----------------------------------------------------------------------------------------------------
@@ -274,10 +300,9 @@ void Gioco::cambia_danni(int verso) {
 }
 void Gioco::scrivi_opzioni() const {
   if (opzioni_.empty()) return;
-  const std::string prov = opzioni_ + ".nuovo";
-  { std::ofstream f(prov); f << "vita " << vita_ << "\ndanni " << static_cast<int>(severita_) << "\nfantasma " << static_cast<int>(contro_ == Contro::scelto ? Contro::mio : contro_) << "\ntempo " << (sorpresa_ ? 99 : static_cast<int>(cielo_.che)) << "\nora " << static_cast<int>(cielo_.ora) << '\n' << scelte_.scrivi(); if (!f) return; }
-  std::error_code e;
-  std::filesystem::rename(prov, opzioni_, e);
+  std::ostringstream f;
+  f << "vita " << vita_ << "\ndanni " << static_cast<int>(severita_) << "\nfantasma " << static_cast<int>(contro_ == Contro::scelto ? Contro::mio : contro_) << "\ntempo " << (sorpresa_ ? 99 : static_cast<int>(cielo_.che)) << "\nora " << static_cast<int>(cielo_.ora) << '\n' << scelte_.scrivi();
+  salva_file(opzioni_, f.str(), Disco::lascia);      // cambiano anche mentre si guida
 }
 
 namespace { std::uint32_t firma_di(const std::vector<std::uint8_t>& trk) { return crc32(std::string(trk.begin(), trk.end())); } }
@@ -577,7 +602,7 @@ Anteprima fai_anteprima(const std::string& file, const std::string& titolo) {
 void Gioco::passo(const Tasti& t, double dt) {
   tempo_ += dt; quadro_ms_ += (dt * 1000 - quadro_ms_) * 0.05;
   luce_ = std::min(1.0, luce_ + dt * 3.2);
-  avviso_t_ = std::max(0.0, avviso_t_ - dt);
+  avviso_t_ = std::max(0.0, avviso_t_ - dt); nota_t_ = std::max(0.0, nota_t_ - dt);
   urto_ = 0;
   registro_.respira(dt);
   for (const auto& id : registro_.nuovi()) annunci_.metti(id);
@@ -1032,6 +1057,10 @@ void Gioco::disegna(Tela& t) {
   }
   if (const int q = scelte_.di(impostazioni::V::annunci); dove_ != Dove::carico && dove_ != Dove::fine && (q == 2 || (q == 1 && dove_ != Dove::gara))) annunci_.disegna(t, registro_.obiettivi(), *icone_, f_, dove_ == Dove::gara);
   if (!guasto_.empty() && dove_ != Dove::carico && dove_ != Dove::mod) disegna_guasto(t);
+  if (nota_t_ > 0) {                               // sopra a tutto, in qualunque schermata
+    const int w = f_.medio.misura(nota_) + 32;
+    lastra(t, (LARGO - w) / 2, 8, w, 26); f_.medio.disegna(t, LARGO / 2, 16, nota_, tinta(ARANCIO, 13), Allinea::centro);
+  }
   if (scelte_.si(impostazioni::V::contaquadri) && dove_ != Dove::fine) { t.rettangolo(LARGO - 92, ALTO - 13, 92, 13, NERO); f_.piccolo.disegna(t, LARGO - 4, ALTO - 10, std::to_string(static_cast<int>(std::lround(1000 / std::max(1.0, quadro_ms_)))) + " q/s  " + virgola(quadro_ms_, 1) + " ms", tinta(VERDE, 12), Allinea::destra); }
 }
 

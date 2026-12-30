@@ -8,6 +8,7 @@
 #include <stdexcept>
 
 #include "gioco_archivio.hpp"
+#include "nucleo/salva.hpp"
 
 using namespace nucleo;
 namespace fs = std::filesystem;
@@ -41,14 +42,6 @@ CartaReplay solo_carta(const std::string& file, std::uintmax_t peso) {
     return Replay::solo_carta(z);
   }
   return Replay::solo_carta(tutto(file));
-}
-void scrivi(const std::string& file, const std::string& dati) {                // prima accanto, poi si scambia: un'interruzione non lascia un file a metà
-  std::error_code e;
-  fs::create_directories(fs::path(file).parent_path(), e);
-  const std::string prov = file + ".nuovo";
-  { std::ofstream f(prov, std::ios::binary); f.write(dati.data(), static_cast<std::streamsize>(dati.size())); if (!f.flush()) throw std::runtime_error("non si riesce a scrivere " + fs::path(file).filename().string()); }
-  fs::rename(prov, file, e);
-  if (e) throw std::runtime_error("non si riesce a scrivere " + fs::path(file).filename().string());
 }
 std::string per_file(const std::string& s) {       // le chiavi dei primati contengono segni che certi dischi non accettano
   std::string n;
@@ -117,7 +110,7 @@ bool Nastri::conserva(std::shared_ptr<const Replay> r) {
   if (const double era = tempo(f); era > 0 && era <= r->carta.tempo) return false;
   aspetta();                                       // due scritture sullo stesso file non si accavallano
   in_scrittura_[f] = r->carta.tempo;
-  scrive_.push_back(std::async(std::launch::async, [r = std::move(r), f] { try { scrivi(f, r->file()); } catch (const std::exception&) {} }));      // disco pieno o protetto: si gioca lo stesso
+  scrive_.push_back(std::async(std::launch::async, [r = std::move(r), f] { try { salva_o_lancia(f, r->file()); } catch (const std::exception&) {} }));      // disco pieno o protetto: si gioca lo stesso
   return true;
 }
 
@@ -134,7 +127,7 @@ std::string Nastri::salva(Replay r, const std::string& nome) {
   if (casa_.empty()) throw std::runtime_error("qui non si può salvare");
   r.carta.nome = nome;
   const std::string f = libero(nome);
-  scrivi(f, r.file());
+  salva_o_lancia(f, r.file());
   rileggi();
   return f;
 }
