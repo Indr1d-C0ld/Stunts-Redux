@@ -64,18 +64,20 @@ Primati, replay, piste, assetti e mod di chi gioca stanno in una cartella a part
 
 ### Che cosa serve
 
-- Un computer a 64 bit con Windows 10 (1903 o successivo), Windows 11, Debian 13 o un altro Linux recente. Il disegno lo fa tutto il processore: non serve una scheda grafica particolare.
+- Un computer a 64 bit con Windows 10 (1903 o successivo), Windows 11, Debian 13 o un altro Linux recente: il pacchetto per gli altri Linux vuole glibc 2.38 o successiva, quindi non parte su Debian 12 e Ubuntu 22.04. Il disegno lo fa tutto il processore: non serve una scheda grafica particolare.
 - Circa 25 MB di disco, più replay e registro. Nessuna connessione: il gioco non usa la rete.
 - Tastiera, oppure un gamepad. Il mouse serve nel cantiere.
 
 ### Limiti noti
 
 - La versione per Windows supera le stesse prove di quella per Linux, ma finora solo con Wine: su un Windows vero non è ancora stata provata.
+- Se il disco è pieno i tempi vecchi restano, ma il gioco non dice ancora che quello nuovo non è stato scritto.
 - La difficoltà degli otto campionati sulle piste comprese è stimata facendoli correre agli avversari, non giocandoli.
+- Controllare una mod che contiene livree può fermare la finestra per alcuni secondi.
 - Non c'è musica: si sentono motori, gomme, vento, urti e pubblico.
 - Il gioco parte in italiano: l'inglese si sceglie in *Impostazioni*, pagina *Gioco*, e resta scelto.
 
-Se qualcosa non va: [segnalazioni](https://github.com/Indr1d-C0ld/Stunts-Redux/issues). La presentazione è nel [diario di Balthasar](https://timrouter.dns.army/?post=225); gli altri nostri giochi sono su [Scenario 12](https://timrouter.dns.army/scenario12/).
+Quello che resta da fare è in [visione e tappe](docs/00_VISIONE.md#che-cosa-resta-aperto). Se qualcosa non va: [segnalazioni](https://github.com/Indr1d-C0ld/Stunts-Redux/issues). La presentazione è nel [diario di Balthasar](https://timrouter.dns.army/?post=225); gli altri nostri giochi sono su [Scenario 12](https://timrouter.dns.army/scenario12/).
 
 ## Giocare
 
@@ -691,7 +693,7 @@ Fino a dicembre 2026 qui c'era un compagno per il gioco DOS, scritto in Python, 
 |---|---|
 | ![The championship newspaper in English](docs/immagini/campionato_inglese.png) | ![The settings in English](docs/immagini/impostazioni_inglese.png) |
 
-**Install.** Get the package for your system from the [latest release](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest). On Windows 10 or 11, extract the whole zip and open `stunts.exe`; it is not code-signed, so SmartScreen may warn you the first time. On Debian 13, run `sudo apt install ./stunts-redux_1.3.1_amd64.deb`. On other x86-64 Linux systems, extract the tar.gz and run `./stunts`.
+**Install.** Get the package for your system from the [latest release](https://github.com/Indr1d-C0ld/Stunts-Redux/releases/latest). On Windows 10 or 11, extract the whole zip and open `stunts.exe`; it is not code-signed, so SmartScreen may warn you the first time. On Debian 13, run `sudo apt install ./stunts-redux_1.3.1_amd64.deb`. On other x86-64 Linux systems (glibc 2.38 or later), extract the tar.gz and run `./stunts`.
 
 **Switch to English.** The game starts in Italian. From the main menu choose *Impostazioni*, press Page Up to reach the last page (*Gioco*), go down to *Lingua* and press the right arrow: the translation covers the whole game and is remembered.
 

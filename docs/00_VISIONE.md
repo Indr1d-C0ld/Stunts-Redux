@@ -179,3 +179,15 @@ Le gare a due hanno scoperto due difetti di guida, tutti e due nell'avvitamento.
 19. **Fatto.** Lo spettacolo: una giuria riconosce dieci figure e dà punti, serie con moltiplicatore, una specialità per ogni auto, quattro medaglie calcolate dalla pista, primati a parte, 36 obiettivi, listino aperto alle mod. Non tocca la fisica. Dettagli: [13_spettacolo.md](ricerca/13_spettacolo.md).
 20. **Fatto.** La scuola: 36 lezioni in sette capitoli, sedici piste corte fatte apposta, quattro medaglie per lezione, un maestro che le fa vedere con la stessa fisica di chi gioca, gradi, 25 obiettivi, lezioni aperte alle mod. Non tocca fisica, primati né registro. Dettagli: [14_scuola.md](ricerca/14_scuola.md).
 21. **Fatto.** I file di chi gioca al sicuro: una funzione sola per scriverli, che controlla ogni passo e lascia intatto ciò che c'era; le righe guaste isolate e conservate, i conti rifatti dalle corse, una cartella per un gioco alla volta, fotografie con giorno e ora.
+
+## Che cosa resta aperto
+
+Dalla revisione del codice del 30/12/2026, dopo la 1.3.1. In ordine di utilità.
+
+1. **Avvisi e diario.** Quando un tempo, un replay, un assetto o una veste non si riesce a salvare, chi gioca non lo sa: serve un avviso a schermo, come per le fotografie, e un piccolo file di diario da allegare a una segnalazione. Il pacchetto per gli altri Linux va compilato con le stesse protezioni di quello per Debian.
+2. **Prove per tutti.** 65 prove su 210 vogliono le piste del 1990, comprese quelle sui replay: vanno portate sulle piste nostre, e lanciate da sole a ogni modifica.
+3. **Velocità.** Il controllo delle mod con livree va fatto in sottofondo. La fluidità su un processore con quattro core non è mai stata misurata.
+4. **Struttura.** La classe `Gioco` tiene insieme 21 schermate: va divisa, una alla volta, dopo aver messo le prove.
+5. **Cose minori.** Nomi al posto dei codici delle piste, traduzioni che non dipendano dalla frase italiana, un limite al registro delle corse, nomi di cartelle con `#` e `%`.
+
+Da provare con le mani: un Windows vero, il gamepad Muta, il suono, la difficoltà di campionati e medaglie.
